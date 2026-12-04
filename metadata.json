@@ -1,0 +1,6 @@
+{
+  "name": "foodsafety.sadahaq.org — FSSAI & State FDA Advertisement Gazette",
+  "description": "Public-interest aggregator and publishing portal for official advertisements, consumer awareness campaigns, and statutory notices issued by FSSAI India and State Food & Drug Administration departments under FSSA (2005/2006).",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

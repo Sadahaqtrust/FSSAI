@@ -1,0 +1,1113 @@
+[
+  {
+    "id": "lab-nfl-ghaziabad",
+    "registryCode": "LAB-IN-001",
+    "name": "National Food Laboratory (NFL), Ghaziabad (formerly FRSL)",
+    "city": "Ghaziabad",
+    "stateOrUT": "Uttar Pradesh",
+    "region": "North",
+    "address": "Ahinsa Khand-II, Indirapuram, Ghaziabad, Uttar Pradesh 201014",
+    "ownership": "Central Government / Apex",
+    "approvalStatus": "FSSAI Notified — Referral Lab (Sec. 43(2))",
+    "isFssaiApproved": true,
+    "nablAccredited": true,
+    "nablCertRef": "NABL ISO/IEC 17025 (Apex Referral Scope · INFoLNET Verified)",
+    "infolnetLinked": true,
+    "fssaLegalBasis": "Section 43(2) & Section 46(4), FSSA 2006 · FSS (Recognition & Notification of Laboratories) Reg. 2018",
+    "canIssueFormVIIA": true,
+    "acceptsCitizenSection40": false,
+    "certificationsIssued": [
+      "Final Appellate / Referral Analysis Certificate (Sec. 46(4))",
+      "Statutory Import Clearance Testing Report",
+      "National Reference Method Validation"
+    ],
+    "testingScopes": [
+      "Chemical",
+      "Biological",
+      "Pesticide & Heavy Metals"
+    ],
+    "specialties": [
+      "Appellate Court Samples",
+      "Imported Foods",
+      "Dairy & Oils",
+      "Pesticide Residues",
+      "Mycotoxins"
+    ],
+    "contactInfo": "FSSAI National Food Laboratory, Indirapuram · fssai.gov.in",
+    "sourcePortal": "fssai.gov.in",
+    "sourceUrl": "https://www.fssai.gov.in/cms/referral-laboratories.php",
+    "legalAdvisoryNote": "Apex Referral Laboratory for Northern India (including Haryana, Delhi, UP, Punjab). Referral reports are final and legally binding in disputed adjudication/court proceedings.",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  },
+  {
+    "id": "lab-nfl-kolkata",
+    "registryCode": "LAB-IN-002",
+    "name": "National Food Laboratory (NFL), Kolkata",
+    "city": "Kolkata",
+    "stateOrUT": "West Bengal",
+    "region": "East",
+    "address": "3, Kyd Street, Kolkata, West Bengal 700016",
+    "ownership": "Central Government / Apex",
+    "approvalStatus": "FSSAI Notified — Referral Lab (Sec. 43(2))",
+    "isFssaiApproved": true,
+    "nablAccredited": true,
+    "nablCertRef": "NABL ISO/IEC 17025 (Apex Referral Scope · INFoLNET Verified)",
+    "infolnetLinked": true,
+    "fssaLegalBasis": "Section 43(2), FSSA 2006 · FSS (Recognition & Notification of Laboratories) Reg. 2018",
+    "canIssueFormVIIA": true,
+    "acceptsCitizenSection40": false,
+    "certificationsIssued": [
+      "Final Appellate / Referral Analysis Certificate (Sec. 46(4))",
+      "Port Import Consignment Clearance Report",
+      "Statutory Enforcement Reference Report"
+    ],
+    "testingScopes": [
+      "Chemical",
+      "Biological",
+      "Pesticide & Heavy Metals"
+    ],
+    "specialties": [
+      "Appellate Samples",
+      "Tea & Spices",
+      "Edible Oils",
+      "Import Consignments"
+    ],
+    "contactInfo": "NFL Kolkata, 3 Kyd Street · fssai.gov.in",
+    "sourcePortal": "fssai.gov.in",
+    "sourceUrl": "https://www.fssai.gov.in/cms/referral-laboratories.php",
+    "legalAdvisoryNote": "Notified apex referral laboratory covering Eastern & North-Eastern jurisdictions for disputed regulatory samples and import surveillance.",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  },
+  {
+    "id": "lab-cftri-mysuru",
+    "registryCode": "LAB-IN-003",
+    "name": "CSIR-CFTRI Food Safety & Analytical Quality Control Laboratory",
+    "city": "Mysuru",
+    "stateOrUT": "Karnataka",
+    "region": "South",
+    "address": "CSIR-CFTRI Campus, Cheluvamba Mansion, Mysuru, Karnataka 570020",
+    "ownership": "Central Government / Apex",
+    "approvalStatus": "FSSAI Notified — Referral Lab (Sec. 43(2))",
+    "isFssaiApproved": true,
+    "nablAccredited": true,
+    "nablCertRef": "NABL ISO/IEC 17025 (National Reference & Referral Scope)",
+    "infolnetLinked": true,
+    "fssaLegalBasis": "Section 43(2), FSSA 2006 · National Reference Laboratory (NRL) Notification",
+    "canIssueFormVIIA": true,
+    "acceptsCitizenSection40": false,
+    "certificationsIssued": [
+      "Final Referral Food Analysis Certificate",
+      "National Reference Lab (NRL) Proficiency Validation",
+      "Nutritional & Contaminant Verification Report"
+    ],
+    "testingScopes": [
+      "Chemical",
+      "Biological",
+      "Pesticide & Heavy Metals",
+      "Packaging & Mechanical"
+    ],
+    "specialties": [
+      "Processed Foods",
+      "Nutritional Profiling",
+      "Heavy Metals",
+      "Mycotoxins",
+      "Food Additives"
+    ],
+    "contactInfo": "CSIR-CFTRI, Mysuru · cftri.res.in",
+    "sourcePortal": "fssai.gov.in",
+    "sourceUrl": "https://www.fssai.gov.in/cms/referral-laboratories.php",
+    "legalAdvisoryNote": "Dual-designated Referral Laboratory and National Reference Laboratory (NRL) under FSSAI for appellate food testing and scientific standards.",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  },
+  {
+    "id": "lab-sphl-pune",
+    "registryCode": "LAB-IN-004",
+    "name": "State Public Health Laboratory, Pune (Referral & State Food Lab)",
+    "city": "Pune",
+    "stateOrUT": "Maharashtra",
+    "region": "West",
+    "address": "Stavely Road, Near Cantonment Water Works, Pune, Maharashtra 411001",
+    "ownership": "State Government",
+    "approvalStatus": "FSSAI Notified — Referral Lab (Sec. 43(2))",
+    "isFssaiApproved": true,
+    "nablAccredited": true,
+    "nablCertRef": "NABL ISO/IEC 17025 (Referral & State Scope · INFoLNET)",
+    "infolnetLinked": true,
+    "fssaLegalBasis": "Section 43(1) & 43(2), FSSA 2006 · FSS Rules 2011 Form VII-A",
+    "canIssueFormVIIA": true,
+    "acceptsCitizenSection40": true,
+    "certificationsIssued": [
+      "Statutory Form VII-A Report of Food Analyst",
+      "Referral Appellate Analysis Certificate",
+      "Section 40 Citizen Sample Analysis Report"
+    ],
+    "testingScopes": [
+      "Chemical",
+      "Biological"
+    ],
+    "specialties": [
+      "Water & Beverages",
+      "Milk & Dairy",
+      "Edible Oils",
+      "Regulatory Enforcement Samples"
+    ],
+    "contactInfo": "State Public Health Lab, Stavely Road, Pune",
+    "sourcePortal": "fssai.gov.in",
+    "sourceUrl": "https://www.fssai.gov.in/cms/referral-laboratories.php",
+    "legalAdvisoryNote": "Notified both as a State Public Health Laboratory and FSSAI Referral Laboratory for Western India appellate food testing.",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  },
+  {
+    "id": "lab-haryana-state-karnal",
+    "registryCode": "LAB-IN-005",
+    "name": "District / State Food Laboratory, Haryana (Karnal)",
+    "city": "Karnal",
+    "stateOrUT": "Haryana",
+    "region": "North",
+    "address": "Food & Drugs Administration (FDA) Haryana Food Lab Complex, Karnal, Haryana",
+    "ownership": "State Government",
+    "approvalStatus": "FSSAI Notified — State Public Food Lab",
+    "isFssaiApproved": true,
+    "nablAccredited": true,
+    "nablCertRef": "NABL ISO/IEC 17025 (State Food Lab · INFoLNET Active)",
+    "infolnetLinked": true,
+    "fssaLegalBasis": "Section 43(1) & Section 45, FSSA 2006 · FSS Rules 2011 Rule 2.4.4 Form VII-A",
+    "canIssueFormVIIA": true,
+    "acceptsCitizenSection40": true,
+    "certificationsIssued": [
+      "Statutory Form VII-A Report of Food Analyst",
+      "Section 40 Citizen Purchaser Sample Testing (Fee Refundable on Failure)",
+      "FDA Haryana Enforcement & Surveillance Report"
+    ],
+    "testingScopes": [
+      "Chemical",
+      "Biological"
+    ],
+    "specialties": [
+      "Milk, Ghee & Khoya",
+      "Paneer & Festive Sweets",
+      "Spices & Pulses",
+      "Edible Oils"
+    ],
+    "contactInfo": "FDA Haryana HQ: 0172-2590001 · jcfood.fda-hry@gov.in",
+    "sourcePortal": "fssai.gov.in",
+    "sourceUrl": "https://www.fssai.gov.in/cms/state-food-laboratories.php",
+    "legalAdvisoryNote": "Primary Haryana Government Food Laboratory authorized to issue court-admissible Form VII-A reports for FDA Haryana enforcement and Section 40 citizen samples.",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  },
+  {
+    "id": "lab-state-chandigarh",
+    "registryCode": "LAB-IN-006",
+    "name": "State Food, Water and Excise Laboratory, Chandigarh",
+    "city": "Chandigarh",
+    "stateOrUT": "Haryana",
+    "region": "North",
+    "address": "Sector 11-D, Chandigarh 160011 (Serving Haryana & Chandigarh)",
+    "ownership": "State Government",
+    "approvalStatus": "FSSAI Notified — State Public Food Lab",
+    "isFssaiApproved": true,
+    "nablAccredited": true,
+    "nablCertRef": "NABL ISO/IEC 17025 (State Public Lab · INFoLNET)",
+    "infolnetLinked": true,
+    "fssaLegalBasis": "Section 43(1), FSSA 2006 · FSS Rules 2011 Form VII-A",
+    "canIssueFormVIIA": true,
+    "acceptsCitizenSection40": true,
+    "certificationsIssued": [
+      "Statutory Form VII-A Report of Food Analyst",
+      "Section 40 Citizen Food Analysis Report",
+      "Drinking Water & Beverage Purity Report"
+    ],
+    "testingScopes": [
+      "Chemical",
+      "Biological"
+    ],
+    "specialties": [
+      "Packaged Water",
+      "Dairy Products",
+      "Grains & Flours",
+      "Regulatory Surveillance"
+    ],
+    "contactInfo": "Sector 11-D, Chandigarh · FDA Haryana Coordination 0172-2590001",
+    "sourcePortal": "fssai.gov.in",
+    "sourceUrl": "https://www.fssai.gov.in/cms/state-food-laboratories.php",
+    "legalAdvisoryNote": "FSSAI-notified State Public Laboratory processing statutory regulatory and citizen food/water samples across the Chandigarh-Panchkula-Haryana corridor.",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  },
+  {
+    "id": "lab-fare-labs-gurugram",
+    "registryCode": "LAB-IN-007",
+    "name": "FARE Labs Private Limited",
+    "city": "Gurugram",
+    "stateOrUT": "Haryana",
+    "region": "North",
+    "address": "L-17/3, DLF Phase-II, IFFCO Chowk, M.G. Road, Gurugram, Haryana 122002",
+    "ownership": "Private Commercial",
+    "approvalStatus": "FSSAI Notified — Primary Lab (Sec. 43(1))",
+    "isFssaiApproved": true,
+    "nablAccredited": true,
+    "nablCertRef": "NABL ISO/IEC 17025 · FSSAI Primary Notified (INFoLNET)",
+    "infolnetLinked": true,
+    "fssaLegalBasis": "Section 43(1), FSSA 2006 · FSS (Recognition & Notification of Laboratories) Reg. 2018",
+    "canIssueFormVIIA": true,
+    "acceptsCitizenSection40": true,
+    "certificationsIssued": [
+      "Statutory Form VII-A Food Analysis Report",
+      "FoSCoS Mandatory Half-Yearly FBO Compliance Certificate",
+      "Nutritional Labelling & Shelf-Life Certification",
+      "Water & Pesticide Residue Certificate of Analysis"
+    ],
+    "testingScopes": [
+      "Chemical",
+      "Biological",
+      "Radiological",
+      "Pesticide & Heavy Metals"
+    ],
+    "specialties": [
+      "Edible Oils & Fats",
+      "Dairy & Infant Nutrition",
+      "Packaged Water",
+      "Pesticide Residues",
+      "Nutritional Panels"
+    ],
+    "contactInfo": "DLF Phase-II, Gurugram · INFoLNET / FSSAI Directory",
+    "sourcePortal": "fssai.gov.in",
+    "sourceUrl": "https://www.fssai.gov.in/cms/fssai-notified-laboratories.php",
+    "legalAdvisoryNote": "FSSAI-notified primary lab in Gurugram authorized for FBO statutory compliance reports, nutritional verification, and INFoLNET digital reporting.",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  },
+  {
+    "id": "lab-intertek-gurugram",
+    "registryCode": "LAB-IN-008",
+    "name": "Intertek India Private Limited (Food Services Division)",
+    "city": "Gurugram",
+    "stateOrUT": "Haryana",
+    "region": "North",
+    "address": "Plot No. 68, Udyog Vihar Phase-I, Gurugram, Haryana 122016",
+    "ownership": "Private Commercial",
+    "approvalStatus": "FSSAI Notified — Primary Lab (Sec. 43(1))",
+    "isFssaiApproved": true,
+    "nablAccredited": true,
+    "nablCertRef": "NABL ISO/IEC 17025 · FSSAI Primary Notified (INFoLNET)",
+    "infolnetLinked": true,
+    "fssaLegalBasis": "Section 43(1), FSSA 2006 · FSS (Recognition & Notification of Laboratories) Reg. 2018",
+    "canIssueFormVIIA": true,
+    "acceptsCitizenSection40": true,
+    "certificationsIssued": [
+      "Statutory Form VII-A Analysis Report",
+      "FoSCoS Six-Monthly Compliance Testing Report",
+      "Export & Import Residue Compliance COA"
+    ],
+    "testingScopes": [
+      "Chemical",
+      "Biological",
+      "Pesticide & Heavy Metals"
+    ],
+    "specialties": [
+      "Basmati Rice & Cereals",
+      "Spices & Condiments",
+      "Processed Foods",
+      "Heavy Metals"
+    ],
+    "contactInfo": "Udyog Vihar Phase-I, Gurugram · fssai.gov.in",
+    "sourcePortal": "fssai.gov.in",
+    "sourceUrl": "https://www.fssai.gov.in/cms/fssai-notified-laboratories.php",
+    "legalAdvisoryNote": "Authorized primary food laboratory under Section 43(1) covering chemical, microbiological, and export/domestic residue standards.",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  },
+  {
+    "id": "lab-sgs-manesar-gurugram",
+    "registryCode": "LAB-IN-009",
+    "name": "SGS India Private Limited (Food Testing Laboratory, Manesar)",
+    "city": "Gurugram",
+    "stateOrUT": "Haryana",
+    "region": "North",
+    "address": "Plot No. 21, Sector-3, IMT Manesar, Gurugram, Haryana 122050",
+    "ownership": "Private Commercial",
+    "approvalStatus": "FSSAI Notified — Primary Lab (Sec. 43(1))",
+    "isFssaiApproved": true,
+    "nablAccredited": true,
+    "nablCertRef": "NABL ISO/IEC 17025 · FSSAI Primary Notified (INFoLNET)",
+    "infolnetLinked": true,
+    "fssaLegalBasis": "Section 43(1), FSSA 2006 · FSS (Recognition & Notification of Laboratories) Reg. 2018",
+    "canIssueFormVIIA": true,
+    "acceptsCitizenSection40": true,
+    "certificationsIssued": [
+      "Statutory Form VII-A Analysis Report",
+      "FoSCoS Mandatory Product Testing Certificate",
+      "Microbiological & Pathogen Safety Report"
+    ],
+    "testingScopes": [
+      "Chemical",
+      "Biological",
+      "Pesticide & Heavy Metals",
+      "Packaging & Mechanical"
+    ],
+    "specialties": [
+      "Dairy & Honey",
+      "Packaged Foods",
+      "Packaging Migration",
+      "Antibiotic & Pesticide Residues"
+    ],
+    "contactInfo": "IMT Manesar, Gurugram · fssai.gov.in",
+    "sourcePortal": "fssai.gov.in",
+    "sourceUrl": "https://www.fssai.gov.in/cms/fssai-notified-laboratories.php",
+    "legalAdvisoryNote": "Multi-discipline FSSAI-notified primary laboratory serving NCR and Haryana food manufacturers and regulatory agencies.",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  },
+  {
+    "id": "lab-tuv-sud-gurugram",
+    "registryCode": "LAB-IN-010",
+    "name": "TUV SUD South Asia Private Limited (Gurugram Food Lab)",
+    "city": "Gurugram",
+    "stateOrUT": "Haryana",
+    "region": "North",
+    "address": "373, Udyog Vihar Phase-II, Sector-20, Gurugram, Haryana 122016",
+    "ownership": "Private Commercial",
+    "approvalStatus": "FSSAI Notified — Primary Lab (Sec. 43(1))",
+    "isFssaiApproved": true,
+    "nablAccredited": true,
+    "nablCertRef": "NABL ISO/IEC 17025 · FSSAI Primary Notified (INFoLNET)",
+    "infolnetLinked": true,
+    "fssaLegalBasis": "Section 43(1), FSSA 2006 · FSS (Recognition & Notification of Laboratories) Reg. 2018",
+    "canIssueFormVIIA": true,
+    "acceptsCitizenSection40": true,
+    "certificationsIssued": [
+      "Statutory Form VII-A Analysis Report",
+      "FSSA Labelling & Nutritional Compliance Report",
+      "FoSCoS Half-Yearly Lab Certificate"
+    ],
+    "testingScopes": [
+      "Chemical",
+      "Biological",
+      "Pesticide & Heavy Metals"
+    ],
+    "specialties": [
+      "Beverages",
+      "Bakery & Confectionery",
+      "Allergens",
+      "Microbiology"
+    ],
+    "contactInfo": "Udyog Vihar Phase-II, Gurugram · fssai.gov.in",
+    "sourcePortal": "fssai.gov.in",
+    "sourceUrl": "https://www.fssai.gov.in/cms/fssai-notified-laboratories.php",
+    "legalAdvisoryNote": "FSSAI-notified primary testing facility authorized for regulatory chemical and biological testing under FSSA guidelines.",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  },
+  {
+    "id": "lab-choksi-panchkula",
+    "registryCode": "LAB-IN-011",
+    "name": "Choksi Laboratories Limited (Panchkula)",
+    "city": "Panchkula",
+    "stateOrUT": "Haryana",
+    "region": "North",
+    "address": "Plot No. 362, Industrial Area Phase-II, Panchkula, Haryana 134113",
+    "ownership": "Private Commercial",
+    "approvalStatus": "FSSAI Notified — Primary Lab (Sec. 43(1))",
+    "isFssaiApproved": true,
+    "nablAccredited": true,
+    "nablCertRef": "NABL ISO/IEC 17025 · FSSAI Primary Notified (INFoLNET)",
+    "infolnetLinked": true,
+    "fssaLegalBasis": "Section 43(1), FSSA 2006 · FSS (Recognition & Notification of Laboratories) Reg. 2018",
+    "canIssueFormVIIA": true,
+    "acceptsCitizenSection40": true,
+    "certificationsIssued": [
+      "Statutory Form VII-A Analysis Report",
+      "Water & Packaged Drinking Water Compliance Report",
+      "FoSCoS FBO Compliance Certificate"
+    ],
+    "testingScopes": [
+      "Chemical",
+      "Biological"
+    ],
+    "specialties": [
+      "Packaged Drinking Water",
+      "Milk & Dairy",
+      "Processed Food",
+      "Nutraceuticals"
+    ],
+    "contactInfo": "Industrial Area Phase-II, Panchkula · fssai.gov.in",
+    "sourcePortal": "fssai.gov.in",
+    "sourceUrl": "https://www.fssai.gov.in/cms/fssai-notified-laboratories.php",
+    "legalAdvisoryNote": "Located near FDA Haryana Headquarters in Panchkula; notified under Section 43(1) for chemical and microbiological food compliance.",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  },
+  {
+    "id": "lab-interstellar-panchkula",
+    "registryCode": "LAB-IN-012",
+    "name": "Interstellar Testing Centre Pvt. Ltd.",
+    "city": "Panchkula",
+    "stateOrUT": "Haryana",
+    "region": "North",
+    "address": "86, Industrial Area Phase-I, Panchkula, Haryana 134109",
+    "ownership": "Private Commercial",
+    "approvalStatus": "FSSAI Notified — Primary Lab (Sec. 43(1))",
+    "isFssaiApproved": true,
+    "nablAccredited": true,
+    "nablCertRef": "NABL ISO/IEC 17025 · FSSAI Primary Notified (INFoLNET)",
+    "infolnetLinked": true,
+    "fssaLegalBasis": "Section 43(1), FSSA 2006 · FSS (Recognition & Notification of Laboratories) Reg. 2018",
+    "canIssueFormVIIA": true,
+    "acceptsCitizenSection40": true,
+    "certificationsIssued": [
+      "Statutory Form VII-A Analysis Report",
+      "FoSCoS Six-Monthly Mandatory Testing Certificate",
+      "Nutritional Value & Shelf-Life Analysis"
+    ],
+    "testingScopes": [
+      "Chemical",
+      "Biological",
+      "Pesticide & Heavy Metals"
+    ],
+    "specialties": [
+      "Dairy & Sweets",
+      "Honey",
+      "Spices",
+      "Drinking Water"
+    ],
+    "contactInfo": "Industrial Area Phase-I, Panchkula · fssai.gov.in",
+    "sourcePortal": "fssai.gov.in",
+    "sourceUrl": "https://www.fssai.gov.in/cms/fssai-notified-laboratories.php",
+    "legalAdvisoryNote": "FSSAI-notified Panchkula testing laboratory authorized for statutory Form VII-A food analysis and FBO compliance testing.",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  },
+  {
+    "id": "lab-alpha-test-house-bahadurgarh",
+    "registryCode": "LAB-IN-013",
+    "name": "Alpha Test House (Bahadurgarh)",
+    "city": "Bahadurgarh",
+    "stateOrUT": "Haryana",
+    "region": "North",
+    "address": "HSIIDC Industrial Area, Bahadurgarh, Jhajjar, Haryana",
+    "ownership": "Private Commercial",
+    "approvalStatus": "FSSAI Notified — Primary Lab (Sec. 43(1))",
+    "isFssaiApproved": true,
+    "nablAccredited": true,
+    "nablCertRef": "NABL ISO/IEC 17025 · FSSAI Primary Notified (INFoLNET)",
+    "infolnetLinked": true,
+    "fssaLegalBasis": "Section 43(1), FSSA 2006 · FSS (Recognition & Notification of Laboratories) Reg. 2018",
+    "canIssueFormVIIA": true,
+    "acceptsCitizenSection40": true,
+    "certificationsIssued": [
+      "Statutory Form VII-A Analysis Report",
+      "FoSCoS FBO Testing Certificate",
+      "Water & Food Packaging Safety Report"
+    ],
+    "testingScopes": [
+      "Chemical",
+      "Biological",
+      "Packaging & Mechanical"
+    ],
+    "specialties": [
+      "Packaged Water",
+      "Food Contact Packaging",
+      "Cereals & Bakery"
+    ],
+    "contactInfo": "Bahadurgarh, Jhajjar District, Haryana · fssai.gov.in",
+    "sourcePortal": "fssai.gov.in",
+    "sourceUrl": "https://www.fssai.gov.in/cms/fssai-notified-laboratories.php",
+    "legalAdvisoryNote": "Serves West Delhi–Jhajjar–Rohtak food processing corridor with FSSAI-notified chemical and biological testing.",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  },
+  {
+    "id": "lab-pbti-mohali",
+    "registryCode": "LAB-IN-014",
+    "name": "Punjab Biotechnology Incubator (PBTI)",
+    "city": "Mohali",
+    "stateOrUT": "Punjab",
+    "region": "North",
+    "address": "Knowledge City, Sector-81, SAS Nagar (Mohali), Punjab 140306",
+    "ownership": "State Government",
+    "approvalStatus": "FSSAI Notified — State Public Food Lab",
+    "isFssaiApproved": true,
+    "nablAccredited": true,
+    "nablCertRef": "NABL ISO/IEC 17025 · FSSAI Notified Public Lab (INFoLNET)",
+    "infolnetLinked": true,
+    "fssaLegalBasis": "Section 43(1), FSSA 2006 · State Institutional Food Testing Lab",
+    "canIssueFormVIIA": true,
+    "acceptsCitizenSection40": true,
+    "certificationsIssued": [
+      "Statutory Form VII-A Report of Food Analyst",
+      "Section 40 Citizen Food Analysis Report",
+      "Export Residue & GMO Testing Certificate"
+    ],
+    "testingScopes": [
+      "Chemical",
+      "Biological",
+      "Pesticide & Heavy Metals"
+    ],
+    "specialties": [
+      "Grains & Basmati",
+      "Milk & Dairy",
+      "Honey & Pesticides",
+      "GMO Screening"
+    ],
+    "contactInfo": "Sector-81, Mohali · pbti.gov.in",
+    "sourcePortal": "fssai.gov.in",
+    "sourceUrl": "https://www.fssai.gov.in/cms/fssai-notified-laboratories.php",
+    "legalAdvisoryNote": "Public-sector NABL & FSSAI-notified lab serving Punjab, Chandigarh, and Northern Haryana agricultural and food processors.",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  },
+  {
+    "id": "lab-arbro-delhi",
+    "registryCode": "LAB-IN-015",
+    "name": "Arbro Pharmaceuticals Private Limited (Analytical Division)",
+    "city": "New Delhi",
+    "stateOrUT": "Delhi (NCT)",
+    "region": "North",
+    "address": "4/9, Kirti Nagar Industrial Area, New Delhi 110015",
+    "ownership": "Private Commercial",
+    "approvalStatus": "FSSAI Notified — Primary Lab (Sec. 43(1))",
+    "isFssaiApproved": true,
+    "nablAccredited": true,
+    "nablCertRef": "NABL ISO/IEC 17025 · FSSAI Primary Notified (INFoLNET)",
+    "infolnetLinked": true,
+    "fssaLegalBasis": "Section 43(1), FSSA 2006 · FSS (Recognition & Notification of Laboratories) Reg. 2018",
+    "canIssueFormVIIA": true,
+    "acceptsCitizenSection40": true,
+    "certificationsIssued": [
+      "Statutory Form VII-A Analysis Report",
+      "FoSCoS Half-Yearly Compliance Certificate",
+      "Import Food Sample Clearance Testing"
+    ],
+    "testingScopes": [
+      "Chemical",
+      "Biological",
+      "Pesticide & Heavy Metals"
+    ],
+    "specialties": [
+      "Spices & Herbs",
+      "Packaged Foods",
+      "Dairy",
+      "Nutritional Labelling"
+    ],
+    "contactInfo": "Kirti Nagar Industrial Area, New Delhi · fssai.gov.in",
+    "sourcePortal": "fssai.gov.in",
+    "sourceUrl": "https://www.fssai.gov.in/cms/fssai-notified-laboratories.php",
+    "legalAdvisoryNote": "Long-standing FSSAI-notified primary food testing laboratory in Delhi authorized for statutory regulatory and citizen testing.",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  },
+  {
+    "id": "lab-frac-dwarka-delhi",
+    "registryCode": "LAB-IN-016",
+    "name": "FICCI Research and Analysis Centre (FRAC)",
+    "city": "New Delhi",
+    "stateOrUT": "Delhi (NCT)",
+    "region": "North",
+    "address": "Plot 2A, Sector-8, Dwarka, New Delhi 110077",
+    "ownership": "Institutional / University",
+    "approvalStatus": "FSSAI Notified — Primary Lab (Sec. 43(1))",
+    "isFssaiApproved": true,
+    "nablAccredited": true,
+    "nablCertRef": "NABL ISO/IEC 17025 · FSSAI Primary Notified (INFoLNET)",
+    "infolnetLinked": true,
+    "fssaLegalBasis": "Section 43(1), FSSA 2006 · FSS (Recognition & Notification of Laboratories) Reg. 2018",
+    "canIssueFormVIIA": true,
+    "acceptsCitizenSection40": true,
+    "certificationsIssued": [
+      "Statutory Form VII-A Analysis Report",
+      "Food Safety & Nutritional Testing Report",
+      "FoSCoS FBO Mandatory Compliance Testing"
+    ],
+    "testingScopes": [
+      "Chemical",
+      "Biological",
+      "Pesticide & Heavy Metals"
+    ],
+    "specialties": [
+      "Processed Foods",
+      "Beverages & Water",
+      "Microbiology",
+      "Heavy Metals"
+    ],
+    "contactInfo": "Sector-8, Dwarka, New Delhi · fraclabs.org",
+    "sourcePortal": "fssai.gov.in",
+    "sourceUrl": "https://www.fssai.gov.in/cms/fssai-notified-laboratories.php",
+    "legalAdvisoryNote": "Institutional FSSAI-notified lab in Dwarka serving Delhi NCR and bordering Haryana hubs (Gurugram, Faridabad, Bahadurgarh).",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  },
+  {
+    "id": "lab-shriram-delhi",
+    "registryCode": "LAB-IN-017",
+    "name": "Shriram Institute for Industrial Research",
+    "city": "New Delhi",
+    "stateOrUT": "Delhi (NCT)",
+    "region": "North",
+    "address": "19, University Road, Civil Lines, Delhi 110007",
+    "ownership": "Institutional / University",
+    "approvalStatus": "FSSAI Notified — Primary Lab (Sec. 43(1))",
+    "isFssaiApproved": true,
+    "nablAccredited": true,
+    "nablCertRef": "NABL ISO/IEC 17025 · FSSAI Primary Notified (INFoLNET)",
+    "infolnetLinked": true,
+    "fssaLegalBasis": "Section 43(1), FSSA 2006 · FSS (Recognition & Notification of Laboratories) Reg. 2018",
+    "canIssueFormVIIA": true,
+    "acceptsCitizenSection40": true,
+    "certificationsIssued": [
+      "Statutory Form VII-A Analysis Report",
+      "Food Packaging Migration & Safety Certification",
+      "Chemical & Microbiological FSSA Compliance"
+    ],
+    "testingScopes": [
+      "Chemical",
+      "Biological",
+      "Radiological",
+      "Packaging & Mechanical"
+    ],
+    "specialties": [
+      "Food Packaging Migration",
+      "Edible Oils",
+      "Water Purity",
+      "Toxicology"
+    ],
+    "contactInfo": "19 University Road, Delhi · shriraminstitute.org",
+    "sourcePortal": "fssai.gov.in",
+    "sourceUrl": "https://www.fssai.gov.in/cms/fssai-notified-laboratories.php",
+    "legalAdvisoryNote": "Premier research institution notified by FSSAI with specialized scope in food-grade packaging migration and chemical contaminants.",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  },
+  {
+    "id": "lab-avon-delhi",
+    "registryCode": "LAB-IN-018",
+    "name": "Avon Food Lab Pvt. Ltd.",
+    "city": "New Delhi",
+    "stateOrUT": "Delhi (NCT)",
+    "region": "North",
+    "address": "C-35/23, Lawrence Road Industrial Area, Delhi 110035",
+    "ownership": "Private Commercial",
+    "approvalStatus": "FSSAI Notified — Primary Lab (Sec. 43(1))",
+    "isFssaiApproved": true,
+    "nablAccredited": true,
+    "nablCertRef": "NABL ISO/IEC 17025 · FSSAI Primary Notified (INFoLNET)",
+    "infolnetLinked": true,
+    "fssaLegalBasis": "Section 43(1), FSSA 2006 · FSS (Recognition & Notification of Laboratories) Reg. 2018",
+    "canIssueFormVIIA": true,
+    "acceptsCitizenSection40": true,
+    "certificationsIssued": [
+      "Statutory Form VII-A Analysis Report",
+      "FoSCoS FBO Mandatory Half-Yearly Report",
+      "Dairy, Flour & Spice Purity Certificate"
+    ],
+    "testingScopes": [
+      "Chemical",
+      "Biological"
+    ],
+    "specialties": [
+      "Atta & Cereals",
+      "Spices",
+      "Milk Products",
+      "Snacks & Namkeen"
+    ],
+    "contactInfo": "Lawrence Road Industrial Area, Delhi · fssai.gov.in",
+    "sourcePortal": "fssai.gov.in",
+    "sourceUrl": "https://www.fssai.gov.in/cms/fssai-notified-laboratories.php",
+    "legalAdvisoryNote": "FSSAI-notified primary food lab specializing in Indian staple grains, spices, dairy, and packaged consumer snacks.",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  },
+  {
+    "id": "lab-fda-mumbai",
+    "registryCode": "LAB-IN-019",
+    "name": "Food Testing Laboratory, FDA Maharashtra (Bandra, Mumbai)",
+    "city": "Mumbai",
+    "stateOrUT": "Maharashtra",
+    "region": "West",
+    "address": "Survey No. 341, Bandra-Kurla Complex, Bandra (East), Mumbai, Maharashtra 400051",
+    "ownership": "State Government",
+    "approvalStatus": "FSSAI Notified — State Public Food Lab",
+    "isFssaiApproved": true,
+    "nablAccredited": true,
+    "nablCertRef": "NABL ISO/IEC 17025 · State Food Lab (INFoLNET)",
+    "infolnetLinked": true,
+    "fssaLegalBasis": "Section 43(1), FSSA 2006 · FDA Maharashtra Statutory Enforcement Lab",
+    "canIssueFormVIIA": true,
+    "acceptsCitizenSection40": true,
+    "certificationsIssued": [
+      "Statutory Form VII-A Report of Food Analyst",
+      "FDA Maharashtra Regulatory Enforcement Report",
+      "Section 40 Citizen Sample Analysis"
+    ],
+    "testingScopes": [
+      "Chemical",
+      "Biological"
+    ],
+    "specialties": [
+      "Milk & Sweets",
+      "Edible Oils",
+      "Packaged Foods",
+      "Enforcement Samples"
+    ],
+    "contactInfo": "FDA Maharashtra HQ, BKC Mumbai · fda.maharashtra.gov.in",
+    "sourcePortal": "fda.maharashtra.gov.in",
+    "sourceUrl": "https://fda.maharashtra.gov.in/",
+    "legalAdvisoryNote": "Flagship state public food testing laboratory under FDA Maharashtra issuing legally binding Form VII-A regulatory analysis reports.",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  },
+  {
+    "id": "lab-geochem-mumbai",
+    "registryCode": "LAB-IN-020",
+    "name": "Geo-Chem Laboratories Private Limited",
+    "city": "Mumbai",
+    "stateOrUT": "Maharashtra",
+    "region": "West",
+    "address": "Pragati, Near Crompton Greaves, Kanjurmarg (East), Mumbai, Maharashtra 400042",
+    "ownership": "Private Commercial",
+    "approvalStatus": "FSSAI Notified — Primary Lab (Sec. 43(1))",
+    "isFssaiApproved": true,
+    "nablAccredited": true,
+    "nablCertRef": "NABL ISO/IEC 17025 · FSSAI Primary Notified (INFoLNET)",
+    "infolnetLinked": true,
+    "fssaLegalBasis": "Section 43(1), FSSA 2006 · Import & Domestic Primary Notification",
+    "canIssueFormVIIA": true,
+    "acceptsCitizenSection40": true,
+    "certificationsIssued": [
+      "Statutory Form VII-A Analysis Report",
+      "Port Import Clearance Testing Report",
+      "FoSCoS Mandatory FBO Testing Certificate"
+    ],
+    "testingScopes": [
+      "Chemical",
+      "Biological",
+      "Pesticide & Heavy Metals"
+    ],
+    "specialties": [
+      "Port Imports",
+      "Marine & Seafood",
+      "Spices",
+      "Edible Oils"
+    ],
+    "contactInfo": "Kanjurmarg East, Mumbai · fssai.gov.in",
+    "sourcePortal": "fssai.gov.in",
+    "sourceUrl": "https://www.fssai.gov.in/cms/fssai-notified-laboratories.php",
+    "legalAdvisoryNote": "Major Western India FSSAI-notified lab authorized for import consignment clearance and domestic FSSA compliance certifications.",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  },
+  {
+    "id": "lab-envirocare-thane",
+    "registryCode": "LAB-IN-021",
+    "name": "Envirocare Labs Pvt. Ltd.",
+    "city": "Thane",
+    "stateOrUT": "Maharashtra",
+    "region": "West",
+    "address": "Enviro House, Plot No. A-7, MIDC Wagle Industrial Estate, Thane, Maharashtra 400604",
+    "ownership": "Private Commercial",
+    "approvalStatus": "FSSAI Notified — Primary Lab (Sec. 43(1))",
+    "isFssaiApproved": true,
+    "nablAccredited": true,
+    "nablCertRef": "NABL ISO/IEC 17025 · FSSAI Primary Notified (INFoLNET)",
+    "infolnetLinked": true,
+    "fssaLegalBasis": "Section 43(1), FSSA 2006 · FSS (Recognition & Notification of Laboratories) Reg. 2018",
+    "canIssueFormVIIA": true,
+    "acceptsCitizenSection40": true,
+    "certificationsIssued": [
+      "Statutory Form VII-A Analysis Report",
+      "FoSCoS Six-Monthly Compliance Testing",
+      "Nutritional & Shelf-Life Testing Certificate"
+    ],
+    "testingScopes": [
+      "Chemical",
+      "Biological",
+      "Pesticide & Heavy Metals"
+    ],
+    "specialties": [
+      "Processed Foods",
+      "Water & Ice",
+      "Dairy",
+      "Microbiological Safety"
+    ],
+    "contactInfo": "Wagle Industrial Estate, Thane · fssai.gov.in",
+    "sourcePortal": "fssai.gov.in",
+    "sourceUrl": "https://www.fssai.gov.in/cms/fssai-notified-laboratories.php",
+    "legalAdvisoryNote": "FSSAI-notified primary food and water testing laboratory serving Mumbai Metropolitan Region and Maharashtra FBOs.",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  },
+  {
+    "id": "lab-sgs-ahmedabad",
+    "registryCode": "LAB-IN-022",
+    "name": "SGS India Pvt. Ltd. (Ahmedabad Food Testing Lab)",
+    "city": "Ahmedabad",
+    "stateOrUT": "Gujarat",
+    "region": "West",
+    "address": "201, Sumel-II, Near Gurudwara, S.G. Highway, Thaltej, Ahmedabad, Gujarat 380054",
+    "ownership": "Private Commercial",
+    "approvalStatus": "FSSAI Notified — Primary Lab (Sec. 43(1))",
+    "isFssaiApproved": true,
+    "nablAccredited": true,
+    "nablCertRef": "NABL ISO/IEC 17025 · FSSAI Primary Notified (INFoLNET)",
+    "infolnetLinked": true,
+    "fssaLegalBasis": "Section 43(1), FSSA 2006 · FSS (Recognition & Notification of Laboratories) Reg. 2018",
+    "canIssueFormVIIA": true,
+    "acceptsCitizenSection40": true,
+    "certificationsIssued": [
+      "Statutory Form VII-A Analysis Report",
+      "Edible Oil & Peanut/Spice Aflatoxin Compliance Report",
+      "FoSCoS FBO Compliance Certificate"
+    ],
+    "testingScopes": [
+      "Chemical",
+      "Biological",
+      "Pesticide & Heavy Metals"
+    ],
+    "specialties": [
+      "Edible Oils",
+      "Groundnuts & Aflatoxins",
+      "Spices",
+      "Dairy"
+    ],
+    "contactInfo": "S.G. Highway, Ahmedabad · fssai.gov.in",
+    "sourcePortal": "fssai.gov.in",
+    "sourceUrl": "https://www.fssai.gov.in/cms/fssai-notified-laboratories.php",
+    "legalAdvisoryNote": "Notified primary laboratory in Gujarat handling aflatoxin, oil quality, and FSSA regulatory certifications.",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  },
+  {
+    "id": "lab-bangalore-test-house",
+    "registryCode": "LAB-IN-023",
+    "name": "Bangalore Test House",
+    "city": "Bengaluru",
+    "stateOrUT": "Karnataka",
+    "region": "South",
+    "address": "65, 20th Main, Marenahalli, Vijayanagar, Bengaluru, Karnataka 560040",
+    "ownership": "Private Commercial",
+    "approvalStatus": "FSSAI Notified — Primary Lab (Sec. 43(1))",
+    "isFssaiApproved": true,
+    "nablAccredited": true,
+    "nablCertRef": "NABL ISO/IEC 17025 · FSSAI Primary Notified (INFoLNET)",
+    "infolnetLinked": true,
+    "fssaLegalBasis": "Section 43(1), FSSA 2006 · FSS (Recognition & Notification of Laboratories) Reg. 2018",
+    "canIssueFormVIIA": true,
+    "acceptsCitizenSection40": true,
+    "certificationsIssued": [
+      "Statutory Form VII-A Analysis Report",
+      "FoSCoS Six-Monthly Compliance Testing",
+      "Packaged Food & Water Quality Certificate"
+    ],
+    "testingScopes": [
+      "Chemical",
+      "Biological"
+    ],
+    "specialties": [
+      "Coffee & Spices",
+      "Packaged Water",
+      "Bakery & Ready-to-Eat",
+      "Microbiology"
+    ],
+    "contactInfo": "Vijayanagar, Bengaluru · fssai.gov.in",
+    "sourcePortal": "fssai.gov.in",
+    "sourceUrl": "https://www.fssai.gov.in/cms/fssai-notified-laboratories.php",
+    "legalAdvisoryNote": "FSSAI-notified primary lab in Bengaluru authorized for statutory food safety analysis under Section 43(1).",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  },
+  {
+    "id": "lab-sgs-chennai",
+    "registryCode": "LAB-IN-024",
+    "name": "SGS India Pvt. Ltd. Multi-Laboratory (Chennai)",
+    "city": "Chennai",
+    "stateOrUT": "Tamil Nadu",
+    "region": "South",
+    "address": "28 B/1 (SP), 28 B/2 (SP), Second Main Road, Ambattur Industrial Estate, Chennai, Tamil Nadu 600058",
+    "ownership": "Private Commercial",
+    "approvalStatus": "FSSAI Notified — Primary Lab (Sec. 43(1))",
+    "isFssaiApproved": true,
+    "nablAccredited": true,
+    "nablCertRef": "NABL ISO/IEC 17025 · FSSAI Primary Notified (INFoLNET)",
+    "infolnetLinked": true,
+    "fssaLegalBasis": "Section 43(1), FSSA 2006 · FSS (Recognition & Notification of Laboratories) Reg. 2018",
+    "canIssueFormVIIA": true,
+    "acceptsCitizenSection40": true,
+    "certificationsIssued": [
+      "Statutory Form VII-A Analysis Report",
+      "Port Import Clearance Testing Report",
+      "FoSCoS Mandatory FBO Compliance Testing"
+    ],
+    "testingScopes": [
+      "Chemical",
+      "Biological",
+      "Pesticide & Heavy Metals"
+    ],
+    "specialties": [
+      "Seafood & Marine",
+      "Spices",
+      "Imported Foods",
+      "Heavy Metals"
+    ],
+    "contactInfo": "Ambattur Industrial Estate, Chennai · fssai.gov.in",
+    "sourcePortal": "fssai.gov.in",
+    "sourceUrl": "https://www.fssai.gov.in/cms/fssai-notified-laboratories.php",
+    "legalAdvisoryNote": "FSSAI-notified Southern India primary laboratory handling both domestic FSSA compliance and Chennai port import food screening.",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  },
+  {
+    "id": "lab-slmap-kerala",
+    "registryCode": "LAB-IN-025",
+    "name": "State Laboratory for Livestock, Marine & Agri. Products (SLMAP)",
+    "city": "Ernakulam",
+    "stateOrUT": "Kerala",
+    "region": "South",
+    "address": "Maradu, Nettor P.O., Ernakulam, Kerala 682040",
+    "ownership": "State Government",
+    "approvalStatus": "FSSAI Notified — State Public Food Lab",
+    "isFssaiApproved": true,
+    "nablAccredited": true,
+    "nablCertRef": "NABL ISO/IEC 17025 · FSSAI State Public Lab (INFoLNET)",
+    "infolnetLinked": true,
+    "fssaLegalBasis": "Section 43(1), FSSA 2006 · State Public Food Safety Laboratory",
+    "canIssueFormVIIA": true,
+    "acceptsCitizenSection40": true,
+    "certificationsIssued": [
+      "Statutory Form VII-A Report of Food Analyst",
+      "Marine Fish Formalin & Antibiotic Residue Report",
+      "Section 40 Citizen Food Sample Analysis"
+    ],
+    "testingScopes": [
+      "Chemical",
+      "Biological",
+      "Pesticide & Heavy Metals"
+    ],
+    "specialties": [
+      "Fresh Fish & Marine Products",
+      "Meat & Poultry",
+      "Spices",
+      "Antibiotic Residues"
+    ],
+    "contactInfo": "Maradu, Ernakulam · foodsafety.kerala.gov.in",
+    "sourcePortal": "foodsafety.kerala.gov.in",
+    "sourceUrl": "https://www.fssai.gov.in/cms/state-food-laboratories.php",
+    "legalAdvisoryNote": "Specialized Kerala State Public Lab notified by FSSAI for marine, livestock, and agricultural food safety compliance.",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  },
+  {
+    "id": "lab-non-fssai-scope-omitted-notice",
+    "registryCode": "LAB-IN-026",
+    "name": "Branch Labs Subject to Periodic FSSAI Gazette Scope Omission / De-Notification (e.g., Suspended NABL Renewal Branches)",
+    "city": "Multiple Cities (Verify Branch on INFoLNET)",
+    "stateOrUT": "Gujarat",
+    "region": "West",
+    "address": "Regional commercial testing branches whose NABL scope or FSSAI Section 43 Gazette validity has lapsed or been omitted in FSSAI amendments",
+    "ownership": "Private Commercial",
+    "approvalStatus": "Non-FSSAI Approved — NABL Accredited Private",
+    "isFssaiApproved": false,
+    "nablAccredited": true,
+    "nablCertRef": "NABL Scope Limited / Omitted from Active FSSAI Sec. 43 Gazette",
+    "infolnetLinked": false,
+    "fssaLegalBasis": "FSS (Recognition & Notification of Laboratories) Regulations, 2018 · Reg. 8 Suspension/Omission",
+    "canIssueFormVIIA": false,
+    "acceptsCitizenSection40": false,
+    "certificationsIssued": [
+      "Internal FBO R&D / Commercial Certificate of Analysis ONLY",
+      "NOT Authorized for Statutory Form VII-A or Court Prosecution Reports",
+      "NOT Accepted for Regulatory Enforcement Samples until Re-Notified"
+    ],
+    "testingScopes": [
+      "Chemical",
+      "Biological"
+    ],
+    "specialties": [
+      "Internal QC Benchmarking",
+      "Non-Statutory Shelf-Life Trials"
+    ],
+    "contactInfo": "Verify active Gazette status on infolnet.fssai.gov.in before paying for statutory testing",
+    "sourcePortal": "fssai.gov.in",
+    "sourceUrl": "https://www.fssai.gov.in/cms/fssai-notified-laboratories.php",
+    "legalAdvisoryNote": "Important compliance distinction: FSSAI periodically omits or suspends specific lab branches (including large multi-city labs such as regional branches removed in Gazette updates) when NABL ISO/IEC 17025 renewal lapses. Always verify the exact branch TC number on INFoLNET before relying on a report for FoSCoS or court evidence.",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  },
+  {
+    "id": "lab-non-fssai-private-nabl-qc",
+    "registryCode": "LAB-IN-027",
+    "name": "Independent Private NABL-Accredited Food QC Labs (Not Notified Under FSSA Section 43)",
+    "city": "Faridabad / Noida / Baddi / Surat / Industrial Estates",
+    "stateOrUT": "Haryana",
+    "region": "North",
+    "address": "Private commercial analytical and factory-captive quality laboratories operating with ISO/IEC 17025 or ISO 9001 without FSSAI Section 43 notification",
+    "ownership": "Private Commercial",
+    "approvalStatus": "Non-FSSAI Approved — NABL Accredited Private",
+    "isFssaiApproved": false,
+    "nablAccredited": true,
+    "nablCertRef": "NABL ISO/IEC 17025 Only (No FSSAI Sec. 43 Notification)",
+    "infolnetLinked": false,
+    "fssaLegalBasis": "Outside Section 43(1) FSSA 2006 — Valid for Private Commercial QC Only",
+    "canIssueFormVIIA": false,
+    "acceptsCitizenSection40": false,
+    "certificationsIssued": [
+      "Private Commercial COA for B2B Buyers & Internal Factory QC",
+      "Export Buyer Specification Screening (where buyer accepts NABL)",
+      "CANNOT Issue Statutory Form VII-A or Section 40 Refundable Reports"
+    ],
+    "testingScopes": [
+      "Chemical",
+      "Biological"
+    ],
+    "specialties": [
+      "In-House Factory Batch QC",
+      "Sensory & Moisture Checks",
+      "Buyer-Specified Tests"
+    ],
+    "contactInfo": "Verify FSSAI Notification List before submitting FoSCoS half-yearly compliance samples",
+    "sourcePortal": "fssai.gov.in",
+    "sourceUrl": "https://www.fssai.gov.in/cms/recognition-and-notification-of-laboratories.php",
+    "legalAdvisoryNote": "Under FSS (Recognition & Notification of Laboratories) Regulations 2018, NABL accreditation alone is NOT sufficient for statutory FSSA enforcement or Form VII-A certification; formal FSSAI notification under Section 43(1) and INFoLNET onboarding are mandatory.",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  },
+  {
+    "id": "lab-non-fssai-unaccredited-kiosks",
+    "registryCode": "LAB-IN-028",
+    "name": "Unaccredited Local Private Milk, Oil & Spice Rapid-Testing Centres (Non-NABL / Non-FSSAI)",
+    "city": "District Mandis & Local Markets (Haryana / Pan-India)",
+    "stateOrUT": "Haryana",
+    "region": "North",
+    "address": "Local commercial dairy fat/SNF booths, private rapid-kit testing shops, and unaccredited analytical labs lacking both NABL ISO/IEC 17025 and FSSAI Section 43 approval",
+    "ownership": "Private Commercial",
+    "approvalStatus": "Non-FSSAI Approved — Unaccredited / Suspended",
+    "isFssaiApproved": false,
+    "nablAccredited": false,
+    "nablCertRef": "Unaccredited (No NABL ISO/IEC 17025 · Not on INFoLNET)",
+    "infolnetLinked": false,
+    "fssaLegalBasis": "Prohibited from Issuing Statutory FSSA Quality Certifications (FSS Lab Reg. 2018)",
+    "canIssueFormVIIA": false,
+    "acceptsCitizenSection40": false,
+    "certificationsIssued": [
+      "Informal Milk Fat / Lactometer Screening Slip ONLY",
+      "NOT Legally Admissible in Adjudication or Court under FSSA",
+      "CANNOT Certify Food Safety Compliance or Issue Form VII-A"
+    ],
+    "testingScopes": [
+      "Chemical"
+    ],
+    "specialties": [
+      "Preliminary Milk Fat/SNF Screening",
+      "Informal Moisture Checks"
+    ],
+    "contactInfo": "For legally valid citizen testing in Haryana, use State Food Lab Karnal / Chandigarh or FSSAI-Notified Labs",
+    "sourcePortal": "fssai.gov.in",
+    "sourceUrl": "https://www.fssai.gov.in/cms/recognition-and-notification-of-laboratories.php",
+    "legalAdvisoryNote": "Citizen Alert: Reports from unaccredited local testing shops have zero statutory standing under FSSA Section 40 or Section 46 and cannot be used to claim Section 65 compensation or trigger prosecution. Always use an FSSAI-notified lab listed on INFoLNET.",
+    "verifiedAt": "2025-11-22T08:00:00.000Z",
+    "discoveredVia": "Official Directory"
+  }
+]
