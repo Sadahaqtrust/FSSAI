@@ -406,18 +406,18 @@ export function HaryanaCitizenAgent({
   return (
     <section
       id="citizen-agent"
-      className="border-t border-[#E5DFD3] bg-[#F3EFE7] py-16 sm:py-20"
+      className="border-t border-line bg-soft py-16 sm:py-20"
     >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-6 border-b border-[#D6CEBE] pb-6">
+        <div className="flex flex-wrap items-end justify-between gap-6 border-b border-line-strong pb-6">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium text-[#14532D]">
-              Haryana Citizen Voice &amp; Text Legal Agent · हिन्दी / English
+            <p className="text-xs font-medium text-brand">
+              Your Haryana AI helper · हिन्दी / English
             </p>
-            <h2 className="mt-2 font-serif text-3xl font-semibold leading-tight text-[#1C1917] sm:text-4xl">
-              Ask Your Food Safety Rights Under FSSA (2005 / 2006)
+            <h2 className="mt-2 font-serif text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+              Got a food safety question? Just ask <span aria-hidden="true">💬</span>
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#57534E]">
+            <p className="mt-3 text-sm leading-relaxed text-muted">
               Grounded directly in {statutesCount} FSSA Bare Act provisions, Parliamentary
               Amendments, FSS Rules 2011, and Haryana FDA enforcement protocols. Speak or type in
               Hindi or English for instant statutory guidance and voice read-aloud.
@@ -428,7 +428,7 @@ export function HaryanaCitizenAgent({
             <button
               type="button"
               onClick={handleDownloadOpenSourceBundle}
-              className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap border border-[#1C1917] bg-[#1C1917] px-4 py-2.5 text-xs font-medium text-[#FBF9F5] transition-colors duration-150 hover:bg-[#292524]"
+              className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap border border-ink bg-inverse px-4 py-2.5 text-xs font-medium text-on-inverse transition-colors duration-150 hover:bg-inverse-2 rounded-full"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Export Open-Source Agent Pack</span>
@@ -438,13 +438,13 @@ export function HaryanaCitizenAgent({
 
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left / Main Conversational Voice & Text Desk */}
-          <div className="flex flex-col border border-[#D6CEBE] bg-[#FBF9F5] lg:col-span-8">
+          <div className="flex flex-col border border-line-strong bg-surface lg:col-span-8">
             {/* Controls Header */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5DFD3] bg-[#F3EFE7]/60 px-5 py-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-soft/60 px-5 py-3.5">
               <div
                 role="group"
                 aria-label="Assistant language mode"
-                className="inline-flex border border-[#D6CEBE] bg-[#FBF9F5] p-0.5"
+                className="inline-flex border border-line-strong bg-surface p-0.5 rounded-full"
               >
                 {(
                   [
@@ -459,8 +459,8 @@ export function HaryanaCitizenAgent({
                     onClick={() => setLanguage(opt.id)}
                     className={`cursor-pointer whitespace-nowrap px-3 py-1.5 text-xs font-medium transition-colors duration-150 ${
                       language === opt.id
-                        ? 'bg-[#14532D] text-[#FBF9F5]'
-                        : 'text-[#57534E] hover:text-[#1C1917]'
+                        ? 'bg-brand text-on-brand'
+                        : 'text-muted hover:text-ink'
                     }`}
                   >
                     {opt.label}
@@ -473,7 +473,7 @@ export function HaryanaCitizenAgent({
                   aria-label="Select Haryana District"
                   value={district}
                   onChange={(e) => setDistrict(e.target.value)}
-                  className="h-9 border border-[#D6CEBE] bg-[#FBF9F5] px-2.5 text-xs text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                  className="h-9 border border-line-strong bg-surface px-2.5 text-xs text-ink focus:border-brand focus:outline-none rounded-full"
                 >
                   {HARYANA_DISTRICTS.map((d) => (
                     <option key={d} value={d}>
@@ -487,8 +487,8 @@ export function HaryanaCitizenAgent({
                   onClick={() => setAutoSpeak((v) => !v)}
                   className={`inline-flex h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap border px-3 text-xs font-medium transition-colors ${
                     autoSpeak
-                      ? 'border-[#14532D] bg-[#14532D]/10 text-[#14532D]'
-                      : 'border-[#D6CEBE] bg-[#FBF9F5] text-[#57534E]'
+                      ? 'border-brand bg-brand/10 text-brand'
+                      : 'border-line-strong bg-surface text-muted'
                   }`}
                 >
                   {autoSpeak ? (
@@ -502,8 +502,8 @@ export function HaryanaCitizenAgent({
             </div>
 
             {/* Quick Citizen Prompt Chips (Functional Buttons) */}
-            <div className="border-b border-[#E5DFD3] px-5 py-3">
-              <div className="text-[11px] font-medium text-[#57534E]">
+            <div className="border-b border-line px-5 py-3">
+              <div className="text-[11px] font-medium text-muted">
                 Common Haryana Citizen Questions — Click to ask:
               </div>
               <div className="mt-2 flex flex-wrap gap-2">
@@ -516,7 +516,7 @@ export function HaryanaCitizenAgent({
                       setLanguage(item.lang);
                       void sendQuery(item.query, item.lang, false);
                     }}
-                    className="cursor-pointer border border-[#D6CEBE] bg-[#F3EFE7]/70 px-3 py-1.5 text-left text-xs text-[#1C1917] transition-colors duration-150 hover:border-[#14532D] hover:bg-[#EBE6DF] disabled:opacity-50"
+                    className="cursor-pointer border border-line-strong bg-soft/70 px-3 py-1.5 text-left text-xs text-ink transition-colors duration-150 hover:border-brand hover:bg-soft2 disabled:opacity-50 rounded-full"
                   >
                     {item.label}
                   </button>
@@ -539,8 +539,8 @@ export function HaryanaCitizenAgent({
                     <div
                       className={`max-w-[92%] sm:max-w-[85%] ${
                         isUser
-                          ? 'bg-[#1C1917] px-4 py-3 text-sm text-[#FBF9F5]'
-                          : 'border border-[#E5DFD3] bg-[#F3EFE7]/55 p-5 text-sm text-[#1C1917]'
+                          ? 'bg-inverse px-4 py-3 text-sm text-on-inverse rounded-full'
+                          : 'border border-line bg-soft/55 p-5 text-sm text-ink rounded-2xl'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-4 pb-2 text-[11px] opacity-75">
@@ -554,7 +554,7 @@ export function HaryanaCitizenAgent({
                             type="button"
                             disabled={isLoadingTts}
                             onClick={() => void playMessageAudio(msg)}
-                            className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-[#14532D] hover:underline underline-offset-4 disabled:opacity-50"
+                            className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-brand hover:underline underline-offset-4 disabled:opacity-50"
                           >
                             {isLoadingTts ? (
                               <>
@@ -580,14 +580,14 @@ export function HaryanaCitizenAgent({
 
                       {/* Haryana Concrete Action Steps */}
                       {!isUser && msg.haryanaActionSteps && msg.haryanaActionSteps.length > 0 && (
-                        <div className="mt-4 border-t border-[#D6CEBE] pt-3.5">
-                          <div className="text-xs font-semibold text-[#14532D]">
+                        <div className="mt-4 border-t border-line-strong pt-3.5">
+                          <div className="text-xs font-semibold text-brand">
                             Haryana Citizen Action Steps
                           </div>
-                          <ol className="mt-2 space-y-1.5 text-xs leading-relaxed text-[#292524]">
+                          <ol className="mt-2 space-y-1.5 text-xs leading-relaxed text-ink2">
                             {msg.haryanaActionSteps.map((step, sIdx) => (
                               <li key={sIdx} className="flex gap-2">
-                                <span className="font-mono tabular-nums text-[#9A3412]">
+                                <span className="font-mono tabular-nums text-warn">
                                   {String(sIdx + 1).padStart(2, '0')}.
                                 </span>
                                 <span>{step}</span>
@@ -599,8 +599,8 @@ export function HaryanaCitizenAgent({
 
                       {/* Grounded Bare Act Citations */}
                       {!isUser && msg.citedStatutes && msg.citedStatutes.length > 0 && (
-                        <div className="mt-4 border-t border-[#D6CEBE] pt-3">
-                          <div className="text-[11px] font-medium text-[#57534E]">
+                        <div className="mt-4 border-t border-line-strong pt-3">
+                          <div className="text-[11px] font-medium text-muted">
                             Grounded Statutory References (Click to inspect Bare Act):
                           </div>
                           <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1.5">
@@ -609,7 +609,7 @@ export function HaryanaCitizenAgent({
                                 key={cite.id}
                                 type="button"
                                 onClick={() => onSelectStatuteId(cite.id)}
-                                className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-[#14532D] underline underline-offset-4 hover:text-[#0F3F22]"
+                                className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-brand underline underline-offset-4 hover:text-brand-deep"
                               >
                                 <BookOpen className="h-3 w-3 shrink-0" aria-hidden="true" />
                                 <span>{cite.citation}</span>
@@ -621,8 +621,8 @@ export function HaryanaCitizenAgent({
 
                       {/* Live Web Grounding links if enabled */}
                       {!isUser && msg.groundingSources && msg.groundingSources.length > 0 && (
-                        <div className="mt-3 border-t border-[#D6CEBE] pt-2.5">
-                          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#57534E]">
+                        <div className="mt-3 border-t border-line-strong pt-2.5">
+                          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted">
                             <span>Live Web Sources:</span>
                             {msg.groundingSources.slice(0, 3).map((src, idx) => {
                               const href = getSafeExternalUrl(src.url);
@@ -633,7 +633,7 @@ export function HaryanaCitizenAgent({
                                   href={href}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 text-[#14532D] hover:underline"
+                                  className="inline-flex items-center gap-1 text-brand hover:underline"
                                 >
                                   <span className="max-w-[180px] truncate">{src.title}</span>
                                   <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -649,8 +649,8 @@ export function HaryanaCitizenAgent({
               })}
 
               {(sending || transcribing) && (
-                <div className="flex items-center gap-2.5 text-xs text-[#57534E]">
-                  <Loader2 className="h-4 w-4 animate-spin text-[#14532D]" aria-hidden="true" />
+                <div className="flex items-center gap-2.5 text-xs text-muted">
+                  <Loader2 className="h-4 w-4 animate-spin text-brand" aria-hidden="true" />
                   <span>
                     {transcribing
                       ? 'Transcribing spoken Hindi/English voice query...'
@@ -665,9 +665,9 @@ export function HaryanaCitizenAgent({
             {error && (
               <div
                 role="alert"
-                className="mx-5 mb-3 flex items-start gap-2.5 border border-[#9A3412]/30 bg-[#FEF2F2] px-3.5 py-2.5 text-xs text-[#7F1D1D]"
+                className="mx-5 mb-3 flex items-start gap-2.5 border border-warn/30 bg-danger-soft px-3.5 py-2.5 text-xs text-danger rounded-full"
               >
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#9A3412]" aria-hidden="true" />
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-warn" aria-hidden="true" />
                 <span>{error}</span>
               </div>
             )}
@@ -675,7 +675,7 @@ export function HaryanaCitizenAgent({
             {/* Voice + Text Input Bar */}
             <form
               onSubmit={handleSubmitForm}
-              className="border-t border-[#E5DFD3] bg-[#F3EFE7]/50 p-4"
+              className="border-t border-line bg-soft/50 p-4"
             >
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <button
@@ -684,8 +684,8 @@ export function HaryanaCitizenAgent({
                   onClick={() => void handleToggleRecording()}
                   className={`inline-flex h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap px-4 text-xs font-medium transition-colors duration-150 disabled:opacity-50 ${
                     recording
-                      ? 'bg-[#9A3412] text-[#FBF9F5] hover:bg-[#7C2D12]'
-                      : 'border border-[#14532D] bg-[#FBF9F5] text-[#14532D] hover:bg-[#14532D] hover:text-[#FBF9F5]'
+                      ? 'bg-warn text-on-brand hover:bg-warn-deep'
+                      : 'border border-brand bg-surface text-brand hover:bg-brand hover:text-on-brand'
                   }`}
                 >
                   {recording ? (
@@ -714,26 +714,26 @@ export function HaryanaCitizenAgent({
                       : 'Type your food safety question in Hindi or English...'
                   }
                   aria-label="Ask Haryana food safety legal assistant"
-                  className="h-11 flex-1 border border-[#D6CEBE] bg-[#FBF9F5] px-3.5 text-sm text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#14532D] focus:outline-none"
+                  className="h-11 flex-1 border border-line-strong bg-surface px-3.5 text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none rounded-full"
                 />
 
                 <button
                   type="submit"
                   disabled={sending || transcribing || !input.trim()}
-                  className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap bg-[#14532D] px-5 text-xs font-medium text-[#FBF9F5] transition-colors duration-150 hover:bg-[#0F3F22] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap bg-brand px-5 text-xs font-medium text-on-brand transition-colors duration-150 hover:bg-brand-deep disabled:cursor-not-allowed disabled:opacity-50 rounded-full"
                 >
                   <Send className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Ask Agent</span>
                 </button>
               </div>
 
-              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 text-[11px] text-[#57534E]">
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 text-[11px] text-muted">
                 <label className="inline-flex cursor-pointer items-center gap-2">
                   <input
                     type="checkbox"
                     checked={useWebSearch}
                     onChange={(e) => setUseWebSearch(e.target.checked)}
-                    className="h-3.5 w-3.5 accent-[#14532D]"
+                    className="h-3.5 w-3.5 accent-brand"
                   />
                   <span>Augment Bare Act with live Google Search for newest Haryana circulars</span>
                 </label>
@@ -744,58 +744,58 @@ export function HaryanaCitizenAgent({
 
           {/* Right Sidebar: Haryana FDA Escalation Desk + Open-Source Deployment Details */}
           <aside className="space-y-6 lg:col-span-4">
-            <div className="border border-[#D6CEBE] bg-[#FBF9F5] p-6">
-              <p className="text-xs font-medium text-[#9A3412]">
+            <div className="border border-line-strong bg-surface p-6 rounded-2xl">
+              <p className="text-xs font-medium text-warn">
                 Haryana Official Escalation Desk
               </p>
-              <h3 className="mt-1.5 font-serif text-xl font-semibold text-[#1C1917]">
+              <h3 className="mt-1.5 font-serif text-xl font-semibold text-ink">
                 FDA Haryana &amp; Helplines
               </h3>
-              <dl className="mt-4 divide-y divide-[#E5DFD3] border-y border-[#E5DFD3] text-xs">
+              <dl className="mt-4 divide-y divide-line border-y border-line text-xs">
                 <div className="py-3">
-                  <dt className="text-[#57534E]">State Head Office</dt>
-                  <dd className="mt-0.5 font-medium text-[#1C1917]">
+                  <dt className="text-muted">State Head Office</dt>
+                  <dd className="mt-0.5 font-medium text-ink">
                     Food &amp; Drugs Administration (FDA) Haryana, SCO-94, Sector-5, Panchkula
                   </dd>
                 </div>
                 <div className="py-3">
-                  <dt className="text-[#57534E]">FDA Haryana Office Phones</dt>
-                  <dd className="mt-0.5 font-mono tabular-nums text-[#1C1917]">
+                  <dt className="text-muted">FDA Haryana Office Phones</dt>
+                  <dd className="mt-0.5 font-mono tabular-nums text-ink">
                     0172-2590001 · 0172-2582557 · 0172-2583189
                   </dd>
                 </div>
                 <div className="py-3">
-                  <dt className="text-[#57534E]">Official Grievance Emails</dt>
-                  <dd className="mt-0.5 font-mono text-[#14532D]">
+                  <dt className="text-muted">Official Grievance Emails</dt>
+                  <dd className="mt-0.5 font-mono text-brand">
                     jcfood.fda-hry@gov.in · haryanafda@gmail.com
                   </dd>
                 </div>
                 <div className="py-3">
-                  <dt className="text-[#57534E]">FSSAI National Toll-Free</dt>
-                  <dd className="mt-0.5 font-mono tabular-nums text-[#1C1917]">
+                  <dt className="text-muted">FSSAI National Toll-Free</dt>
+                  <dd className="mt-0.5 font-mono tabular-nums text-ink">
                     1800-11-2100 · foscos.fssai.gov.in
                   </dd>
                 </div>
                 <div className="py-3">
-                  <dt className="text-[#57534E]">Haryana Consumer Helplines</dt>
-                  <dd className="mt-0.5 font-mono tabular-nums text-[#1C1917]">
+                  <dt className="text-muted">Haryana Consumer Helplines</dt>
+                  <dd className="mt-0.5 font-mono tabular-nums text-ink">
                     1800-180-2087 · 1967
                   </dd>
                 </div>
               </dl>
             </div>
 
-            <div className="border border-[#D6CEBE] bg-[#FBF9F5] p-6">
-              <p className="text-xs font-medium text-[#14532D]">
+            <div className="border border-line-strong bg-surface p-6 rounded-2xl">
+              <p className="text-xs font-medium text-brand">
                 Open-Source Deployment Kit
               </p>
-              <h3 className="mt-1.5 font-serif text-xl font-semibold text-[#1C1917]">
+              <h3 className="mt-1.5 font-serif text-xl font-semibold text-ink">
                 Deploy on Self-Hosted Open-Source LLMs
               </h3>
-              <p className="mt-2.5 text-xs leading-relaxed text-[#57534E]">
+              <p className="mt-2.5 text-xs leading-relaxed text-muted">
                 Export the complete bilingual FSSA Bare Act + Amendments + Rules 2011 RAG corpus,
                 Haryana FDA escalation protocols, and ready-to-run Ollama{' '}
-                <span className="font-mono text-[#1C1917]">Modelfile</span> (compatible with
+                <span className="font-mono text-ink">Modelfile</span> (compatible with
                 Qwen2.5, Gemma 2, Llama 3.1, Whisper, and AI4Bharat / Bhashini voice stacks).
               </p>
 
@@ -803,26 +803,26 @@ export function HaryanaCitizenAgent({
                 <a
                   href="/api/agent/opensource-bundle"
                   download="sadahaq-haryana-fssa-agent-bundle.json"
-                  className="flex w-full items-center justify-between border border-[#D6CEBE] bg-[#F3EFE7] px-3.5 py-2.5 text-xs font-medium text-[#1C1917] transition-colors hover:bg-[#EBE6DF]"
+                  className="flex w-full items-center justify-between border border-line-strong bg-soft px-3.5 py-2.5 text-xs font-medium text-ink transition-colors hover:bg-soft2 rounded-full"
                 >
                   <span>Download Full Open-Source Bundle (.json)</span>
-                  <Download className="h-3.5 w-3.5 text-[#14532D]" aria-hidden="true" />
+                  <Download className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
                 </a>
 
                 <a
                   href="/api/statutes.json"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-between border border-[#D6CEBE] bg-[#FBF9F5] px-3.5 py-2.5 text-xs font-medium text-[#1C1917] transition-colors hover:bg-[#F3EFE7]"
+                  className="flex w-full items-center justify-between border border-line-strong bg-surface px-3.5 py-2.5 text-xs font-medium text-ink transition-colors hover:bg-soft rounded-full"
                 >
                   <span>Open Live Statutory RAG Feed (/api/statutes.json)</span>
-                  <ExternalLink className="h-3.5 w-3.5 text-[#14532D]" aria-hidden="true" />
+                  <ExternalLink className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
                 </a>
 
                 <button
                   type="button"
                   onClick={() => void handleCopyAgentEndpoint()}
-                  className="flex w-full cursor-pointer items-center justify-between border border-[#D6CEBE] bg-[#FBF9F5] px-3.5 py-2.5 text-xs font-medium text-[#1C1917] transition-colors hover:bg-[#F3EFE7]"
+                  className="flex w-full cursor-pointer items-center justify-between border border-line-strong bg-surface px-3.5 py-2.5 text-xs font-medium text-ink transition-colors hover:bg-soft rounded-full"
                 >
                   <span>
                     {copiedApi
@@ -830,9 +830,9 @@ export function HaryanaCitizenAgent({
                       : 'Copy REST Chat API Endpoint'}
                   </span>
                   {copiedApi ? (
-                    <Check className="h-3.5 w-3.5 text-[#14532D]" aria-hidden="true" />
+                    <Check className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
                   ) : (
-                    <Copy className="h-3.5 w-3.5 text-[#57534E]" aria-hidden="true" />
+                    <Copy className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
                   )}
                 </button>
               </div>

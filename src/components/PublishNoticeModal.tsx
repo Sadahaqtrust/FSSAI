@@ -112,33 +112,33 @@ export function PublishNoticeModal({ open, onClose, onCreated }: PublishNoticeMo
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C1917]/50 p-4 backdrop-blur-[1px]"
+      className="animate-fade-in fixed inset-0 z-50 flex items-center justify-center bg-inverse/50 p-3 backdrop-blur-[2px] sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="publish-modal-title"
       onClick={onClose}
     >
       <div
-        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto border border-[#D6CEBE] bg-[#FBF9F5] shadow-2xl"
+        className="animate-pop-in max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-line-strong bg-surface shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="sticky top-0 flex items-center justify-between border-b border-[#E5DFD3] bg-[#FBF9F5] px-6 py-4">
+        <div className="sticky top-0 flex items-center justify-between border-b border-line bg-surface px-6 py-4">
           <div>
             <h2
               id="publish-modal-title"
-              className="font-serif text-xl font-semibold text-[#1C1917]"
+              className="font-serif text-xl font-semibold text-ink"
             >
-              Publish Official FSSAI or State FDA Notice
+              Share an official notice
             </h2>
-            <p className="mt-0.5 text-xs text-[#57534E]">
-              Record a verified government advertisement for syndication on foodsafety.sadahaq.org
+            <p className="mt-0.5 text-xs text-muted">
+              Add a verified FSSAI or State FDA notice so others can see it on foodsafety.sadahaq.org
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="flex h-10 w-10 cursor-pointer items-center justify-center border border-[#E5DFD3] text-[#292524] hover:bg-[#F3EFE7]"
+            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-line text-ink2 hover:bg-soft"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -148,15 +148,15 @@ export function PublishNoticeModal({ open, onClose, onCreated }: PublishNoticeMo
           {error && (
             <div
               role="alert"
-              className="flex items-start gap-2.5 border border-[#9A3412]/30 bg-[#FEF2F2] px-4 py-3 text-sm text-[#7F1D1D]"
+              className="flex items-start gap-2.5 border border-warn/30 bg-danger-soft px-4 py-3 text-sm text-danger rounded-2xl"
             >
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#9A3412]" aria-hidden="true" />
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-warn" aria-hidden="true" />
               <span>{error}</span>
             </div>
           )}
 
           <div>
-            <label htmlFor="pub-title" className="block text-xs font-medium text-[#292524]">
+            <label htmlFor="pub-title" className="block text-xs font-medium text-ink2">
               Official Advertisement / Notice Headline
             </label>
             <input
@@ -166,20 +166,20 @@ export function PublishNoticeModal({ open, onClose, onCreated }: PublishNoticeMo
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Public Notice Prohibiting Unlicensed Bottled Water Plants"
-              className="mt-1.5 h-11 w-full border border-[#D6CEBE] bg-white px-3.5 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+              className="mt-1.5 h-11 w-full border border-line-strong bg-field px-3.5 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
             />
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="pub-state" className="block text-xs font-medium text-[#292524]">
+              <label htmlFor="pub-state" className="block text-xs font-medium text-ink2">
                 Jurisdiction
               </label>
               <select
                 id="pub-state"
                 value={stateOrUT}
                 onChange={(e) => handleStateChange(e.target.value)}
-                className="mt-1.5 h-11 w-full border border-[#D6CEBE] bg-white px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                className="mt-1.5 h-11 w-full border border-line-strong bg-field px-3 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
               >
                 {INDIAN_STATES_AND_UTS.map((s) => (
                   <option key={s} value={s}>
@@ -190,7 +190,7 @@ export function PublishNoticeModal({ open, onClose, onCreated }: PublishNoticeMo
             </div>
 
             <div>
-              <label htmlFor="pub-authority" className="block text-xs font-medium text-[#292524]">
+              <label htmlFor="pub-authority" className="block text-xs font-medium text-ink2">
                 Issuing Department Name
               </label>
               <input
@@ -199,21 +199,21 @@ export function PublishNoticeModal({ open, onClose, onCreated }: PublishNoticeMo
                 type="text"
                 value={authorityName}
                 onChange={(e) => setAuthorityName(e.target.value)}
-                className="mt-1.5 h-11 w-full border border-[#D6CEBE] bg-white px-3.5 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                className="mt-1.5 h-11 w-full border border-line-strong bg-field px-3.5 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
-              <label htmlFor="pub-category" className="block text-xs font-medium text-[#292524]">
+              <label htmlFor="pub-category" className="block text-xs font-medium text-ink2">
                 Category
               </label>
               <select
                 id="pub-category"
                 value={category}
                 onChange={(e) => setCategory(e.target.value as AdCategory)}
-                className="mt-1.5 h-11 w-full border border-[#D6CEBE] bg-white px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                className="mt-1.5 h-11 w-full border border-line-strong bg-field px-3 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
               >
                 {AD_CATEGORIES.map((c) => (
                   <option key={c} value={c}>
@@ -224,14 +224,14 @@ export function PublishNoticeModal({ open, onClose, onCreated }: PublishNoticeMo
             </div>
 
             <div>
-              <label htmlFor="pub-medium" className="block text-xs font-medium text-[#292524]">
+              <label htmlFor="pub-medium" className="block text-xs font-medium text-ink2">
                 Campaign Medium
               </label>
               <select
                 id="pub-medium"
                 value={medium}
                 onChange={(e) => setMedium(e.target.value as CampaignMedium)}
-                className="mt-1.5 h-11 w-full border border-[#D6CEBE] bg-white px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                className="mt-1.5 h-11 w-full border border-line-strong bg-field px-3 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
               >
                 {MEDIUMS.map((m) => (
                   <option key={m} value={m}>
@@ -242,7 +242,7 @@ export function PublishNoticeModal({ open, onClose, onCreated }: PublishNoticeMo
             </div>
 
             <div>
-              <label htmlFor="pub-date" className="block text-xs font-medium text-[#292524]">
+              <label htmlFor="pub-date" className="block text-xs font-medium text-ink2">
                 Publication Date
               </label>
               <input
@@ -251,14 +251,14 @@ export function PublishNoticeModal({ open, onClose, onCreated }: PublishNoticeMo
                 type="date"
                 value={publishedDate}
                 onChange={(e) => setPublishedDate(e.target.value)}
-                className="mt-1.5 h-11 w-full border border-[#D6CEBE] bg-white px-3 font-mono text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                className="mt-1.5 h-11 w-full border border-line-strong bg-field px-3 font-mono text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="pub-fssa" className="block text-xs font-medium text-[#292524]">
+              <label htmlFor="pub-fssa" className="block text-xs font-medium text-ink2">
                 FSSA Section / Regulation Reference
               </label>
               <input
@@ -266,12 +266,12 @@ export function PublishNoticeModal({ open, onClose, onCreated }: PublishNoticeMo
                 type="text"
                 value={fssaReference}
                 onChange={(e) => setFssaReference(e.target.value)}
-                className="mt-1.5 h-11 w-full border border-[#D6CEBE] bg-white px-3.5 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                className="mt-1.5 h-11 w-full border border-line-strong bg-field px-3.5 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
               />
             </div>
 
             <div>
-              <label htmlFor="pub-url" className="block text-xs font-medium text-[#292524]">
+              <label htmlFor="pub-url" className="block text-xs font-medium text-ink2">
                 Official Source URL (https://)
               </label>
               <input
@@ -281,13 +281,13 @@ export function PublishNoticeModal({ open, onClose, onCreated }: PublishNoticeMo
                 value={sourceUrl}
                 onChange={(e) => setSourceUrl(e.target.value)}
                 placeholder="https://fssai.gov.in/..."
-                className="mt-1.5 h-11 w-full border border-[#D6CEBE] bg-white px-3.5 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                className="mt-1.5 h-11 w-full border border-line-strong bg-field px-3.5 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="pub-tagline" className="block text-xs font-medium text-[#292524]">
+            <label htmlFor="pub-tagline" className="block text-xs font-medium text-ink2">
               Campaign Tagline or Slogan (Optional)
             </label>
             <input
@@ -296,12 +296,12 @@ export function PublishNoticeModal({ open, onClose, onCreated }: PublishNoticeMo
               value={campaignTagline}
               onChange={(e) => setCampaignTagline(e.target.value)}
               placeholder="e.g. Check the 14-digit FSSAI License Before Every Purchase"
-              className="mt-1.5 h-11 w-full border border-[#D6CEBE] bg-white px-3.5 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+              className="mt-1.5 h-11 w-full border border-line-strong bg-field px-3.5 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
             />
           </div>
 
           <div>
-            <label htmlFor="pub-summary" className="block text-xs font-medium text-[#292524]">
+            <label htmlFor="pub-summary" className="block text-xs font-medium text-ink2">
               Advertisement Summary &amp; Statutory Text
             </label>
             <textarea
@@ -311,12 +311,12 @@ export function PublishNoticeModal({ open, onClose, onCreated }: PublishNoticeMo
               value={summary}
               onChange={(e) => setSummary(e.target.value)}
               placeholder="Summarize the official advertisement, public warning, or compliance deadline..."
-              className="mt-1.5 w-full border border-[#D6CEBE] bg-white p-3.5 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+              className="mt-1.5 w-full border border-line-strong bg-field p-3.5 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
             />
           </div>
 
           <div>
-            <label htmlFor="pub-directives" className="block text-xs font-medium text-[#292524]">
+            <label htmlFor="pub-directives" className="block text-xs font-medium text-ink2">
               Key Citizen / FBO Directives (One per line)
             </label>
             <textarea
@@ -325,18 +325,18 @@ export function PublishNoticeModal({ open, onClose, onCreated }: PublishNoticeMo
               value={keyDirectives}
               onChange={(e) => setKeyDirectives(e.target.value)}
               placeholder={'Verify 14-digit license number on packaging\nReport violations on Food Safety Connect'}
-              className="mt-1.5 w-full border border-[#D6CEBE] bg-white p-3.5 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+              className="mt-1.5 w-full border border-line-strong bg-field p-3.5 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
             />
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E5DFD3] pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
             <div className="flex items-center gap-3 text-xs">
-              <span className="font-medium text-[#57534E]">Initial Status:</span>
+              <span className="font-medium text-muted">Initial Status:</span>
               <select
                 aria-label="Initial publishing status"
                 value={status}
                 onChange={(e) => setStatus(e.target.value as PublishStatus)}
-                className="h-9 border border-[#D6CEBE] bg-white px-2.5 text-xs text-[#1C1917]"
+                className="h-9 border border-line-strong bg-field px-2.5 text-xs text-ink rounded-full"
               >
                 <option value="Published">Published Live</option>
                 <option value="In Review">Save to Review Queue</option>
@@ -347,14 +347,14 @@ export function PublishNoticeModal({ open, onClose, onCreated }: PublishNoticeMo
               <button
                 type="button"
                 onClick={onClose}
-                className="cursor-pointer border border-[#D6CEBE] px-4 py-2 text-sm font-medium text-[#292524] hover:bg-[#F3EFE7]"
+                className="cursor-pointer border border-line-strong px-4 py-2 text-sm font-medium text-ink2 hover:bg-soft rounded-full"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={submitting}
-                className="cursor-pointer bg-[#14532D] px-5 py-2 text-sm font-medium text-[#FBF9F5] transition-colors duration-150 hover:bg-[#0F3F22] disabled:opacity-50"
+                className="cursor-pointer bg-brand px-5 py-2 text-sm font-medium text-on-brand transition-colors duration-150 hover:bg-brand-deep disabled:opacity-50 rounded-full"
               >
                 {submitting ? 'Saving...' : 'Save to Archive'}
               </button>

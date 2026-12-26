@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { motion } from 'motion/react';
 import {
   ArrowRight,
   CheckCircle2,
@@ -7,6 +8,8 @@ import {
   ExternalLink,
   Search,
   AlertCircle,
+  Sparkles,
+  ShieldCheck,
 } from 'lucide-react';
 import {
   AD_CATEGORIES,
@@ -20,6 +23,7 @@ import type { FssaStatute, StatutesApiResponse } from './types/statute.ts';
 import type { FoodTestingLab } from './types/lab.ts';
 import type { LabellingRecord } from './types/labelling.ts';
 import { TopBar } from './components/TopBar.tsx';
+import { ShareButton } from './components/ShareButton.tsx';
 import { EditorialImage } from './components/EditorialImage.tsx';
 import { NoticeDetailDrawer } from './components/NoticeDetailDrawer.tsx';
 import { LiveSweepDesk } from './components/LiveSweepDesk.tsx';
@@ -254,7 +258,7 @@ export default function App() {
   };
 
   return (
-    <div id="top" className="min-h-screen bg-[#FBF9F5] text-[#1C1917]">
+    <div id="top" className="min-h-screen bg-surface text-ink">
       <TopBar onOpenPublishModal={() => setPublishModalOpen(true)} />
 
       {/* Quiet transient editorial confirmation banner */}
@@ -262,47 +266,68 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="border-b border-[#14532D]/20 bg-[#14532D] px-5 py-2.5 text-center text-xs font-medium text-[#FBF9F5]"
+          className="border-b border-brand/20 bg-brand px-5 py-2.5 text-center text-xs font-medium text-on-brand"
         >
           {feedbackBanner}
         </div>
       )}
 
       <main>
-        {/* Institutional Hero Split (Pattern A) */}
-        <section className="mx-auto max-w-[1240px] px-5 pt-10 pb-12 sm:px-8 sm:pt-14">
-          <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
+        {/* Hero: friendly story-style intro */}
+        <section className="mx-auto max-w-[1240px] px-4 pt-8 pb-10 sm:px-8 sm:pt-14">
+          <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-10">
             <div className="flex flex-col justify-between lg:col-span-6">
-              <div>
-                <p className="text-xs font-medium text-[#57534E]">
-                  Public-Interest Food Safety Gazette · FSSA (2005 / 2006)
+              <div className="animate-rise-in">
+                <p className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3.5 py-1.5 text-xs font-semibold text-accent">
+                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Public-Interest Food Safety Gazette · FSSA (2005 / 2006)</span>
                 </p>
-                <h1 className="mt-4 font-serif text-4xl font-semibold leading-[1.12] tracking-tight text-[#1C1917] sm:text-5xl">
-                  Official FSSAI &amp; State FDA Advertisements Across India
+                <h1 className="mt-5 font-serif text-4xl leading-[1.08] font-bold tracking-tight text-ink sm:text-6xl">
+                  Check before you bite <span aria-hidden="true">🍽️</span>
                 </h1>
-                <p className="mt-5 max-w-xl text-base leading-relaxed text-[#57534E]">
-                  A single verified repository aggregating statutory public notices, consumer
-                  awareness campaigns, adulteration warnings, and labelling directives issued by
-                  FSSAI India and State Food &amp; Drug Administrations—curated for publication on{' '}
-                  <span className="font-medium text-[#1C1917]">foodsafety.sadahaq.org</span>.
+                <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+                  Ever wondered if that packet, sweet or street snack is really safe? We gather the
+                  official FSSAI and State Food &amp; Drug notices in one place, in plain English,
+                  so you and your family can spot a warning before it lands on your plate. Found
+                  something useful? Share it with your friends in one tap.
+                </p>
+                <p className="mt-3 text-sm text-muted">
+                  Curated for{' '}
+                  <span className="font-semibold text-ink">foodsafety.sadahaq.org</span>.
                 </p>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-5 pt-2">
+              <div className="mt-7 flex flex-wrap items-center gap-3">
                 <a
                   href="#citizen-agent"
-                  className="inline-flex items-center gap-2 whitespace-nowrap bg-[#14532D] px-5 py-3 text-sm font-medium text-[#FBF9F5] transition-colors duration-150 hover:bg-[#0F3F22]"
+                  className="inline-flex min-h-12 items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-semibold whitespace-nowrap text-on-brand shadow-soft transition-all duration-150 hover:bg-brand-deep active:scale-95"
                 >
-                  <span>Haryana Voice &amp; Text AI (हिन्दी / EN)</span>
+                  <span>Ask the Haryana AI (हिन्दी / EN)</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
                   href="#live-sweep"
-                  className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium text-[#1C1917] underline underline-offset-4 transition-colors duration-150 hover:text-[#14532D]"
+                  className="inline-flex min-h-12 items-center gap-1.5 rounded-full border border-line-strong bg-field px-5 py-3 text-sm font-semibold whitespace-nowrap text-ink transition-all duration-150 hover:bg-soft2 active:scale-95"
                 >
-                  <span>Run Live Ad Sweep</span>
+                  <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                  <span>Find new notices</span>
                 </a>
               </div>
+
+              <ul className="mt-6 flex flex-wrap gap-2" aria-label="Quick stats">
+                <li className="rounded-full bg-peach px-3.5 py-1.5 text-xs font-semibold text-ink">
+                  <span aria-hidden="true">📢 </span>
+                  {stats.published} live notices
+                </li>
+                <li className="rounded-full bg-mint-soft px-3.5 py-1.5 text-xs font-semibold text-ink">
+                  <span aria-hidden="true">🗺️ </span>
+                  {stats.statesCovered} states &amp; UTs
+                </li>
+                <li className="rounded-full bg-accent-soft px-3.5 py-1.5 text-xs font-semibold text-ink">
+                  <span aria-hidden="true">⏳ </span>
+                  {stats.inReview} awaiting review
+                </li>
+              </ul>
             </div>
 
             <div className="lg:col-span-6">
@@ -316,40 +341,40 @@ export default function App() {
             </div>
           </div>
 
-          {/* Operational Utility Ribbon — Full-width 4-column strip below hero split */}
-          <div className="mt-12 grid grid-cols-2 divide-y divide-[#E5DFD3] border-y border-[#E5DFD3] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-            <div className="py-5 sm:pr-6">
-              <div className="text-xs text-[#57534E]">Published on Portal</div>
-              <div className="mt-1.5 font-mono text-2xl font-medium tabular-nums text-[#1C1917]">
+          {/* Stat cards */}
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="rounded-3xl bg-soft p-4 sm:p-5">
+              <div className="text-xs text-muted">Live on the portal</div>
+              <div className="mt-1.5 font-mono text-2xl font-medium tabular-nums text-ink">
                 {stats.published}
               </div>
-              <div className="mt-1 text-xs text-[#57534E]">Live in JSON &amp; RSS feeds</div>
+              <div className="mt-1 text-xs text-muted">Also in our JSON &amp; RSS feeds</div>
             </div>
 
-            <div className="py-5 sm:px-6">
-              <div className="text-xs text-[#57534E]">Central FSSAI Notices</div>
-              <div className="mt-1.5 font-mono text-2xl font-medium tabular-nums text-[#1C1917]">
+            <div className="rounded-3xl bg-soft p-4 sm:p-5">
+              <div className="text-xs text-muted">From FSSAI (national)</div>
+              <div className="mt-1.5 font-mono text-2xl font-medium tabular-nums text-ink">
                 {stats.centralCount}
               </div>
-              <div className="mt-1 text-xs text-[#57534E]">National campaigns &amp; orders</div>
+              <div className="mt-1 text-xs text-muted">Campaigns &amp; orders</div>
             </div>
 
-            <div className="py-5 sm:px-6">
-              <div className="text-xs text-[#57534E]">State FDA Bulletins</div>
-              <div className="mt-1.5 font-mono text-2xl font-medium tabular-nums text-[#1C1917]">
+            <div className="rounded-3xl bg-soft p-4 sm:p-5">
+              <div className="text-xs text-muted">From State FDAs</div>
+              <div className="mt-1.5 font-mono text-2xl font-medium tabular-nums text-ink">
                 {stats.stateCount}
               </div>
-              <div className="mt-1 text-xs text-[#57534E]">
+              <div className="mt-1 text-xs text-muted">
                 Across {stats.statesCovered} State &amp; UT agencies
               </div>
             </div>
 
-            <div className="py-5 sm:pl-6">
-              <div className="text-xs text-[#57534E]">Pending Editorial Review</div>
-              <div className="mt-1.5 font-mono text-2xl font-medium tabular-nums text-[#9A3412]">
+            <div className="rounded-3xl bg-soft p-4 sm:p-5">
+              <div className="text-xs text-muted">Being checked</div>
+              <div className="mt-1.5 font-mono text-2xl font-medium tabular-nums text-warn">
                 {stats.inReview}
               </div>
-              <div className="mt-1 text-xs text-[#57534E]">Awaiting approval to publish</div>
+              <div className="mt-1 text-xs text-muted">Waiting for approval</div>
             </div>
           </div>
         </section>
@@ -359,16 +384,16 @@ export default function App() {
           <section className="mx-auto max-w-[1240px] px-5 pb-10 sm:px-8">
             <div
               role="alert"
-              className="flex items-center justify-between gap-4 border border-[#9A3412]/30 bg-[#FEF2F2] p-5 text-sm text-[#7F1D1D]"
+              className="flex items-center justify-between gap-4 border border-warn/30 bg-danger-soft p-5 text-sm text-danger rounded-2xl"
             >
               <div className="flex items-center gap-3">
-                <AlertCircle className="h-4 w-4 shrink-0 text-[#9A3412]" aria-hidden="true" />
+                <AlertCircle className="h-4 w-4 shrink-0 text-warn" aria-hidden="true" />
                 <span>{loadError}</span>
               </div>
               <button
                 type="button"
                 onClick={() => void fetchAds()}
-                className="cursor-pointer whitespace-nowrap border border-[#9A3412]/40 px-3 py-1.5 text-xs font-medium text-[#7F1D1D] hover:bg-white"
+                className="cursor-pointer whitespace-nowrap border border-warn/40 px-3 py-1.5 text-xs font-medium text-danger hover:bg-field rounded-full"
               >
                 Retry
               </button>
@@ -379,17 +404,17 @@ export default function App() {
         {/* Editorial Front-Page: Tier 1 (Lead Campaign) & Tier 2 (Secondary Featured) */}
         {!loading && leadAd && (
           <section id="gazette" className="mx-auto max-w-[1240px] px-5 py-8 sm:px-8 sm:py-12">
-            <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#E5DFD3] pb-4">
-              <h2 className="font-serif text-2xl font-semibold text-[#1C1917] sm:text-3xl">
-                Featured National &amp; Statutory Campaigns
+            <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-line pb-4">
+              <h2 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
+                Top picks this week
               </h2>
-              <p className="text-xs text-[#57534E]">
-                Verified primary public advisories under FSSA (2005 / 2006)
+              <p className="text-xs text-muted">
+                Verified official advisories under FSSA (2005 / 2006)
               </p>
             </div>
 
             {/* Tier 1: Lead Story (>= 1.3x visual salience) */}
-            <article className="mt-8 grid grid-cols-1 items-stretch gap-8 border-b border-[#E5DFD3] pb-10 lg:grid-cols-12">
+            <article className="mt-8 grid grid-cols-1 items-stretch gap-8 border-b border-line pb-10 lg:grid-cols-12">
               <div className="lg:col-span-6">
                 <EditorialImage
                   slot={leadAd.visualSlot ?? 'eat_right'}
@@ -401,8 +426,8 @@ export default function App() {
               </div>
 
               <div className="flex flex-col justify-center lg:col-span-6">
-                <div className="flex flex-wrap items-center gap-2 text-xs text-[#57534E]">
-                  <span className="font-medium text-[#14532D]">Lead National Campaign</span>
+                <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
+                  <span className="font-medium text-brand">Top story</span>
                   <span aria-hidden="true">·</span>
                   <span>{leadAd.authorityScope}</span>
                   <span aria-hidden="true">·</span>
@@ -411,38 +436,39 @@ export default function App() {
                   <span className="font-mono tabular-nums">{leadAd.accessionNo}</span>
                 </div>
 
-                <h3 className="mt-3 font-serif text-3xl font-semibold leading-snug text-[#1C1917]">
+                <h3 className="mt-3 font-serif text-3xl font-semibold leading-snug text-ink">
                   <button
                     type="button"
                     onClick={() => setSelectedAd(leadAd)}
-                    className="cursor-pointer text-left transition-colors duration-150 hover:text-[#14532D] focus-visible:outline-2 focus-visible:outline-[#14532D]"
+                    className="cursor-pointer text-left transition-colors duration-150 hover:text-brand focus-visible:outline-2 focus-visible:outline-brand"
                   >
                     {leadAd.title}
                   </button>
                 </h3>
 
                 {leadAd.campaignTagline && (
-                  <p className="mt-2 font-serif text-base italic text-[#57534E]">
+                  <p className="mt-2 font-serif text-base italic text-muted">
                     “{leadAd.campaignTagline}”
                   </p>
                 )}
 
-                <p className="mt-4 max-w-prose text-[15px] leading-relaxed text-[#292524]">
+                <p className="mt-4 max-w-prose text-[15px] leading-relaxed text-ink2">
                   {leadAd.summary}
                 </p>
 
-                <p className="mt-4 font-mono text-xs text-[#57534E]">{leadAd.fssaReference}</p>
+                <p className="mt-4 font-mono text-xs text-muted">{leadAd.fssaReference}</p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-6">
                   <button
                     type="button"
                     onClick={() => setSelectedAd(leadAd)}
-                    className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-[#14532D] underline underline-offset-4 hover:text-[#0F3F22]"
+                    className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-brand underline underline-offset-4 hover:text-brand-deep"
                   >
-                    <span>Read Full Statutory Dossier</span>
+                    <span>Read the full notice</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </button>
-                  <span className="font-mono text-xs tabular-nums text-[#57534E]">
+                  <ShareButton ad={leadAd} />
+                  <span className="font-mono text-xs tabular-nums text-muted">
                     Published {formatDisplayDate(leadAd.publishedDate)}
                   </span>
                 </div>
@@ -453,9 +479,14 @@ export default function App() {
             {secondaryAds.length > 0 && (
               <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
                 {secondaryAds.map((ad, index) => (
-                  <article
+                  <motion.article
                     key={ad.id}
-                    className="flex flex-col justify-between border-b border-[#E5DFD3] pb-6 md:border-b-0 md:border-r md:pr-8 md:last:border-r-0 md:last:pr-0"
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    whileHover={{ y: -4 }}
+                    transition={{ type: 'spring', stiffness: 260, damping: 24, delay: index * 0.08 }}
+                    className="flex flex-col justify-between rounded-3xl border border-line bg-field p-5 transition-shadow duration-200 hover:shadow-lift"
                   >
                     <div>
                       {ad.visualSlot ? (
@@ -467,26 +498,26 @@ export default function App() {
                           className="mb-5"
                         />
                       ) : (
-                        <div className="mb-5 flex aspect-[4/3] flex-col justify-between border border-[#E5DFD3] bg-[#F3EFE7] p-5">
-                          <div className="flex items-center justify-between font-mono text-xs tabular-nums text-[#57534E]">
+                        <div className="mb-5 flex aspect-[4/3] flex-col justify-between border border-line bg-soft p-5 rounded-2xl">
+                          <div className="flex items-center justify-between font-mono text-xs tabular-nums text-muted">
                             <span>{ad.accessionNo}</span>
                             <span>{formatDisplayDate(ad.publishedDate)}</span>
                           </div>
                           <div className="my-auto py-4">
-                            <div className="text-xs font-medium text-[#9A3412]">
+                            <div className="text-xs font-medium text-warn">
                               {ad.category}
                             </div>
-                            <div className="mt-2 font-serif text-lg font-semibold leading-snug text-[#1C1917]">
+                            <div className="mt-2 font-serif text-lg font-semibold leading-snug text-ink">
                               {ad.campaignTagline || ad.title}
                             </div>
                           </div>
-                          <div className="truncate font-mono text-[11px] text-[#57534E]">
+                          <div className="truncate font-mono text-[11px] text-muted">
                             {ad.fssaReference}
                           </div>
                         </div>
                       )}
 
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#57534E]">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
                         <span>{ad.category}</span>
                         <span aria-hidden="true">·</span>
                         <span className="font-mono tabular-nums">
@@ -494,17 +525,17 @@ export default function App() {
                         </span>
                       </div>
 
-                      <h3 className="mt-2 font-serif text-xl font-semibold leading-snug text-[#1C1917]">
+                      <h3 className="mt-2 font-serif text-xl font-semibold leading-snug text-ink">
                         <button
                           type="button"
                           onClick={() => setSelectedAd(ad)}
-                          className="cursor-pointer text-left transition-colors duration-150 hover:text-[#14532D]"
+                          className="cursor-pointer text-left transition-colors duration-150 hover:text-brand"
                         >
                           {ad.title}
                         </button>
                       </h3>
 
-                      <p className="mt-2.5 text-sm leading-relaxed text-[#57534E]">
+                      <p className="mt-2.5 text-sm leading-relaxed text-muted">
                         {ad.summary}
                       </p>
                     </div>
@@ -513,15 +544,18 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => setSelectedAd(ad)}
-                        className="cursor-pointer font-medium text-[#14532D] underline underline-offset-4 hover:text-[#0F3F22]"
+                        className="cursor-pointer font-medium text-brand underline underline-offset-4 hover:text-brand-deep"
                       >
-                        Inspect Notice
+                        Read notice
                       </button>
-                      <span className="font-mono tabular-nums text-[#57534E]">
+                      <span className="font-mono tabular-nums text-muted">
                         {ad.accessionNo}
                       </span>
                     </div>
-                  </article>
+                    <div className="mt-3">
+                      <ShareButton ad={ad} />
+                    </div>
+                  </motion.article>
                 ))}
               </div>
             )}
@@ -531,30 +565,30 @@ export default function App() {
         {/* Tier 3: Full Filterable Archive & State FDA Ledger */}
         <section
           id="state-fdas"
-          className="mx-auto max-w-[1240px] border-t border-[#E5DFD3] px-5 py-14 sm:px-8 sm:py-16"
+          className="mx-auto max-w-[1240px] border-t border-line px-5 py-14 sm:px-8 sm:py-16"
         >
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
-              <p className="text-xs font-medium text-[#57534E]">
-                Complete Statutory &amp; Regional Ledger
+              <p className="text-xs font-medium text-muted">
+                Everything in one place
               </p>
-              <h2 className="mt-1.5 font-serif text-3xl font-semibold text-[#1C1917]">
-                Central FSSAI &amp; State Food &amp; Drug Department Archive
+              <h2 className="mt-1.5 font-serif text-3xl font-semibold text-ink">
+                All notices from FSSAI &amp; State FDAs
               </h2>
             </div>
-            <p className="font-mono text-xs tabular-nums text-[#57534E]">
+            <p className="font-mono text-xs tabular-nums text-muted">
               Showing {filteredAds.length} of {ads.length} records
             </p>
           </div>
 
           {/* Interactive Workspace Filter Bar */}
-          <div className="mt-8 space-y-4 border-y border-[#E5DFD3] bg-[#F3EFE7]/60 p-4 sm:p-5">
+          <div className="mt-8 space-y-4 rounded-3xl border border-line bg-soft/60 p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-4">
               {/* Authority scope segmented control */}
               <div
                 role="group"
                 aria-label="Filter by authority scope"
-                className="inline-flex border border-[#D6CEBE] bg-[#FBF9F5] p-0.5"
+                className="inline-flex border border-line-strong bg-surface p-0.5 rounded-full"
               >
                 {(['All', 'Central (FSSAI)', 'State FDA'] as const).map((scope) => (
                   <button
@@ -563,8 +597,8 @@ export default function App() {
                     onClick={() => setScopeFilter(scope)}
                     className={`cursor-pointer whitespace-nowrap px-3.5 py-1.5 text-xs font-medium transition-colors duration-150 ${
                       scopeFilter === scope
-                        ? 'bg-[#1C1917] text-[#FBF9F5]'
-                        : 'text-[#57534E] hover:text-[#1C1917]'
+                        ? 'bg-inverse text-on-inverse'
+                        : 'text-muted hover:text-ink'
                     }`}
                   >
                     {scope === 'All' ? 'All Authorities' : scope}
@@ -576,7 +610,7 @@ export default function App() {
               <div
                 role="group"
                 aria-label="Filter by publishing status"
-                className="inline-flex border border-[#D6CEBE] bg-[#FBF9F5] p-0.5"
+                className="inline-flex border border-line-strong bg-surface p-0.5 rounded-full"
               >
                 {(['All', 'Published', 'In Review', 'Archived'] as const).map((st) => (
                   <button
@@ -585,8 +619,8 @@ export default function App() {
                     onClick={() => setStatusFilter(st)}
                     className={`cursor-pointer whitespace-nowrap px-3 py-1.5 text-xs font-medium transition-colors duration-150 ${
                       statusFilter === st
-                        ? 'bg-[#14532D] text-[#FBF9F5]'
-                        : 'text-[#57534E] hover:text-[#1C1917]'
+                        ? 'bg-brand text-on-brand'
+                        : 'text-muted hover:text-ink'
                     }`}
                   >
                     {st === 'In Review' && stats.inReview > 0
@@ -600,16 +634,16 @@ export default function App() {
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
               <div className="relative sm:col-span-5">
                 <Search
-                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#78716C]"
+                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted"
                   aria-hidden="true"
                 />
                 <input
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search campaigns, FSSA sections, states, or accession numbers..."
+                  placeholder="Search by topic, state or notice number..."
                   aria-label="Search advertisements archive"
-                  className="h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] pr-3 pl-10 text-sm text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#14532D] focus:outline-none"
+                  className="h-10 w-full border border-line-strong bg-surface pr-3 pl-10 text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none rounded-xl"
                 />
               </div>
 
@@ -618,7 +652,7 @@ export default function App() {
                   aria-label="Filter by State or Union Territory"
                   value={stateFilter}
                   onChange={(e) => setStateFilter(e.target.value)}
-                  className="h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                  className="h-10 w-full border border-line-strong bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
                 >
                   <option value="All">All States &amp; Central</option>
                   {availableStates.map((st) => (
@@ -634,7 +668,7 @@ export default function App() {
                   aria-label="Filter by advertisement category"
                   value={categoryFilter}
                   onChange={(e) => setCategoryFilter(e.target.value)}
-                  className="h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                  className="h-10 w-full border border-line-strong bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
                 >
                   <option value="All">All Notice Categories</option>
                   {AD_CATEGORIES.map((cat) => (
@@ -650,7 +684,7 @@ export default function App() {
                   type="button"
                   disabled={!hasActiveFilters}
                   onClick={resetFilters}
-                  className="h-10 w-full cursor-pointer border border-[#D6CEBE] bg-[#FBF9F5] text-xs font-medium text-[#292524] transition-colors hover:bg-[#EBE6DF] disabled:cursor-not-allowed disabled:opacity-45"
+                  className="h-10 w-full cursor-pointer border border-line-strong bg-surface text-xs font-medium text-ink2 transition-colors hover:bg-soft2 disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   Reset
                 </button>
@@ -660,86 +694,89 @@ export default function App() {
 
           {/* Archive Ledger Rows */}
           {loading ? (
-            <div className="divide-y divide-[#E5DFD3] py-4">
+            <div className="space-y-3 py-4">
               {[1, 2, 3, 4].map((n) => (
-                <div key={n} className="animate-pulse py-6">
-                  <div className="h-3 w-48 bg-[#EBE6DF]" />
-                  <div className="mt-3 h-5 w-3/4 bg-[#EBE6DF]" />
-                  <div className="mt-2 h-4 w-5/6 bg-[#F3EFE7]" />
+                <div key={n} className="animate-pulse rounded-3xl bg-soft p-6">
+                  <div className="h-3 w-48 rounded-full bg-soft2" />
+                  <div className="mt-3 h-5 w-3/4 rounded-full bg-soft2" />
+                  <div className="mt-2 h-4 w-5/6 rounded-full bg-soft2" />
                 </div>
               ))}
             </div>
           ) : filteredAds.length === 0 ? (
-            <div className="border-b border-[#E5DFD3] py-16 text-center">
-              <p className="font-serif text-xl text-[#1C1917]">
-                No advertisements match your current filters.
+            <div className="rounded-3xl bg-soft px-4 py-14 text-center">
+              <p className="font-serif text-xl text-ink">
+                Nothing matches these filters yet.
               </p>
-              <p className="mt-2 text-sm text-[#57534E]">
-                Clear active filters or run a Live Web Sweep below to aggregate new notices for a
+              <p className="mt-2 text-sm text-muted">
+                Try clearing the filters, or run a live search below to find new notices for a
                 specific State FDA.
               </p>
               <div className="mt-5 flex justify-center gap-4">
                 <button
                   type="button"
                   onClick={resetFilters}
-                  className="cursor-pointer border border-[#D6CEBE] px-4 py-2 text-xs font-medium text-[#1C1917] hover:bg-[#F3EFE7]"
+                  className="cursor-pointer border border-line-strong px-4 py-2 text-xs font-medium text-ink hover:bg-soft rounded-full"
                 >
-                  Reset Filters
+                  Clear filters
                 </button>
                 <a
                   href="#live-sweep"
-                  className="bg-[#14532D] px-4 py-2 text-xs font-medium text-[#FBF9F5] hover:bg-[#0F3F22]"
+                  className="bg-brand px-4 py-2 text-xs font-medium text-on-brand hover:bg-brand-deep rounded-full"
                 >
-                  Open Live Sweep
+                  Find new notices
                 </a>
               </div>
             </div>
           ) : (
-            <div className="divide-y divide-[#E5DFD3]">
+            <div className="mt-2 space-y-1">
               {filteredAds.map((ad) => {
                 const safeUrl = getSafeExternalUrl(ad.sourceUrl);
                 const isUpdating = updatingId === ad.id;
                 return (
-                  <article
+                  <motion.article
                     key={ad.id}
-                    className="grid grid-cols-1 gap-4 py-6 transition-colors duration-150 hover:bg-[#F3EFE7]/45 lg:grid-cols-12 lg:items-start lg:px-3"
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3, delay: Math.min(ads.indexOf(ad), 8) * 0.04 }}
+                    className="grid grid-cols-1 gap-4 rounded-3xl p-4 transition-colors duration-150 hover:bg-soft/70 lg:grid-cols-12 lg:items-start lg:px-5"
                   >
                     {/* Left metadata column */}
                     <div className="lg:col-span-3">
-                      <div className="font-mono text-xs tabular-nums text-[#57534E]">
+                      <div className="font-mono text-xs tabular-nums text-muted">
                         {ad.accessionNo}
                       </div>
-                      <div className="mt-1 text-sm font-semibold text-[#1C1917]">
+                      <div className="mt-1 text-sm font-semibold text-ink">
                         {ad.stateOrUT}
                       </div>
-                      <div className="mt-0.5 text-xs text-[#57534E]">{ad.authorityName}</div>
-                      <div className="mt-2 font-mono text-xs tabular-nums text-[#57534E]">
+                      <div className="mt-0.5 text-xs text-muted">{ad.authorityName}</div>
+                      <div className="mt-2 font-mono text-xs tabular-nums text-muted">
                         {formatDisplayDate(ad.publishedDate)}
                       </div>
                     </div>
 
                     {/* Center headline & summary */}
                     <div className="lg:col-span-6">
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-[#57534E]">
-                        <span className="font-medium text-[#292524]">{ad.category}</span>
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
+                        <span className="font-medium text-ink2">{ad.category}</span>
                         <span aria-hidden="true">·</span>
                         <span>{ad.medium}</span>
                         <span aria-hidden="true">·</span>
                         <span>{ad.discoveredVia}</span>
                       </div>
 
-                      <h3 className="mt-1.5 font-serif text-xl font-semibold leading-snug text-[#1C1917]">
+                      <h3 className="mt-1.5 font-serif text-xl font-semibold leading-snug text-ink">
                         <button
                           type="button"
                           onClick={() => setSelectedAd(ad)}
-                          className="cursor-pointer text-left transition-colors duration-150 hover:text-[#14532D]"
+                          className="cursor-pointer text-left transition-colors duration-150 hover:text-brand"
                         >
                           {ad.title}
                         </button>
                       </h3>
 
-                      <p className="mt-2 text-sm leading-relaxed text-[#57534E]">{ad.summary}</p>
-                      <p className="mt-2 font-mono text-[11px] text-[#78716C]">
+                      <p className="mt-2 text-sm leading-relaxed text-muted">{ad.summary}</p>
+                      <p className="mt-2 font-mono text-[11px] text-muted">
                         {ad.fssaReference}
                       </p>
                     </div>
@@ -750,22 +787,22 @@ export default function App() {
                         {ad.status === 'Published' && (
                           <>
                             <CheckCircle2
-                              className="h-3.5 w-3.5 text-[#14532D]"
+                              className="h-3.5 w-3.5 text-brand"
                               aria-hidden="true"
                             />
-                            <span className="text-[#14532D]">Published</span>
+                            <span className="text-brand">Published</span>
                           </>
                         )}
                         {ad.status === 'In Review' && (
                           <>
-                            <Clock className="h-3.5 w-3.5 text-[#9A3412]" aria-hidden="true" />
-                            <span className="text-[#9A3412]">In Review</span>
+                            <Clock className="h-3.5 w-3.5 text-warn" aria-hidden="true" />
+                            <span className="text-warn">In Review</span>
                           </>
                         )}
                         {ad.status === 'Archived' && (
                           <>
-                            <Archive className="h-3.5 w-3.5 text-[#57534E]" aria-hidden="true" />
-                            <span className="text-[#57534E]">Archived</span>
+                            <Archive className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+                            <span className="text-muted">Archived</span>
                           </>
                         )}
                       </div>
@@ -774,17 +811,19 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => setSelectedAd(ad)}
-                          className="cursor-pointer whitespace-nowrap text-xs font-medium text-[#1C1917] underline underline-offset-4 hover:text-[#14532D]"
+                          className="min-h-9 cursor-pointer px-2 text-xs font-semibold whitespace-nowrap text-ink underline underline-offset-4 hover:text-brand"
                         >
-                          Inspect
+                          Read
                         </button>
+
+                        <ShareButton ad={ad} />
 
                         {ad.status !== 'Published' ? (
                           <button
                             type="button"
                             disabled={isUpdating}
                             onClick={() => void handleUpdateStatus(ad.id, 'Published')}
-                            className="cursor-pointer whitespace-nowrap bg-[#14532D] px-3 py-1.5 text-xs font-medium text-[#FBF9F5] transition-colors duration-150 hover:bg-[#0F3F22] disabled:opacity-50"
+                            className="cursor-pointer whitespace-nowrap bg-brand px-3 py-1.5 text-xs font-medium text-on-brand transition-colors duration-150 hover:bg-brand-deep disabled:opacity-50 rounded-full"
                           >
                             {isUpdating ? 'Saving...' : 'Publish'}
                           </button>
@@ -793,7 +832,7 @@ export default function App() {
                             type="button"
                             disabled={isUpdating}
                             onClick={() => void handleUpdateStatus(ad.id, 'In Review')}
-                            className="cursor-pointer whitespace-nowrap border border-[#D6CEBE] bg-[#FBF9F5] px-2.5 py-1 text-xs font-medium text-[#57534E] hover:bg-[#EBE6DF] disabled:opacity-50"
+                            className="cursor-pointer whitespace-nowrap border border-line-strong bg-surface px-2.5 py-1 text-xs font-medium text-muted hover:bg-soft2 disabled:opacity-50 rounded-full"
                           >
                             Unpublish
                           </button>
@@ -805,7 +844,7 @@ export default function App() {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`Open official source portal ${ad.sourcePortal}`}
-                            className="inline-flex items-center gap-1 whitespace-nowrap text-xs text-[#57534E] hover:text-[#14532D]"
+                            className="inline-flex items-center gap-1 whitespace-nowrap text-xs text-muted hover:text-brand"
                           >
                             <span>Source</span>
                             <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -813,7 +852,7 @@ export default function App() {
                         )}
                       </div>
                     </div>
-                  </article>
+                  </motion.article>
                 );
               })}
             </div>
@@ -855,10 +894,10 @@ export default function App() {
       </main>
 
       {/* Quiet Archival Footer */}
-      <footer className="border-t border-[#E5DFD3] bg-[#F3EFE7] py-10">
-        <div className="mx-auto flex max-w-[1240px] flex-col justify-between gap-6 px-5 text-xs text-[#57534E] sm:flex-row sm:items-center sm:px-8">
+      <footer className="border-t border-line bg-soft py-10">
+        <div className="mx-auto flex max-w-[1240px] flex-col justify-between gap-6 px-5 text-xs text-muted sm:flex-row sm:items-center sm:px-8">
           <div>
-            <p className="font-serif text-sm font-semibold text-[#1C1917]">
+            <p className="font-serif text-sm font-semibold text-ink">
               foodsafety.sadahaq.org
             </p>
             <p className="mt-1">
@@ -867,19 +906,19 @@ export default function App() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-5">
-            <a href="/api/feed.json" target="_blank" rel="noopener noreferrer" className="hover:text-[#1C1917] hover:underline underline-offset-4">
+            <a href="/api/feed.json" target="_blank" rel="noopener noreferrer" className="hover:text-ink hover:underline underline-offset-4">
               Ads JSON Feed
             </a>
-            <a href="/api/labs.json" target="_blank" rel="noopener noreferrer" className="hover:text-[#1C1917] hover:underline underline-offset-4">
+            <a href="/api/labs.json" target="_blank" rel="noopener noreferrer" className="hover:text-ink hover:underline underline-offset-4">
               Labs JSON API
             </a>
-            <a href="/api/labelling.json" target="_blank" rel="noopener noreferrer" className="hover:text-[#1C1917] hover:underline underline-offset-4">
+            <a href="/api/labelling.json" target="_blank" rel="noopener noreferrer" className="hover:text-ink hover:underline underline-offset-4">
               Labelling JSON API
             </a>
-            <a href="/api/feed.xml" target="_blank" rel="noopener noreferrer" className="hover:text-[#1C1917] hover:underline underline-offset-4">
+            <a href="/api/feed.xml" target="_blank" rel="noopener noreferrer" className="hover:text-ink hover:underline underline-offset-4">
               RSS 2.0 XML
             </a>
-            <a href="https://www.fssai.gov.in/" target="_blank" rel="noopener noreferrer" className="hover:text-[#1C1917] hover:underline underline-offset-4">
+            <a href="https://www.fssai.gov.in/" target="_blank" rel="noopener noreferrer" className="hover:text-ink hover:underline underline-offset-4">
               FSSAI India
             </a>
           </div>

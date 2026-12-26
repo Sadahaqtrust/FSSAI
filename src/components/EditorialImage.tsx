@@ -30,7 +30,7 @@ export function EditorialImage({
   return (
     <figure className={`flex flex-col ${className}`}>
       <div
-        className={`relative w-full overflow-hidden bg-[#EBE6DF] border border-[#E5DFD3] ${aspectClass}`}
+        className={`relative w-full overflow-hidden bg-soft2 border border-line ${aspectClass}`}
       >
         {!failed ? (
           <img
@@ -41,14 +41,14 @@ export function EditorialImage({
             className="h-full w-full object-cover transition-transform duration-300 ease-out"
           />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#F3EFE7] to-[#E5DFD3] p-6 text-center text-[#57534E]">
-            <FileText className="h-7 w-7 text-[#78716C]" aria-hidden="true" />
-            <span className="font-serif text-sm text-[#292524]">{alt}</span>
+          <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-soft to-line p-6 text-center text-muted">
+            <FileText className="h-7 w-7 text-muted" aria-hidden="true" />
+            <span className="font-serif text-sm text-ink2">{alt}</span>
           </div>
         )}
       </div>
       {caption && (
-        <figcaption className="mt-2 font-serif text-xs italic text-[#57534E]">
+        <figcaption className="mt-2 font-serif text-xs italic text-muted">
           {caption}
         </figcaption>
       )}
