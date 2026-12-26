@@ -179,9 +179,13 @@
 }
 
 /* Minimum 44px touch target on touch devices */
-@media (pointer: coarse) {
-  button, select, input:not([type="checkbox"]):not([type="radio"]) {
-    min-height: 44px;
+@layer base {
+  @media (pointer: coarse) {
+    button,
+    select,
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"], [type="hidden"]) {
+      min-height: 44px;
+    }
   }
 }
 

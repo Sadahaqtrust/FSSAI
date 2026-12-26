@@ -516,7 +516,7 @@ export function HaryanaCitizenAgent({
                       setLanguage(item.lang);
                       void sendQuery(item.query, item.lang, false);
                     }}
-                    className="cursor-pointer border border-line-strong bg-soft/70 px-3 py-1.5 text-left text-xs text-ink transition-colors duration-150 hover:border-brand hover:bg-soft2 disabled:opacity-50 rounded-full"
+                    className="cursor-pointer border border-line-strong bg-soft/70 px-3 py-1.5 text-left text-xs text-ink transition-colors duration-150 hover:border-brand hover:bg-soft2 disabled:opacity-50 rounded-2xl"
                   >
                     {item.label}
                   </button>
@@ -539,7 +539,7 @@ export function HaryanaCitizenAgent({
                     <div
                       className={`max-w-[92%] sm:max-w-[85%] ${
                         isUser
-                          ? 'bg-inverse px-4 py-3 text-sm text-on-inverse rounded-full'
+                          ? 'bg-inverse px-4 py-3 text-sm text-on-inverse rounded-2xl'
                           : 'border border-line bg-soft/55 p-5 text-sm text-ink rounded-2xl'
                       }`}
                     >
@@ -665,7 +665,7 @@ export function HaryanaCitizenAgent({
             {error && (
               <div
                 role="alert"
-                className="mx-5 mb-3 flex items-start gap-2.5 border border-warn/30 bg-danger-soft px-3.5 py-2.5 text-xs text-danger rounded-full"
+                className="mx-5 mb-3 flex items-start gap-2.5 border border-warn/30 bg-danger-soft px-3.5 py-2.5 text-xs text-danger rounded-2xl"
               >
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-warn" aria-hidden="true" />
                 <span>{error}</span>

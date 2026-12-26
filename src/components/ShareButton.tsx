@@ -36,9 +36,9 @@ export function ShareButton({ ad, className = '', label = 'Share' }: ShareButton
         <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
         <span>{label}</span>
       </button>
-      <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-20 z-[70] flex justify-center px-4 md:bottom-6">
-        <AnimatePresence>
-          {toast && (
+      {toast && (
+        <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-20 z-[70] flex justify-center px-4 md:bottom-6">
+          <AnimatePresence>
             <motion.div
               key={toast}
               initial={{ opacity: 0, y: 16, scale: 0.95 }}
@@ -50,9 +50,9 @@ export function ShareButton({ ad, className = '', label = 'Share' }: ShareButton
               <Check className="h-4 w-4 text-mint" aria-hidden="true" />
               <span>{toast}</span>
             </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+          </AnimatePresence>
+        </div>
+      )}
     </>
   );
 }

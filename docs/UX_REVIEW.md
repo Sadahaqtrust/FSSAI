@@ -1,6 +1,17 @@
 # UX Review: foodsafety.sadahaq.org
 
-This review summarises the current state of the app and its main UX gaps, based on reading `src/App.tsx`, `src/components/*`, `src/index.css` and `index.html`.
+> **Note: this is a review of the pre-redesign baseline.** It describes the app as it was before the Gen Z friendly redesign, so the present-tense statements below are historical. Where the redesign addressed a point, it is listed here:
+>
+> - Item 3 (tone and copy): hero and section copy rewritten in plain, friendlier language.
+> - Item 4 (visual style): rounded shapes, more colour, and motion on load and interaction.
+> - Item 5 (colour system): hardcoded hex classes replaced by CSS-variable tokens exposed through Tailwind v4 `@theme inline` in `src/index.css`.
+> - Item 6 (no dark mode): class-based dark mode with a pre-paint script in `index.html` and a toggle in `TopBar`.
+> - Item 7 (mobile navigation): mobile menu and a floating "Share a notice" button in `TopBar`.
+> - Item 9 (sharing and engagement): per-notice share buttons (Web Share API with clipboard fallback), a downloadable share card in the drawer, and motion.
+> - Item 10 (accessibility): partly addressed by a global focus ring and 44px touch targets on touch devices. Contrast of muted text should still be re-audited against the new tokens.
+> - Items 1, 2 and 8 (overview, feature set, information density and onboarding) are descriptive or not changed by the redesign.
+
+This review summarises the state of the app before the redesign and its main UX gaps, based on reading `src/App.tsx`, `src/components/*`, `src/index.css` and `index.html`.
 
 1. **What it is.** A single-page React 19 + Vite + Tailwind v4 app, served by an Express server (`server.ts`), that presents itself as a "Public-Interest Food Safety Gazette" aggregating FSSAI and State FDA advertisements (hero in `src/App.tsx`).
 2. **Feature set.** The page stacks a notice archive with filters and a detail drawer, a Live Ad Sweep desk (`LiveSweepDesk.tsx`), a Haryana Hindi/English voice and text AI agent (`HaryanaCitizenAgent.tsx`), a Bare Act library, a food testing labs database, a labelling timeline and RSS/JSON syndication, plus a Publish Notice modal.

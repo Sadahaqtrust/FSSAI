@@ -199,7 +199,7 @@ export function LiveSweepDesk({
               {error && (
                 <div
                   role="alert"
-                  className="mt-5 flex items-start gap-3 border border-warn/30 bg-danger-soft px-4 py-3 text-sm text-danger rounded-full"
+                  className="mt-5 flex items-start gap-3 border border-warn/30 bg-danger-soft px-4 py-3 text-sm text-danger rounded-2xl"
                 >
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-warn" aria-hidden="true" />
                   <span>{error}</span>

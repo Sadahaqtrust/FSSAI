@@ -258,7 +258,7 @@ export default function App() {
   };
 
   return (
-    <div id="top" className="min-h-screen bg-surface text-ink">
+    <div id="top" className="min-h-screen bg-surface pb-20 sm:pb-0 text-ink">
       <TopBar onOpenPublishModal={() => setPublishModalOpen(true)} />
 
       {/* Quiet transient editorial confirmation banner */}
