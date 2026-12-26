@@ -70,37 +70,37 @@ export function LiveSweepDesk({
   return (
     <section
       id="live-sweep"
-      className="border-t border-[#E5DFD3] bg-[#F3EFE7] py-16 sm:py-20"
+      className="border-t border-line bg-soft py-16 sm:py-20"
     >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Left editorial introduction */}
           <div className="lg:col-span-4">
-            <p className="text-xs font-medium text-[#9A3412]">
-              Live Web Aggregation Workbench
+            <p className="text-xs font-medium text-warn">
+              Live search · Web Aggregation Workbench
             </p>
-            <h2 className="mt-2 font-serif text-3xl font-semibold leading-tight text-[#1C1917]">
-              Discover Current FSSAI &amp; State FDA Notices
+            <h2 className="mt-2 font-serif text-3xl font-semibold leading-tight text-ink">
+              Find the latest notices <span aria-hidden="true">✨</span>
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#57534E]">
+            <p className="mt-4 text-sm leading-relaxed text-muted">
               Run a live grounded web search across official central FSSAI portals, PIB releases,
               and State Food &amp; Drug Administration departments. Newly located advertisements
               enter the editorial review queue with original source citations before going live on{' '}
-              <span className="font-medium text-[#1C1917]">foodsafety.sadahaq.org</span>.
+              <span className="font-medium text-ink">foodsafety.sadahaq.org</span>.
             </p>
 
-            <dl className="mt-6 space-y-2 border-t border-[#D6CEBE] pt-5 text-xs text-[#57534E]">
+            <dl className="mt-6 space-y-2 border-t border-line-strong pt-5 text-xs text-muted">
               <div className="flex justify-between gap-4">
                 <dt>Jurisdictions indexed</dt>
-                <dd className="font-mono tabular-nums text-[#1C1917]">Central + 32 States &amp; UTs</dd>
+                <dd className="font-mono tabular-nums text-ink">Central + 32 States &amp; UTs</dd>
               </div>
               <div className="flex justify-between gap-4">
                 <dt>Statutory framework</dt>
-                <dd className="font-mono text-[#1C1917]">FSSA (2005 / 2006)</dd>
+                <dd className="font-mono text-ink">FSSA (2005 / 2006)</dd>
               </div>
               <div className="flex justify-between gap-4">
                 <dt>Review workflow</dt>
-                <dd className="text-[#1C1917]">Queued for Editorial Approval</dd>
+                <dd className="text-ink">Queued for Editorial Approval</dd>
               </div>
             </dl>
           </div>
@@ -109,13 +109,13 @@ export function LiveSweepDesk({
           <div className="lg:col-span-8">
             <form
               onSubmit={handleRunSweep}
-              className="border border-[#D6CEBE] bg-[#FBF9F5] p-6 sm:p-8"
+              className="border border-line-strong bg-surface p-6 sm:p-8 rounded-2xl"
             >
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="sweep-jurisdiction"
-                    className="block text-xs font-medium text-[#292524]"
+                    className="block text-xs font-medium text-ink2"
                   >
                     Authority or State Jurisdiction
                   </label>
@@ -123,7 +123,7 @@ export function LiveSweepDesk({
                     id="sweep-jurisdiction"
                     value={jurisdiction}
                     onChange={(e) => setJurisdiction(e.target.value)}
-                    className="mt-2 h-11 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                    className="mt-2 h-11 w-full border border-line-strong bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
                   >
                     {INDIAN_STATES_AND_UTS.map((state) => (
                       <option key={state} value={state}>
@@ -138,7 +138,7 @@ export function LiveSweepDesk({
                 <div>
                   <label
                     htmlFor="sweep-category"
-                    className="block text-xs font-medium text-[#292524]"
+                    className="block text-xs font-medium text-ink2"
                   >
                     Advertisement &amp; Notice Type
                   </label>
@@ -146,7 +146,7 @@ export function LiveSweepDesk({
                     id="sweep-category"
                     value={categoryFocus}
                     onChange={(e) => setCategoryFocus(e.target.value)}
-                    className="mt-2 h-11 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                    className="mt-2 h-11 w-full border border-line-strong bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
                   >
                     <option value="All Advertisements & Notices">
                       All Advertisements &amp; Notices
@@ -163,7 +163,7 @@ export function LiveSweepDesk({
               <div className="mt-5">
                 <label
                   htmlFor="sweep-keywords"
-                  className="block text-xs font-medium text-[#292524]"
+                  className="block text-xs font-medium text-ink2"
                 >
                   Optional Topic or Regulation Keywords
                 </label>
@@ -174,12 +174,12 @@ export function LiveSweepDesk({
                     value={keywords}
                     onChange={(e) => setKeywords(e.target.value)}
                     placeholder="e.g. misleading ORS claim, festive sweets, paneer adulteration, edible oil"
-                    className="h-11 flex-1 border border-[#D6CEBE] bg-[#FBF9F5] px-3.5 text-sm text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#14532D] focus:outline-none"
+                    className="h-11 flex-1 border border-line-strong bg-surface px-3.5 text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none rounded-full"
                   />
                   <button
                     type="submit"
                     disabled={loading}
-                    className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap bg-[#14532D] px-6 text-sm font-medium text-[#FBF9F5] transition-colors duration-150 hover:bg-[#0F3F22] disabled:cursor-not-allowed disabled:opacity-60"
+                    className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 whitespace-nowrap bg-brand px-6 text-sm font-medium text-on-brand transition-colors duration-150 hover:bg-brand-deep disabled:cursor-not-allowed disabled:opacity-60 rounded-full"
                   >
                     {loading ? (
                       <>
@@ -199,9 +199,9 @@ export function LiveSweepDesk({
               {error && (
                 <div
                   role="alert"
-                  className="mt-5 flex items-start gap-3 border border-[#9A3412]/30 bg-[#FEF2F2] px-4 py-3 text-sm text-[#7F1D1D]"
+                  className="mt-5 flex items-start gap-3 border border-warn/30 bg-danger-soft px-4 py-3 text-sm text-danger rounded-2xl"
                 >
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#9A3412]" aria-hidden="true" />
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-warn" aria-hidden="true" />
                   <span>{error}</span>
                 </div>
               )}
@@ -209,28 +209,28 @@ export function LiveSweepDesk({
 
             {/* Live Sweep Results */}
             {result && (
-              <div className="mt-6 border border-[#D6CEBE] bg-[#FBF9F5] p-6 sm:p-8">
-                <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#E5DFD3] pb-4">
+              <div className="mt-6 border border-line-strong bg-surface p-6 sm:p-8 rounded-2xl">
+                <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-4">
                   <div>
-                    <h3 className="font-serif text-xl font-semibold text-[#1C1917]">
+                    <h3 className="font-serif text-xl font-semibold text-ink">
                       Sweep Results — {result.jurisdiction}
                     </h3>
-                    <p className="mt-1 text-sm text-[#57534E]">{result.sweepSummary}</p>
+                    <p className="mt-1 text-sm text-muted">{result.sweepSummary}</p>
                   </div>
-                  <div className="font-mono text-xs tabular-nums text-[#57534E]">
+                  <div className="font-mono text-xs tabular-nums text-muted">
                     {result.added.length} added · {result.skippedDuplicates} duplicates skipped
                   </div>
                 </div>
 
                 {result.added.length > 0 ? (
-                  <div className="divide-y divide-[#E5DFD3]">
+                  <div className="divide-y divide-line">
                     {result.added.map((ad) => {
                       const isPublished = publishedIds.has(ad.id);
                       const isUpdating = updatingId === ad.id;
                       return (
                         <article key={ad.id} className="py-5">
-                          <div className="flex flex-wrap items-center gap-2 text-xs text-[#57534E]">
-                            <span className="font-mono tabular-nums text-[#1C1917]">
+                          <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
+                            <span className="font-mono tabular-nums text-ink">
                               {ad.accessionNo}
                             </span>
                             <span aria-hidden="true">·</span>
@@ -243,16 +243,16 @@ export function LiveSweepDesk({
                             </span>
                           </div>
 
-                          <h4 className="mt-2 font-serif text-lg font-semibold text-[#1C1917]">
+                          <h4 className="mt-2 font-serif text-lg font-semibold text-ink">
                             {ad.title}
                           </h4>
-                          <p className="mt-1.5 text-sm leading-relaxed text-[#57534E]">
+                          <p className="mt-1.5 text-sm leading-relaxed text-muted">
                             {ad.summary}
                           </p>
 
                           <div className="mt-4 flex flex-wrap items-center gap-4">
                             {isPublished ? (
-                              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#14532D]">
+                              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-brand">
                                 <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                                 <span>Published to foodsafety.sadahaq.org</span>
                               </span>
@@ -261,7 +261,7 @@ export function LiveSweepDesk({
                                 type="button"
                                 disabled={isUpdating}
                                 onClick={() => handleQuickPublish(ad)}
-                                className="cursor-pointer whitespace-nowrap bg-[#14532D] px-4 py-2 text-xs font-medium text-[#FBF9F5] transition-colors duration-150 hover:bg-[#0F3F22] disabled:opacity-50"
+                                className="cursor-pointer whitespace-nowrap bg-brand px-4 py-2 text-xs font-medium text-on-brand transition-colors duration-150 hover:bg-brand-deep disabled:opacity-50 rounded-full"
                               >
                                 {isUpdating ? 'Publishing...' : 'Approve & Publish Live'}
                               </button>
@@ -269,7 +269,7 @@ export function LiveSweepDesk({
                             <button
                               type="button"
                               onClick={() => onInspectAd(ad)}
-                              className="cursor-pointer whitespace-nowrap text-xs font-medium text-[#1C1917] underline underline-offset-4 hover:text-[#14532D]"
+                              className="cursor-pointer whitespace-nowrap text-xs font-medium text-ink underline underline-offset-4 hover:text-brand"
                             >
                               Inspect Full Record
                             </button>
@@ -279,15 +279,15 @@ export function LiveSweepDesk({
                     })}
                   </div>
                 ) : (
-                  <p className="py-6 text-sm text-[#57534E]">
+                  <p className="py-6 text-sm text-muted">
                     No brand-new unique notices were added from this sweep. Existing matching notices
                     are already archived above, or try adding specific keywords.
                   </p>
                 )}
 
                 {result.groundingSources.length > 0 && (
-                  <div className="mt-4 border-t border-[#E5DFD3] pt-4">
-                    <p className="text-xs font-medium text-[#57534E]">
+                  <div className="mt-4 border-t border-line pt-4">
+                    <p className="text-xs font-medium text-muted">
                       Verified Web Sources Inspected ({result.groundingSources.length})
                     </p>
                     <ul className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -300,7 +300,7 @@ export function LiveSweepDesk({
                               href={href}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex max-w-full items-center gap-1.5 text-xs text-[#14532D] hover:underline underline-offset-4"
+                              className="inline-flex max-w-full items-center gap-1.5 text-xs text-brand hover:underline underline-offset-4"
                             >
                               <span className="truncate">{src.title}</span>
                               <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />

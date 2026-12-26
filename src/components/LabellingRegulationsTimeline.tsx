@@ -108,7 +108,7 @@ export function LabellingRegulationsTimeline({
     setErrorMsg(null);
     try {
       const res = await fetch('/api/labelling');
-      if (!res.ok) throw new Error('Unable to load FSSAI food labelling & e-commerce archive.');
+      if (!res.ok) throw new Error('We could not load the labelling rules. Please try again.');
       const data = (await res.json()) as LabellingApiResponse;
       setRecords(data.records);
       setStats(data.stats);
@@ -249,18 +249,18 @@ export function LabellingRegulationsTimeline({
   return (
     <section
       id="labelling-ecommerce"
-      className="mx-auto max-w-[1240px] border-t border-[#E5DFD3] px-5 py-14 sm:px-8 sm:py-16"
+      className="mx-auto max-w-[1240px] border-t border-line px-5 py-14 sm:px-8 sm:py-16"
     >
       {/* Header Row */}
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="max-w-3xl">
-          <p className="text-xs font-medium text-[#57534E]">
-            Complete Labelling Evolution (2011 → 2026) &amp; E-Commerce Compliance Ledger
+          <p className="text-xs font-medium text-muted">
+            Labelling rules 2011 → 2026 · FSSAI Regulations &amp; Non-Gazetted E-Commerce Guidelines
           </p>
-          <h2 className="mt-1.5 font-serif text-3xl font-semibold text-[#1C1917] sm:text-4xl">
-            FSSAI Food Labelling Regulations &amp; Non-Gazetted E-Commerce Guidelines
+          <h2 className="mt-1.5 font-serif text-3xl font-semibold text-ink sm:text-4xl">
+            Read the label, know your rights <span aria-hidden="true">🏷️</span>
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#57534E]">
+          <p className="mt-3 text-sm leading-relaxed text-muted">
             Chronological register tracking every major FSSAI Food Labelling milestone from the
             original 2011 Packaging &amp; Labelling Regulations through the 2020 Labelling &amp;
             Display Code and 2026 Amendments—alongside operational orders, advisories, and
@@ -272,24 +272,24 @@ export function LabellingRegulationsTimeline({
         <div className="flex flex-wrap items-center gap-3">
           <a
             href="/api/labelling.csv"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap border border-[#D6CEBE] bg-[#FBF9F5] px-3.5 py-2 text-xs font-medium text-[#1C1917] transition-colors hover:bg-[#F3EFE7]"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap border border-line-strong bg-surface px-3.5 py-2 text-xs font-medium text-ink transition-colors hover:bg-soft rounded-full"
           >
-            <Download className="h-3.5 w-3.5 text-[#57534E]" aria-hidden="true" />
+            <Download className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
             <span>Export CSV</span>
           </a>
           <a
             href="/api/labelling.json"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap border border-[#D6CEBE] bg-[#FBF9F5] px-3.5 py-2 text-xs font-medium text-[#1C1917] transition-colors hover:bg-[#F3EFE7]"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap border border-line-strong bg-surface px-3.5 py-2 text-xs font-medium text-ink transition-colors hover:bg-soft rounded-full"
           >
             <span>JSON API</span>
-            <ExternalLink className="h-3.5 w-3.5 text-[#57534E]" aria-hidden="true" />
+            <ExternalLink className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
           </a>
           <button
             type="button"
             onClick={() => setShowAddForm((prev) => !prev)}
-            className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap bg-[#14532D] px-4 py-2 text-xs font-medium text-[#FBF9F5] transition-colors hover:bg-[#0F3F22]"
+            className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap bg-brand px-4 py-2 text-xs font-medium text-on-brand transition-colors hover:bg-brand-deep rounded-full"
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{showAddForm ? 'Close Entry Form' : 'Log Circular / Advisory'}</span>
@@ -298,64 +298,64 @@ export function LabellingRegulationsTimeline({
       </div>
 
       {/* 4-Column Summary Strip */}
-      <div className="mt-8 grid grid-cols-2 divide-y divide-[#E5DFD3] border-y border-[#E5DFD3] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+      <div className="mt-8 grid grid-cols-2 divide-y divide-line border-y border-line sm:grid-cols-4 sm:divide-x sm:divide-y-0">
         <div className="py-4 sm:pr-6">
-          <div className="text-xs text-[#57534E]">Total Instruments Indexed</div>
-          <div className="mt-1 font-mono text-2xl font-medium tabular-nums text-[#1C1917]">
+          <div className="text-xs text-muted">Total Instruments Indexed</div>
+          <div className="mt-1 font-mono text-2xl font-medium tabular-nums text-ink">
             {stats.total}
           </div>
-          <div className="mt-0.5 text-xs text-[#57534E]">
+          <div className="mt-0.5 text-xs text-muted">
             {stats.activeCount} active · {stats.upcomingCount} upcoming
           </div>
         </div>
 
         <div className="py-4 sm:px-6">
-          <div className="text-xs text-[#57534E]">Gazetted Regulations (2011–2026)</div>
-          <div className="mt-1 font-mono text-2xl font-medium tabular-nums text-[#14532D]">
+          <div className="text-xs text-muted">Gazetted Regulations (2011–2026)</div>
+          <div className="mt-1 font-mono text-2xl font-medium tabular-nums text-brand">
             {stats.gazetted}
           </div>
-          <div className="mt-0.5 text-xs text-[#57534E]">Notified under Sec. 92 FSSA</div>
+          <div className="mt-0.5 text-xs text-muted">Notified under Sec. 92 FSSA</div>
         </div>
 
         <div className="py-4 sm:px-6">
-          <div className="text-xs text-[#57534E]">Non-Gazetted Directives</div>
-          <div className="mt-1 font-mono text-2xl font-medium tabular-nums text-[#9A3412]">
+          <div className="text-xs text-muted">Non-Gazetted Directives</div>
+          <div className="mt-1 font-mono text-2xl font-medium tabular-nums text-warn">
             {stats.nonGazetted}
           </div>
-          <div className="mt-0.5 text-xs text-[#57534E]">Orders, advisories &amp; withdrawals</div>
+          <div className="mt-0.5 text-xs text-muted">Orders, advisories &amp; withdrawals</div>
         </div>
 
         <div className="py-4 sm:pl-6">
-          <div className="text-xs text-[#57534E]">E-Commerce Applicable</div>
-          <div className="mt-1 font-mono text-2xl font-medium tabular-nums text-[#1C1917]">
+          <div className="text-xs text-muted">E-Commerce Applicable</div>
+          <div className="mt-1 font-mono text-2xl font-medium tabular-nums text-ink">
             {stats.ecommerceCount}
           </div>
-          <div className="mt-0.5 text-xs text-[#57534E]">Marketplaces &amp; quick-commerce</div>
+          <div className="mt-0.5 text-xs text-muted">Marketplaces &amp; quick-commerce</div>
         </div>
       </div>
 
       {/* Legal Distinction Primer: Gazetted vs. Non-Gazetted */}
       <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-        <div className="border border-[#E5DFD3] bg-[#FBF9F5] p-5">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#14532D]">
+        <div className="border border-line bg-surface p-5 rounded-2xl">
+          <div className="flex items-center gap-2 text-xs font-semibold text-brand">
             <Scale className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Gazetted Regulations (Section 92, FSSA 2006)</span>
           </div>
-          <p className="mt-2 text-sm leading-relaxed text-[#292524]">
+          <p className="mt-2 text-sm leading-relaxed text-ink2">
             Framed after draft publication, public comments, Central Government approval, and
             Official Gazette of India notification. From January 2025 onward, all new labelling
             amendments follow a uniform annual enforcement date of{' '}
-            <span className="font-mono font-medium tabular-nums text-[#1C1917]">July 1</span> with
+            <span className="font-mono font-medium tabular-nums text-ink">July 1</span> with
             at least a 180-day transition window.
           </p>
         </div>
 
-        <div className="border border-[#E5DFD3] bg-[#F3EFE7]/65 p-5">
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#9A3412]">
+        <div className="border border-line bg-soft/65 p-5 rounded-2xl">
+          <div className="flex items-center gap-2 text-xs font-semibold text-warn">
             <FileWarning className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Non-Gazetted E-Commerce Advisories &amp; Directions (Sec. 16(5))</span>
           </div>
-          <p className="mt-2 text-sm leading-relaxed text-[#292524]">
+          <p className="mt-2 text-sm leading-relaxed text-ink2">
             Issued directly by FSSAI as executive orders, advisories, or Section 16(5) operational
             directions without Gazette publication—covering 30% / 45-day remaining shelf life,
             separate food/non-food delivery, “Health Drink” &amp; “100% Juice” delistings, and A1/A2
@@ -368,14 +368,14 @@ export function LabellingRegulationsTimeline({
       {showAddForm && (
         <form
           onSubmit={handleCreateRecord}
-          className="mt-6 space-y-4 border border-[#D6CEBE] bg-[#F3EFE7]/80 p-5 sm:p-6"
+          className="mt-6 space-y-4 border border-line-strong bg-soft/80 p-5 sm:p-6 rounded-2xl"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5DFD3] pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3">
             <div>
-              <h3 className="font-serif text-lg font-semibold text-[#1C1917]">
+              <h3 className="font-serif text-lg font-semibold text-ink">
                 Log New FSSAI Labelling Amendment or Non-Gazetted Circular
               </h3>
-              <p className="text-xs text-[#57534E]">
+              <p className="text-xs text-muted">
                 Records are saved persistently and immediately available to the Haryana AI Agent and
                 JSON/CSV exports.
               </p>
@@ -385,16 +385,16 @@ export function LabellingRegulationsTimeline({
           {formError && (
             <div
               role="alert"
-              className="flex items-center gap-2 border border-[#9A3412]/30 bg-[#FEF2F2] px-3.5 py-2.5 text-xs text-[#7F1D1D]"
+              className="flex items-center gap-2 border border-warn/30 bg-danger-soft px-3.5 py-2.5 text-xs text-danger rounded-full"
             >
-              <AlertCircle className="h-4 w-4 shrink-0 text-[#9A3412]" aria-hidden="true" />
+              <AlertCircle className="h-4 w-4 shrink-0 text-warn" aria-hidden="true" />
               <span>{formError}</span>
             </div>
           )}
           {formSuccess && (
             <div
               role="status"
-              className="flex items-center gap-2 border border-[#14532D]/30 bg-[#F0FDF4] px-3.5 py-2.5 text-xs text-[#14532D]"
+              className="flex items-center gap-2 border border-brand/30 bg-success-soft px-3.5 py-2.5 text-xs text-brand rounded-full"
             >
               <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{formSuccess}</span>
@@ -403,7 +403,7 @@ export function LabellingRegulationsTimeline({
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
             <div className="sm:col-span-6">
-              <label className="block text-xs font-medium text-[#292524]">
+              <label className="block text-xs font-medium text-ink2">
                 Regulation / Advisory Title *
               </label>
               <input
@@ -412,12 +412,12 @@ export function LabellingRegulationsTimeline({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. FSSAI Advisory on Dark Store Cold-Chain & Expiry Transparency"
-                className="mt-1 h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                className="mt-1 h-10 w-full border border-line-strong bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
               />
             </div>
 
             <div className="sm:col-span-6">
-              <label className="block text-xs font-medium text-[#292524]">
+              <label className="block text-xs font-medium text-ink2">
                 Official Reference (G.S.R. / F.No. / Order Ref) *
               </label>
               <input
@@ -426,16 +426,16 @@ export function LabellingRegulationsTimeline({
                 value={officialRef}
                 onChange={(e) => setOfficialRef(e.target.value)}
                 placeholder="e.g. F.No. RCD-01001/2/2025-Regulatory-FSSAI (Non-Gazetted)"
-                className="mt-1 h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                className="mt-1 h-10 w-full border border-line-strong bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
               />
             </div>
 
             <div className="sm:col-span-4">
-              <label className="block text-xs font-medium text-[#292524]">Instrument Type</label>
+              <label className="block text-xs font-medium text-ink2">Instrument Type</label>
               <select
                 value={instrumentType}
                 onChange={(e) => setInstrumentType(e.target.value as LabellingInstrumentType)}
-                className="mt-1 h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                className="mt-1 h-10 w-full border border-line-strong bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
               >
                 {INSTRUMENT_OPTIONS.map((opt) => (
                   <option key={opt} value={opt}>
@@ -446,11 +446,11 @@ export function LabellingRegulationsTimeline({
             </div>
 
             <div className="sm:col-span-3">
-              <label className="block text-xs font-medium text-[#292524]">Legal Status</label>
+              <label className="block text-xs font-medium text-ink2">Legal Status</label>
               <select
                 value={legalStatus}
                 onChange={(e) => setLegalStatus(e.target.value as LegalStatus)}
-                className="mt-1 h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                className="mt-1 h-10 w-full border border-line-strong bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
               >
                 {STATUS_OPTIONS.map((st) => (
                   <option key={st} value={st}>
@@ -461,28 +461,28 @@ export function LabellingRegulationsTimeline({
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-xs font-medium text-[#292524]">Issued Date</label>
+              <label className="block text-xs font-medium text-ink2">Issued Date</label>
               <input
                 type="date"
                 value={issuedDate}
                 onChange={(e) => setIssuedDate(e.target.value)}
-                className="mt-1 h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-2.5 font-mono text-xs text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                className="mt-1 h-10 w-full border border-line-strong bg-surface px-2.5 font-mono text-xs text-ink focus:border-brand focus:outline-none rounded-xl"
               />
             </div>
 
             <div className="sm:col-span-3">
-              <label className="block text-xs font-medium text-[#292524]">Effective Date</label>
+              <label className="block text-xs font-medium text-ink2">Effective Date</label>
               <input
                 type="text"
                 value={effectiveDate}
                 onChange={(e) => setEffectiveDate(e.target.value)}
                 placeholder="e.g. 2027-07-01 or Immediate"
-                className="mt-1 h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                className="mt-1 h-10 w-full border border-line-strong bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
               />
             </div>
 
             <div className="sm:col-span-6">
-              <label className="block text-xs font-medium text-[#292524]">
+              <label className="block text-xs font-medium text-ink2">
                 Plain-Language Summary (English) *
               </label>
               <textarea
@@ -491,12 +491,12 @@ export function LabellingRegulationsTimeline({
                 value={summaryEn}
                 onChange={(e) => setSummaryEn(e.target.value)}
                 placeholder="Concise summary of the labelling mandate or e-commerce advisory..."
-                className="mt-1 w-full border border-[#D6CEBE] bg-[#FBF9F5] p-2.5 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                className="mt-1 w-full border border-line-strong bg-surface p-2.5 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
               />
             </div>
 
             <div className="sm:col-span-6">
-              <label className="block text-xs font-medium text-[#292524]">
+              <label className="block text-xs font-medium text-ink2">
                 Plain-Language Summary (हिन्दी — Optional)
               </label>
               <textarea
@@ -504,12 +504,12 @@ export function LabellingRegulationsTimeline({
                 value={summaryHi}
                 onChange={(e) => setSummaryHi(e.target.value)}
                 placeholder="सरल हिन्दी सारांश..."
-                className="mt-1 w-full border border-[#D6CEBE] bg-[#FBF9F5] p-2.5 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                className="mt-1 w-full border border-line-strong bg-surface p-2.5 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
               />
             </div>
 
             <div className="sm:col-span-6">
-              <label className="block text-xs font-medium text-[#292524]">
+              <label className="block text-xs font-medium text-ink2">
                 Key Mandates (one per line)
               </label>
               <textarea
@@ -517,13 +517,13 @@ export function LabellingRegulationsTimeline({
                 value={keyMandatesText}
                 onChange={(e) => setKeyMandatesText(e.target.value)}
                 placeholder="Mandate 1&#10;Mandate 2&#10;Mandate 3"
-                className="mt-1 w-full border border-[#D6CEBE] bg-[#FBF9F5] p-2.5 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                className="mt-1 w-full border border-line-strong bg-surface p-2.5 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
               />
             </div>
 
             <div className="sm:col-span-6 space-y-3">
               <div>
-                <label className="block text-xs font-medium text-[#292524]">
+                <label className="block text-xs font-medium text-ink2">
                   E-Commerce / Marketplace Impact
                 </label>
                 <input
@@ -531,12 +531,12 @@ export function LabellingRegulationsTimeline({
                   value={ecommerceImpact}
                   onChange={(e) => setEcommerceImpact(e.target.value)}
                   placeholder="How Amazon, Flipkart, Blinkit, Zepto, Swiggy, Zomato sellers must comply..."
-                  className="mt-1 h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                  className="mt-1 h-10 w-full border border-line-strong bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#292524]">
+                <label className="block text-xs font-medium text-ink2">
                   Official Source URL (fssai.gov.in / egazette.gov.in / pib.gov.in)
                 </label>
                 <input
@@ -544,19 +544,19 @@ export function LabellingRegulationsTimeline({
                   value={sourceUrl}
                   onChange={(e) => setSourceUrl(e.target.value)}
                   placeholder="https://www.fssai.gov.in/..."
-                  className="mt-1 h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                  className="mt-1 h-10 w-full border border-line-strong bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
                 />
               </div>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-            <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-[#292524]">
+            <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-ink2">
               <input
                 type="checkbox"
                 checked={appliesToEcommerce}
                 onChange={(e) => setAppliesToEcommerce(e.target.checked)}
-                className="h-4 w-4 accent-[#14532D]"
+                className="h-4 w-4 accent-brand"
               />
               <span>Applies directly to E-Commerce / Quick-Commerce Marketplaces</span>
             </label>
@@ -564,7 +564,7 @@ export function LabellingRegulationsTimeline({
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex cursor-pointer items-center gap-2 bg-[#14532D] px-5 py-2.5 text-xs font-medium text-[#FBF9F5] transition-colors hover:bg-[#0F3F22] disabled:opacity-50"
+              className="inline-flex cursor-pointer items-center gap-2 bg-brand px-5 py-2.5 text-xs font-medium text-on-brand transition-colors hover:bg-brand-deep disabled:opacity-50 rounded-full"
             >
               {submitting ? (
                 <>
@@ -582,15 +582,15 @@ export function LabellingRegulationsTimeline({
       {/* Live FSSAI Regulatory & E-Commerce Advisory Sync Bar */}
       <form
         onSubmit={handleSync}
-        className="mt-6 border border-[#E5DFD3] bg-[#F3EFE7]/75 p-4 sm:p-5"
+        className="mt-6 border border-line bg-soft/75 p-4 sm:p-5 rounded-2xl"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="text-xs font-semibold text-[#1C1917]">
+          <div className="text-xs font-semibold text-ink">
             Live FSSAI Gazette &amp; Non-Gazetted Circular Sync (Web-Grounded)
           </div>
           <a
             href="#bare-acts"
-            className="text-xs font-medium text-[#14532D] underline underline-offset-4 hover:text-[#0F3F22]"
+            className="text-xs font-medium text-brand underline underline-offset-4 hover:text-brand-deep"
           >
             Jump to FSSA Bare Act Library ↓
           </a>
@@ -602,7 +602,7 @@ export function LabellingRegulationsTimeline({
               aria-label="Sync target scope"
               value={syncScope}
               onChange={(e) => setSyncScope(e.target.value)}
-              className="h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+              className="h-10 w-full border border-line-strong bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
             >
               {SYNC_SCOPES.map((sc) => (
                 <option key={sc} value={sc}>
@@ -619,7 +619,7 @@ export function LabellingRegulationsTimeline({
               onChange={(e) => setSyncTopic(e.target.value)}
               placeholder="Optional topic (e.g. FOPL nutrition star, ORS drink, dairy logo, quick commerce)..."
               aria-label="Optional labelling sync topic"
-              className="h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#14532D] focus:outline-none"
+              className="h-10 w-full border border-line-strong bg-surface px-3 text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none rounded-xl"
             />
           </div>
 
@@ -627,7 +627,7 @@ export function LabellingRegulationsTimeline({
             <button
               type="submit"
               disabled={syncing}
-              className="inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap bg-[#1C1917] px-4 text-xs font-medium text-[#FBF9F5] transition-colors hover:bg-[#292524] disabled:opacity-55"
+              className="inline-flex h-10 w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap bg-inverse px-4 text-xs font-medium text-on-inverse transition-colors hover:bg-inverse-2 disabled:opacity-55 rounded-full"
             >
               {syncing ? (
                 <>
@@ -647,24 +647,24 @@ export function LabellingRegulationsTimeline({
         {syncError && (
           <div
             role="alert"
-            className="mt-3 flex items-center gap-2 border border-[#9A3412]/30 bg-[#FEF2F2] px-3.5 py-2 text-xs text-[#7F1D1D]"
+            className="mt-3 flex items-center gap-2 border border-warn/30 bg-danger-soft px-3.5 py-2 text-xs text-danger rounded-full"
           >
-            <AlertCircle className="h-4 w-4 shrink-0 text-[#9A3412]" aria-hidden="true" />
+            <AlertCircle className="h-4 w-4 shrink-0 text-warn" aria-hidden="true" />
             <span>{syncError}</span>
           </div>
         )}
 
         {syncResult && (
-          <div className="mt-3 border border-[#14532D]/25 bg-[#FBF9F5] p-3.5 text-xs text-[#292524]">
+          <div className="mt-3 border border-brand/25 bg-surface p-3.5 text-xs text-ink2 rounded-xl">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-medium text-[#14532D]">{syncResult.summary}</span>
-              <span className="font-mono tabular-nums text-[#57534E]">
+              <span className="font-medium text-brand">{syncResult.summary}</span>
+              <span className="font-mono tabular-nums text-muted">
                 +{syncResult.added.length} added · {syncResult.skippedDuplicates} duplicates skipped
               </span>
             </div>
             {syncResult.groundingSources.length > 0 && (
-              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#57534E]">
-                <span className="font-medium text-[#292524]">Sources:</span>
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted">
+                <span className="font-medium text-ink2">Sources:</span>
                 {syncResult.groundingSources.slice(0, 4).map((src) => {
                   const safe = getSafeExternalUrl(src.url);
                   return safe ? (
@@ -673,7 +673,7 @@ export function LabellingRegulationsTimeline({
                       href={safe}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 underline underline-offset-2 hover:text-[#14532D]"
+                      className="inline-flex items-center gap-1 underline underline-offset-2 hover:text-brand"
                     >
                       <span>{src.title}</span>
                       <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
@@ -687,13 +687,13 @@ export function LabellingRegulationsTimeline({
       </form>
 
       {/* Filter & View Controls */}
-      <div className="mt-8 space-y-4 border-y border-[#E5DFD3] bg-[#F3EFE7]/50 p-4 sm:p-5">
+      <div className="mt-8 space-y-4 border-y border-line bg-soft/50 p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           {/* Gazetted vs Non-Gazetted segmented toggle */}
           <div
             role="group"
             aria-label="Filter by Gazette notification status"
-            className="inline-flex flex-wrap border border-[#D6CEBE] bg-[#FBF9F5] p-0.5"
+            className="inline-flex flex-wrap border border-line-strong bg-surface p-0.5 rounded-full"
           >
             {(
               [
@@ -709,9 +709,9 @@ export function LabellingRegulationsTimeline({
                 className={`cursor-pointer whitespace-nowrap px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   modeFilter === key
                     ? key === 'non-gazetted'
-                      ? 'bg-[#9A3412] text-[#FBF9F5]'
-                      : 'bg-[#1C1917] text-[#FBF9F5]'
-                    : 'text-[#57534E] hover:text-[#1C1917]'
+                      ? 'bg-warn text-on-brand'
+                      : 'bg-inverse text-on-inverse'
+                    : 'text-muted hover:text-ink'
                 }`}
               >
                 {label}
@@ -724,7 +724,7 @@ export function LabellingRegulationsTimeline({
             <div
               role="group"
               aria-label="Display language"
-              className="inline-flex border border-[#D6CEBE] bg-[#FBF9F5] p-0.5"
+              className="inline-flex border border-line-strong bg-surface p-0.5 rounded-full"
             >
               {(
                 [
@@ -739,8 +739,8 @@ export function LabellingRegulationsTimeline({
                   onClick={() => setLangView(code)}
                   className={`cursor-pointer whitespace-nowrap px-2.5 py-1 text-xs font-medium transition-colors ${
                     langView === code
-                      ? 'bg-[#14532D] text-[#FBF9F5]'
-                      : 'text-[#57534E] hover:text-[#1C1917]'
+                      ? 'bg-brand text-on-brand'
+                      : 'text-muted hover:text-ink'
                   }`}
                 >
                   {label}
@@ -751,7 +751,7 @@ export function LabellingRegulationsTimeline({
             <button
               type="button"
               onClick={() => setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'))}
-              className="cursor-pointer whitespace-nowrap border border-[#D6CEBE] bg-[#FBF9F5] px-3 py-1.5 font-mono text-xs text-[#292524] transition-colors hover:bg-[#EBE6DF]"
+              className="cursor-pointer whitespace-nowrap border border-line-strong bg-surface px-3 py-1.5 font-mono text-xs text-ink2 transition-colors hover:bg-soft2 rounded-full"
             >
               {sortOrder === 'asc' ? 'Order: 2011 → 2026' : 'Order: 2026 → 2011'}
             </button>
@@ -761,7 +761,7 @@ export function LabellingRegulationsTimeline({
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
           <div className="relative sm:col-span-6">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#78716C]"
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-muted"
               aria-hidden="true"
             />
             <input
@@ -770,7 +770,7 @@ export function LabellingRegulationsTimeline({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search 2011, 2020, 2026 dairy logo, 45 days shelf life, Health Drink, A1/A2, ORS, RDA..."
               aria-label="Search FSSAI food labelling regulations and e-commerce guidelines"
-              className="h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] pr-3 pl-10 text-sm text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#14532D] focus:outline-none"
+              className="h-10 w-full border border-line-strong bg-surface pr-3 pl-10 text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none rounded-xl"
             />
           </div>
 
@@ -779,7 +779,7 @@ export function LabellingRegulationsTimeline({
               aria-label="Filter by legal status"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value as 'All' | LegalStatus)}
-              className="h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+              className="h-10 w-full border border-line-strong bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
             >
               <option value="All">All Legal Statuses</option>
               {STATUS_OPTIONS.map((st) => (
@@ -791,12 +791,12 @@ export function LabellingRegulationsTimeline({
           </div>
 
           <div className="flex items-center sm:col-span-2">
-            <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-[#292524]">
+            <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-ink2">
               <input
                 type="checkbox"
                 checked={ecommerceOnly}
                 onChange={(e) => setEcommerceOnly(e.target.checked)}
-                className="h-4 w-4 accent-[#14532D]"
+                className="h-4 w-4 accent-brand"
               />
               <span>E-Commerce Only</span>
             </label>
@@ -812,7 +812,7 @@ export function LabellingRegulationsTimeline({
                 setEcommerceOnly(false);
                 setSearchQuery('');
               }}
-              className="h-10 w-full cursor-pointer border border-[#D6CEBE] bg-[#FBF9F5] text-xs font-medium text-[#292524] transition-colors hover:bg-[#EBE6DF] disabled:cursor-not-allowed disabled:opacity-45"
+              className="h-10 w-full cursor-pointer border border-line-strong bg-surface text-xs font-medium text-ink2 transition-colors hover:bg-soft2 disabled:cursor-not-allowed disabled:opacity-45"
             >
               Reset
             </button>
@@ -824,16 +824,16 @@ export function LabellingRegulationsTimeline({
       {errorMsg && (
         <div
           role="alert"
-          className="mt-6 flex items-center justify-between gap-4 border border-[#9A3412]/30 bg-[#FEF2F2] p-4 text-sm text-[#7F1D1D]"
+          className="mt-6 flex items-center justify-between gap-4 border border-warn/30 bg-danger-soft p-4 text-sm text-danger rounded-2xl"
         >
           <div className="flex items-center gap-2.5">
-            <AlertCircle className="h-4 w-4 shrink-0 text-[#9A3412]" aria-hidden="true" />
+            <AlertCircle className="h-4 w-4 shrink-0 text-warn" aria-hidden="true" />
             <span>{errorMsg}</span>
           </div>
           <button
             type="button"
             onClick={() => void fetchRecords()}
-            className="cursor-pointer border border-[#9A3412]/40 px-3 py-1 text-xs font-medium hover:bg-white"
+            className="cursor-pointer border border-warn/40 px-3 py-1 text-xs font-medium hover:bg-field rounded-full"
           >
             Retry
           </button>
@@ -841,26 +841,26 @@ export function LabellingRegulationsTimeline({
       )}
 
       {loading ? (
-        <div className="divide-y divide-[#E5DFD3] py-4">
+        <div className="divide-y divide-line py-4">
           {[1, 2, 3, 4].map((n) => (
             <div key={n} className="animate-pulse py-6">
-              <div className="h-3 w-44 bg-[#EBE6DF]" />
-              <div className="mt-3 h-5 w-3/4 bg-[#EBE6DF]" />
-              <div className="mt-2 h-4 w-5/6 bg-[#F3EFE7]" />
+              <div className="h-3 w-44 bg-soft2" />
+              <div className="mt-3 h-5 w-3/4 bg-soft2" />
+              <div className="mt-2 h-4 w-5/6 bg-soft" />
             </div>
           ))}
         </div>
       ) : filteredRecords.length === 0 ? (
-        <div className="border-b border-[#E5DFD3] py-14 text-center">
-          <p className="font-serif text-xl text-[#1C1917]">
-            No labelling regulations or e-commerce advisories match your filter.
+        <div className="border-b border-line py-14 text-center">
+          <p className="font-serif text-xl text-ink">
+            Nothing matches this filter. Try a different one.
           </p>
-          <p className="mt-2 text-sm text-[#57534E]">
+          <p className="mt-2 text-sm text-muted">
             Clear filters or run a live web sync above to pull newer FSSAI circulars.
           </p>
         </div>
       ) : (
-        <div className="divide-y divide-[#E5DFD3]">
+        <div className="divide-y divide-line">
           {filteredRecords.map((rec) => {
             const isExpanded = expandedId === rec.id;
             const safeUrl = getSafeExternalUrl(rec.sourceUrl);
@@ -868,12 +868,12 @@ export function LabellingRegulationsTimeline({
             return (
               <article
                 key={rec.id}
-                className="py-6 transition-colors duration-150 hover:bg-[#F3EFE7]/35 lg:px-3"
+                className="py-6 transition-colors duration-150 hover:bg-soft/35 lg:px-3"
               >
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
                   {/* Left Chronology & Legal Classification Column */}
                   <div className="lg:col-span-3">
-                    <div className="font-mono text-xs font-semibold tabular-nums text-[#1C1917]">
+                    <div className="font-mono text-xs font-semibold tabular-nums text-ink">
                       {rec.versionCode}
                     </div>
 
@@ -881,23 +881,23 @@ export function LabellingRegulationsTimeline({
                       {rec.isGazetted ? (
                         <>
                           <Scale
-                            className="h-3.5 w-3.5 shrink-0 text-[#14532D]"
+                            className="h-3.5 w-3.5 shrink-0 text-brand"
                             aria-hidden="true"
                           />
-                          <span className="text-[#14532D]">Gazetted Regulation</span>
+                          <span className="text-brand">Gazetted Regulation</span>
                         </>
                       ) : (
                         <>
                           <FileWarning
-                            className="h-3.5 w-3.5 shrink-0 text-[#9A3412]"
+                            className="h-3.5 w-3.5 shrink-0 text-warn"
                             aria-hidden="true"
                           />
-                          <span className="text-[#9A3412]">Non-Gazetted Directive</span>
+                          <span className="text-warn">Non-Gazetted Directive</span>
                         </>
                       )}
                     </div>
 
-                    <div className="mt-2 space-y-0.5 font-mono text-[11px] tabular-nums text-[#57534E]">
+                    <div className="mt-2 space-y-0.5 font-mono text-[11px] tabular-nums text-muted">
                       <div>Issued: {formatDisplayDate(rec.issuedDate)}</div>
                       <div>Effective: {rec.effectiveDate}</div>
                     </div>
@@ -906,28 +906,28 @@ export function LabellingRegulationsTimeline({
                       {rec.legalStatus === 'Active' && (
                         <>
                           <CheckCircle2
-                            className="h-3.5 w-3.5 text-[#14532D]"
+                            className="h-3.5 w-3.5 text-brand"
                             aria-hidden="true"
                           />
-                          <span className="text-[#14532D]">Active</span>
+                          <span className="text-brand">Active</span>
                         </>
                       )}
                       {rec.legalStatus === 'Upcoming Enforcement' && (
                         <>
-                          <Clock className="h-3.5 w-3.5 text-[#9A3412]" aria-hidden="true" />
-                          <span className="text-[#9A3412]">Upcoming Enforcement</span>
+                          <Clock className="h-3.5 w-3.5 text-warn" aria-hidden="true" />
+                          <span className="text-warn">Upcoming Enforcement</span>
                         </>
                       )}
                       {rec.legalStatus === 'Superseded' && (
                         <>
-                          <Archive className="h-3.5 w-3.5 text-[#57534E]" aria-hidden="true" />
-                          <span className="text-[#57534E]">Superseded</span>
+                          <Archive className="h-3.5 w-3.5 text-muted" aria-hidden="true" />
+                          <span className="text-muted">Superseded</span>
                         </>
                       )}
                       {rec.legalStatus === 'Withdrawn' && (
                         <>
-                          <Ban className="h-3.5 w-3.5 text-[#9A3412]" aria-hidden="true" />
-                          <span className="text-[#9A3412]">Withdrawn</span>
+                          <Ban className="h-3.5 w-3.5 text-warn" aria-hidden="true" />
+                          <span className="text-warn">Withdrawn</span>
                         </>
                       )}
                     </div>
@@ -935,53 +935,53 @@ export function LabellingRegulationsTimeline({
 
                   {/* Center Title, Ref & Bilingual Summary */}
                   <div className="lg:col-span-6">
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#57534E]">
-                      <span className="font-medium text-[#292524]">{rec.instrumentType}</span>
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
+                      <span className="font-medium text-ink2">{rec.instrumentType}</span>
                       {rec.appliesToEcommerce && (
                         <>
                           <span aria-hidden="true">·</span>
-                          <span className="inline-flex items-center gap-1 font-medium text-[#1C1917]">
-                            <ShoppingBag className="h-3 w-3 text-[#9A3412]" aria-hidden="true" />
+                          <span className="inline-flex items-center gap-1 font-medium text-ink">
+                            <ShoppingBag className="h-3 w-3 text-warn" aria-hidden="true" />
                             <span>E-Commerce Applicable</span>
                           </span>
                         </>
                       )}
                     </div>
 
-                    <h3 className="mt-1.5 font-serif text-xl font-semibold leading-snug text-[#1C1917]">
+                    <h3 className="mt-1.5 font-serif text-xl font-semibold leading-snug text-ink">
                       <button
                         type="button"
                         onClick={() => setExpandedId(isExpanded ? null : rec.id)}
-                        className="cursor-pointer text-left transition-colors hover:text-[#14532D]"
+                        className="cursor-pointer text-left transition-colors hover:text-brand"
                       >
                         {rec.title}
                       </button>
                     </h3>
 
-                    <p className="mt-1 font-mono text-[11px] text-[#78716C]">{rec.officialRef}</p>
+                    <p className="mt-1 font-mono text-[11px] text-muted">{rec.officialRef}</p>
 
                     {(langView === 'both' || langView === 'en') && (
-                      <p className="mt-2.5 text-sm leading-relaxed text-[#292524]">
+                      <p className="mt-2.5 text-sm leading-relaxed text-ink2">
                         {rec.summaryEn}
                       </p>
                     )}
 
                     {(langView === 'both' || langView === 'hi') && (
-                      <p className="mt-2 text-sm leading-relaxed text-[#57534E]">
+                      <p className="mt-2 text-sm leading-relaxed text-muted">
                         {rec.summaryHi}
                       </p>
                     )}
 
                     {isExpanded && (
-                      <div className="mt-4 space-y-4 border-t border-[#E5DFD3] pt-4">
+                      <div className="mt-4 space-y-4 border-t border-line pt-4">
                         <div>
-                          <div className="text-xs font-semibold text-[#1C1917]">
+                          <div className="text-xs font-semibold text-ink">
                             Key Labelling &amp; Compliance Mandates
                           </div>
-                          <ol className="mt-2 space-y-1.5 text-sm leading-relaxed text-[#292524]">
+                          <ol className="mt-2 space-y-1.5 text-sm leading-relaxed text-ink2">
                             {rec.keyMandates.map((mandate, i) => (
                               <li key={i} className="flex gap-2.5">
-                                <span className="font-mono text-xs tabular-nums text-[#78716C]">
+                                <span className="font-mono text-xs tabular-nums text-muted">
                                   {String(i + 1).padStart(2, '0')}.
                                 </span>
                                 <span>{mandate}</span>
@@ -991,19 +991,19 @@ export function LabellingRegulationsTimeline({
                         </div>
 
                         {rec.ecommerceImpact && (
-                          <div className="border border-[#E5DFD3] bg-[#F3EFE7]/75 p-3.5">
-                            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#9A3412]">
+                          <div className="border border-line bg-soft/75 p-3.5 rounded-xl">
+                            <div className="flex items-center gap-1.5 text-xs font-semibold text-warn">
                               <ShoppingBag className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                               <span>E-Commerce &amp; Quick-Commerce Marketplace Impact</span>
                             </div>
-                            <p className="mt-1.5 text-xs leading-relaxed text-[#292524]">
+                            <p className="mt-1.5 text-xs leading-relaxed text-ink2">
                               {rec.ecommerceImpact}
                             </p>
                           </div>
                         )}
 
-                        <div className="text-xs leading-relaxed text-[#57534E]">
-                          <span className="font-semibold text-[#1C1917]">
+                        <div className="text-xs leading-relaxed text-muted">
+                          <span className="font-semibold text-ink">
                             Legal Enforceability:{' '}
                           </span>
                           {rec.legalEnforceabilityNote}
@@ -1017,7 +1017,7 @@ export function LabellingRegulationsTimeline({
                     <button
                       type="button"
                       onClick={() => setExpandedId(isExpanded ? null : rec.id)}
-                      className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap text-xs font-medium text-[#1C1917] underline underline-offset-4 hover:text-[#14532D]"
+                      className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap text-xs font-medium text-ink underline underline-offset-4 hover:text-brand"
                     >
                       <span>{isExpanded ? 'Hide Mandates' : 'Read Mandates'}</span>
                       {isExpanded ? (
@@ -1030,7 +1030,7 @@ export function LabellingRegulationsTimeline({
                     <button
                       type="button"
                       onClick={() => onAskAboutLabelling(rec)}
-                      className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap border border-[#14532D] bg-[#FBF9F5] px-3 py-1.5 text-xs font-medium text-[#14532D] transition-colors hover:bg-[#14532D] hover:text-[#FBF9F5]"
+                      className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap border border-brand bg-surface px-3 py-1.5 text-xs font-medium text-brand transition-colors hover:bg-brand hover:text-on-brand rounded-full"
                     >
                       <MessageSquareText className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Ask AI</span>
@@ -1041,7 +1041,7 @@ export function LabellingRegulationsTimeline({
                         href={safeUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 whitespace-nowrap text-xs text-[#57534E] hover:text-[#14532D]"
+                        className="inline-flex items-center gap-1 whitespace-nowrap text-xs text-muted hover:text-brand"
                       >
                         <span>Official Source</span>
                         <ExternalLink className="h-3 w-3" aria-hidden="true" />

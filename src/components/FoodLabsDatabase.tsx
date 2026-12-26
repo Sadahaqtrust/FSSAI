@@ -93,7 +93,7 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
     setLoadError(null);
     try {
       const res = await fetch('/api/labs');
-      if (!res.ok) throw new Error('Unable to load Indian food testing laboratories database.');
+      if (!res.ok) throw new Error('We could not load the labs list. Please try again.');
       const data = (await res.json()) as LabsApiResponse;
       setLabs(data.labs);
       setStats(data.stats);
@@ -272,18 +272,18 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
   return (
     <section
       id="testing-labs"
-      className="mx-auto max-w-[1240px] border-t border-[#E5DFD3] px-5 py-16 sm:px-8 sm:py-20"
+      className="mx-auto max-w-[1240px] border-t border-line px-5 py-16 sm:px-8 sm:py-20"
     >
       {/* Header & Direct Actions */}
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div className="max-w-2xl">
-          <p className="text-xs font-medium text-[#14532D]">
-            Section 43 FSSA (2005 / 2006) · FSS (Recognition &amp; Notification of Laboratories) Reg. 2018
+          <p className="text-xs font-medium text-brand">
+            Food testing labs · Section 43 FSSA (2005 / 2006) · FSS (Recognition &amp; Notification of Laboratories) Reg. 2018
           </p>
-          <h2 className="mt-1.5 font-serif text-3xl font-semibold leading-tight text-[#1C1917] sm:text-4xl">
-            All-India Food Testing Laboratories &amp; Quality Certification Registry
+          <h2 className="mt-1.5 font-serif text-3xl font-semibold leading-tight text-ink sm:text-4xl">
+            Where can I get my food tested? <span aria-hidden="true">🔬</span>
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#57534E]">
+          <p className="mt-3 text-sm leading-relaxed text-muted">
             Searchable national database of FSSAI-notified Primary, Referral, and State Public
             food testing labs alongside Non-FSSAI approved private and unaccredited facilities—with
             exact statutory eligibility for Form VII-A certificates and Section 40 citizen testing.
@@ -294,7 +294,7 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
           <button
             type="button"
             onClick={() => setShowAddForm((v) => !v)}
-            className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap bg-[#14532D] px-4 py-2.5 text-xs font-medium text-[#FBF9F5] transition-colors hover:bg-[#0F3F22]"
+            className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap bg-brand px-4 py-2.5 text-xs font-medium text-on-brand transition-colors hover:bg-brand-deep rounded-full"
           >
             {showAddForm ? (
               <>
@@ -311,7 +311,7 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
 
           <a
             href="/api/labs.csv"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap border border-[#D6CEBE] bg-[#F3EFE7] px-3.5 py-2.5 text-xs font-medium text-[#1C1917] transition-colors hover:bg-[#EBE6DF]"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap border border-line-strong bg-soft px-3.5 py-2.5 text-xs font-medium text-ink transition-colors hover:bg-soft2 rounded-full"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Export CSV</span>
@@ -321,7 +321,7 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
             href="/api/labs.json"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 whitespace-nowrap border border-[#D6CEBE] bg-[#FBF9F5] px-3.5 py-2.5 text-xs font-medium text-[#14532D] transition-colors hover:bg-[#F3EFE7]"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap border border-line-strong bg-surface px-3.5 py-2.5 text-xs font-medium text-brand transition-colors hover:bg-soft rounded-full"
           >
             <span>JSON API</span>
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -330,52 +330,52 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
       </div>
 
       {/* 4-Column Statutory Summary Ribbon */}
-      <div className="mt-8 grid grid-cols-2 divide-y divide-[#E5DFD3] border-y border-[#E5DFD3] sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+      <div className="mt-8 grid grid-cols-2 divide-y divide-line border-y border-line sm:grid-cols-4 sm:divide-x sm:divide-y-0">
         <div className="py-5 sm:pr-6">
-          <div className="text-xs text-[#57534E]">Total Indexed Facilities</div>
-          <div className="mt-1.5 font-mono text-2xl font-medium tabular-nums text-[#1C1917]">
+          <div className="text-xs text-muted">Total Indexed Facilities</div>
+          <div className="mt-1.5 font-mono text-2xl font-medium tabular-nums text-ink">
             {stats.total}
           </div>
-          <div className="mt-1 text-xs text-[#57534E]">
+          <div className="mt-1 text-xs text-muted">
             Across {stats.statesCovered} States &amp; UTs
           </div>
         </div>
 
         <div className="py-5 sm:px-6">
-          <div className="text-xs text-[#57534E]">FSSAI Approved (Sec. 43)</div>
-          <div className="mt-1.5 font-mono text-2xl font-medium tabular-nums text-[#14532D]">
+          <div className="text-xs text-muted">FSSAI Approved (Sec. 43)</div>
+          <div className="mt-1.5 font-mono text-2xl font-medium tabular-nums text-brand">
             {stats.fssaiApproved}
           </div>
-          <div className="mt-1 text-xs text-[#57534E]">
+          <div className="mt-1 text-xs text-muted">
             {stats.referralLabs} Referral · {stats.statePublicLabs} State Public
           </div>
         </div>
 
         <div className="py-5 sm:px-6">
-          <div className="text-xs text-[#57534E]">Non-FSSAI Approved</div>
-          <div className="mt-1.5 font-mono text-2xl font-medium tabular-nums text-[#9A3412]">
+          <div className="text-xs text-muted">Non-FSSAI Approved</div>
+          <div className="mt-1.5 font-mono text-2xl font-medium tabular-nums text-warn">
             {stats.nonApproved}
           </div>
-          <div className="mt-1 text-xs text-[#57534E]">Private QC / Unaccredited / Omitted</div>
+          <div className="mt-1 text-xs text-muted">Private QC / Unaccredited / Omitted</div>
         </div>
 
         <div className="py-5 sm:pl-6">
-          <div className="text-xs text-[#57534E]">Form VII-A Authorized</div>
-          <div className="mt-1.5 font-mono text-2xl font-medium tabular-nums text-[#1C1917]">
+          <div className="text-xs text-muted">Form VII-A Authorized</div>
+          <div className="mt-1.5 font-mono text-2xl font-medium tabular-nums text-ink">
             {stats.formVIIAEligible}
           </div>
-          <div className="mt-1 text-xs text-[#57534E]">Court &amp; FoSCoS admissible reports</div>
+          <div className="mt-1 text-xs text-muted">Court &amp; FoSCoS admissible reports</div>
         </div>
       </div>
 
       {/* Statutory Quality Certification Framework Matrix */}
-      <div className="mt-8 grid grid-cols-1 divide-y divide-[#E5DFD3] border border-[#E5DFD3] bg-[#F3EFE7]/55 md:grid-cols-3 md:divide-x md:divide-y-0">
+      <div className="mt-8 grid grid-cols-1 divide-y divide-line border border-line bg-soft/55 md:grid-cols-3 md:divide-x md:divide-y-0">
         <div className="p-5">
-          <div className="font-mono text-xs text-[#14532D]">01. Section 43(2) · Referral Labs</div>
-          <h3 className="mt-1.5 font-serif text-lg font-semibold text-[#1C1917]">
+          <div className="font-mono text-xs text-brand">01. Section 43(2) · Referral Labs</div>
+          <h3 className="mt-1.5 font-serif text-lg font-semibold text-ink">
             Appellate &amp; Final Statutory Certification
           </h3>
-          <p className="mt-2 text-xs leading-relaxed text-[#57534E]">
+          <p className="mt-2 text-xs leading-relaxed text-muted">
             Apex labs (NFL Ghaziabad, NFL Kolkata, CSIR-CFTRI Mysuru, SPHL Pune) test disputed
             court appeals and port imports. Under Section 46(4), their referral certificate is final
             in adjudication and prosecution.
@@ -383,13 +383,13 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
         </div>
 
         <div className="p-5">
-          <div className="font-mono text-xs text-[#14532D]">
+          <div className="font-mono text-xs text-brand">
             02. Section 43(1) · Primary &amp; State Labs
           </div>
-          <h3 className="mt-1.5 font-serif text-lg font-semibold text-[#1C1917]">
+          <h3 className="mt-1.5 font-serif text-lg font-semibold text-ink">
             Form VII-A &amp; Citizen Sec. 40 Certificates
           </h3>
-          <p className="mt-2 text-xs leading-relaxed text-[#57534E]">
+          <p className="mt-2 text-xs leading-relaxed text-muted">
             Must hold active NABL ISO/IEC 17025 accreditation and INFoLNET onboarding. Authorized to
             issue statutory Form VII-A Reports of Food Analyst, FoSCoS six-monthly FBO compliance
             reports, and refundable Section 40 citizen tests.
@@ -397,16 +397,16 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
         </div>
 
         <div className="p-5">
-          <div className="font-mono text-xs text-[#9A3412]">
+          <div className="font-mono text-xs text-warn">
             03. Non-FSSAI Approved / Unaccredited Labs
           </div>
-          <h3 className="mt-1.5 font-serif text-lg font-semibold text-[#1C1917]">
+          <h3 className="mt-1.5 font-serif text-lg font-semibold text-ink">
             Internal QC Only — Not Statutory under FSSA
           </h3>
-          <p className="mt-2 text-xs leading-relaxed text-[#57534E]">
+          <p className="mt-2 text-xs leading-relaxed text-muted">
             Private NABL-only labs without Section 43 notification, scope-omitted branches, or local
             unaccredited testing shops may issue commercial/internal QC slips ONLY—their reports are{' '}
-            <span className="font-medium text-[#1C1917]">not legally valid</span> as Form VII-A or
+            <span className="font-medium text-ink">not legally valid</span> as Form VII-A or
             court evidence under FSS Lab Regulations 2018.
           </p>
         </div>
@@ -416,23 +416,23 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
       {showAddForm && (
         <form
           onSubmit={handleAddLab}
-          className="mt-6 border border-[#D6CEBE] bg-[#F3EFE7] p-6"
+          className="mt-6 border border-line-strong bg-soft p-6 rounded-2xl"
         >
-          <div className="flex items-center justify-between border-b border-[#D6CEBE] pb-3">
-            <h3 className="font-serif text-xl font-semibold text-[#1C1917]">
+          <div className="flex items-center justify-between border-b border-line-strong pb-3">
+            <h3 className="font-serif text-xl font-semibold text-ink">
               Register Approved or Non-Approved Food Testing Laboratory
             </h3>
             <button
               type="button"
               onClick={() => setShowAddForm(false)}
-              className="cursor-pointer text-xs text-[#57534E] hover:text-[#1C1917]"
+              className="cursor-pointer text-xs text-muted hover:text-ink"
             >
               Close
             </button>
           </div>
 
           {addError && (
-            <div className="mt-4 flex items-center gap-2 text-xs text-[#9A3412]">
+            <div className="mt-4 flex items-center gap-2 text-xs text-warn">
               <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{addError}</span>
             </div>
@@ -440,7 +440,7 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
 
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="sm:col-span-2">
-              <label htmlFor="lab-name" className="block text-xs font-medium text-[#292524]">
+              <label htmlFor="lab-name" className="block text-xs font-medium text-ink2">
                 Laboratory Legal Name
               </label>
               <input
@@ -450,12 +450,12 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
                 placeholder="e.g. Haryana Analytical Food Testing Centre Pvt. Ltd."
-                className="mt-1.5 h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                className="mt-1.5 h-10 w-full border border-line-strong bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
               />
             </div>
 
             <div>
-              <label htmlFor="lab-city" className="block text-xs font-medium text-[#292524]">
+              <label htmlFor="lab-city" className="block text-xs font-medium text-ink2">
                 City / District
               </label>
               <input
@@ -465,19 +465,19 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
                 value={newCity}
                 onChange={(e) => setNewCity(e.target.value)}
                 placeholder="e.g. Karnal, Gurugram, Pune"
-                className="mt-1.5 h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                className="mt-1.5 h-10 w-full border border-line-strong bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
               />
             </div>
 
             <div>
-              <label htmlFor="lab-state" className="block text-xs font-medium text-[#292524]">
+              <label htmlFor="lab-state" className="block text-xs font-medium text-ink2">
                 State / Union Territory
               </label>
               <select
                 id="lab-state"
                 value={newState}
                 onChange={(e) => setNewState(e.target.value)}
-                className="mt-1.5 h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                className="mt-1.5 h-10 w-full border border-line-strong bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
               >
                 {INDIAN_STATES_AND_UTS.filter((s) => s !== 'All India (Central)').map((st) => (
                   <option key={st} value={st}>
@@ -488,14 +488,14 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
             </div>
 
             <div>
-              <label htmlFor="lab-approval" className="block text-xs font-medium text-[#292524]">
+              <label htmlFor="lab-approval" className="block text-xs font-medium text-ink2">
                 FSSAI Approval Classification
               </label>
               <select
                 id="lab-approval"
                 value={newApprovalStatus}
                 onChange={(e) => setNewApprovalStatus(e.target.value as FssaiApprovalStatus)}
-                className="mt-1.5 h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                className="mt-1.5 h-10 w-full border border-line-strong bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
               >
                 {LAB_APPROVAL_STATUSES.map((st) => (
                   <option key={st} value={st}>
@@ -506,14 +506,14 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
             </div>
 
             <div>
-              <label htmlFor="lab-ownership" className="block text-xs font-medium text-[#292524]">
+              <label htmlFor="lab-ownership" className="block text-xs font-medium text-ink2">
                 Ownership Type
               </label>
               <select
                 id="lab-ownership"
                 value={newOwnership}
                 onChange={(e) => setNewOwnership(e.target.value as LabOwnership)}
-                className="mt-1.5 h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                className="mt-1.5 h-10 w-full border border-line-strong bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
               >
                 {OWNERSHIP_OPTIONS.map((own) => (
                   <option key={own} value={own}>
@@ -524,7 +524,7 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
             </div>
 
             <div className="sm:col-span-2">
-              <label htmlFor="lab-address" className="block text-xs font-medium text-[#292524]">
+              <label htmlFor="lab-address" className="block text-xs font-medium text-ink2">
                 Full Address
               </label>
               <input
@@ -533,12 +533,12 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
                 value={newAddress}
                 onChange={(e) => setNewAddress(e.target.value)}
                 placeholder="Plot / Sector / Industrial Area / PIN"
-                className="mt-1.5 h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                className="mt-1.5 h-10 w-full border border-line-strong bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
               />
             </div>
 
             <div>
-              <label htmlFor="lab-nabl" className="block text-xs font-medium text-[#292524]">
+              <label htmlFor="lab-nabl" className="block text-xs font-medium text-ink2">
                 NABL TC Number / Accreditation Note
               </label>
               <input
@@ -547,12 +547,12 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
                 value={newNablRef}
                 onChange={(e) => setNewNablRef(e.target.value)}
                 placeholder="e.g. TC-XXXX (ISO/IEC 17025) or Unaccredited"
-                className="mt-1.5 h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                className="mt-1.5 h-10 w-full border border-line-strong bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label htmlFor="lab-specialties" className="block text-xs font-medium text-[#292524]">
+              <label htmlFor="lab-specialties" className="block text-xs font-medium text-ink2">
                 Food Specialties (comma-separated)
               </label>
               <input
@@ -561,12 +561,12 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
                 value={newSpecialties}
                 onChange={(e) => setNewSpecialties(e.target.value)}
                 placeholder="e.g. Milk & Dairy, Edible Oils, Packaged Drinking Water, Spices"
-                className="mt-1.5 h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                className="mt-1.5 h-10 w-full border border-line-strong bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
               />
             </div>
 
             <div>
-              <label htmlFor="lab-source" className="block text-xs font-medium text-[#292524]">
+              <label htmlFor="lab-source" className="block text-xs font-medium text-ink2">
                 Verification Source URL (https://)
               </label>
               <input
@@ -575,7 +575,7 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
                 type="url"
                 value={newSourceUrl}
                 onChange={(e) => setNewSourceUrl(e.target.value)}
-                className="mt-1.5 h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+                className="mt-1.5 h-10 w-full border border-line-strong bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
               />
             </div>
           </div>
@@ -584,14 +584,14 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
             <button
               type="button"
               onClick={() => setShowAddForm(false)}
-              className="cursor-pointer border border-[#D6CEBE] px-4 py-2 text-xs font-medium text-[#292524] hover:bg-[#EBE6DF]"
+              className="cursor-pointer border border-line-strong px-4 py-2 text-xs font-medium text-ink2 hover:bg-soft2 rounded-full"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={addingLab}
-              className="cursor-pointer bg-[#14532D] px-5 py-2 text-xs font-medium text-[#FBF9F5] hover:bg-[#0F3F22] disabled:opacity-50"
+              className="cursor-pointer bg-brand px-5 py-2 text-xs font-medium text-on-brand hover:bg-brand-deep disabled:opacity-50 rounded-full"
             >
               {addingLab ? 'Saving...' : 'Save Lab to Database'}
             </button>
@@ -602,9 +602,9 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
       {/* Live INFoLNET / NABL Lab Discovery Bar */}
       <form
         onSubmit={handleDiscoverLabs}
-        className="mt-8 border border-[#D6CEBE] bg-[#F3EFE7]/75 p-5"
+        className="mt-8 border border-line-strong bg-soft/75 p-5 rounded-2xl"
       >
-        <div className="text-xs font-semibold text-[#1C1917]">
+        <div className="text-xs font-semibold text-ink">
           Live Web Lab Discovery — Pull Verified FSSAI Approved or Non-Approved Labs for Any State
         </div>
         <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-12">
@@ -613,7 +613,7 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
               aria-label="Select state for lab discovery"
               value={sweepState}
               onChange={(e) => setSweepState(e.target.value)}
-              className="h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-xs text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+              className="h-10 w-full border border-line-strong bg-surface px-3 text-xs text-ink focus:border-brand focus:outline-none rounded-xl"
             >
               {INDIAN_STATES_AND_UTS.filter((s) => s !== 'All India (Central)').map((st) => (
                 <option key={st} value={st}>
@@ -628,7 +628,7 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
               aria-label="Target approval type for discovery"
               value={sweepTarget}
               onChange={(e) => setSweepTarget(e.target.value)}
-              className="h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-xs text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+              className="h-10 w-full border border-line-strong bg-surface px-3 text-xs text-ink focus:border-brand focus:outline-none rounded-xl"
             >
               <option value="Both Approved & Non-Approved">Both Approved &amp; Non-Approved</option>
               <option value="FSSAI Notified Primary & Referral Labs">
@@ -647,7 +647,7 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
               onChange={(e) => setSweepKeyword(e.target.value)}
               placeholder="Optional city or test focus (e.g. Jaipur, Noida, dairy, spices)"
               aria-label="City or testing focus"
-              className="h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-xs text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#14532D] focus:outline-none"
+              className="h-10 w-full border border-line-strong bg-surface px-3 text-xs text-ink placeholder:text-muted focus:border-brand focus:outline-none rounded-xl"
             />
           </div>
 
@@ -655,7 +655,7 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
             <button
               type="submit"
               disabled={sweeping}
-              className="inline-flex h-10 w-full cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap bg-[#1C1917] px-3 text-xs font-medium text-[#FBF9F5] transition-colors hover:bg-[#292524] disabled:opacity-50"
+              className="inline-flex h-10 w-full cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap bg-inverse px-3 text-xs font-medium text-on-inverse transition-colors hover:bg-inverse-2 disabled:opacity-50 rounded-full"
             >
               {sweeping ? (
                 <>
@@ -673,22 +673,22 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
         </div>
 
         {sweepError && (
-          <div className="mt-3 flex items-center gap-2 text-xs text-[#9A3412]">
+          <div className="mt-3 flex items-center gap-2 text-xs text-warn">
             <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>{sweepError}</span>
           </div>
         )}
 
         {sweepResult && (
-          <div className="mt-3 border-t border-[#D6CEBE] pt-3 text-xs text-[#292524]">
+          <div className="mt-3 border-t border-line-strong pt-3 text-xs text-ink2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-medium text-[#14532D]">{sweepResult.summary}</span>
-              <span className="font-mono tabular-nums text-[#57534E]">
+              <span className="font-medium text-brand">{sweepResult.summary}</span>
+              <span className="font-mono tabular-nums text-muted">
                 {sweepResult.added.length} added · {sweepResult.skippedDuplicates} duplicates skipped
               </span>
             </div>
             {sweepResult.groundingSources.length > 0 && (
-              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[#57534E]">
+              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted">
                 <span>Verified Sources:</span>
                 {sweepResult.groundingSources.slice(0, 4).map((src, idx) => {
                   const href = getSafeExternalUrl(src.url);
@@ -699,7 +699,7 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[#14532D] hover:underline"
+                      className="inline-flex items-center gap-1 text-brand hover:underline"
                     >
                       <span className="max-w-[180px] truncate">{src.title}</span>
                       <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -713,12 +713,12 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
       </form>
 
       {/* Filter & Search Workspace Bar */}
-      <div className="mt-8 space-y-4 border-y border-[#E5DFD3] bg-[#F3EFE7]/50 p-4">
+      <div className="mt-8 space-y-4 border-y border-line bg-soft/50 p-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div
             role="group"
             aria-label="Filter by FSSAI approval status"
-            className="inline-flex border border-[#D6CEBE] bg-[#FBF9F5] p-0.5"
+            className="inline-flex border border-line-strong bg-surface p-0.5 rounded-full"
           >
             {(
               [
@@ -734,9 +734,9 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
                 className={`cursor-pointer whitespace-nowrap px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   approvalToggle === opt.id
                     ? opt.id === 'non-approved'
-                      ? 'bg-[#9A3412] text-[#FBF9F5]'
-                      : 'bg-[#14532D] text-[#FBF9F5]'
-                    : 'text-[#57534E] hover:text-[#1C1917]'
+                      ? 'bg-warn text-on-brand'
+                      : 'bg-brand text-on-brand'
+                    : 'text-muted hover:text-ink'
                 }`}
               >
                 {opt.label}
@@ -744,13 +744,13 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs text-[#292524]">
+          <div className="flex flex-wrap items-center gap-4 text-xs text-ink2">
             <label className="inline-flex cursor-pointer items-center gap-2">
               <input
                 type="checkbox"
                 checked={formVIIAOnly}
                 onChange={(e) => setFormVIIAOnly(e.target.checked)}
-                className="h-3.5 w-3.5 accent-[#14532D]"
+                className="h-3.5 w-3.5 accent-brand"
               />
               <span>Form VII-A Authorized Only</span>
             </label>
@@ -759,7 +759,7 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
                 type="checkbox"
                 checked={citizenSec40Only}
                 onChange={(e) => setCitizenSec40Only(e.target.checked)}
-                className="h-3.5 w-3.5 accent-[#14532D]"
+                className="h-3.5 w-3.5 accent-brand"
               />
               <span>Accepts Citizen Sec. 40 Samples</span>
             </label>
@@ -769,7 +769,7 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-12">
           <div className="relative sm:col-span-5">
             <Search
-              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#78716C]"
+              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted"
               aria-hidden="true"
             />
             <input
@@ -778,7 +778,7 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search lab name, city (e.g. Karnal, Gurugram), dairy, water, Form VII-A..."
               aria-label="Search food testing laboratories"
-              className="h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] pr-3 pl-9 text-sm text-[#1C1917] placeholder:text-[#A8A29E] focus:border-[#14532D] focus:outline-none"
+              className="h-10 w-full border border-line-strong bg-surface pr-3 pl-9 text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none rounded-xl"
             />
           </div>
 
@@ -787,7 +787,7 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
               aria-label="Filter by State or UT"
               value={stateFilter}
               onChange={(e) => setStateFilter(e.target.value)}
-              className="h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+              className="h-10 w-full border border-line-strong bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
             >
               <option value="All">All States &amp; UTs ({availableStates.length})</option>
               {availableStates.map((st) => (
@@ -803,7 +803,7 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
               aria-label="Filter by statutory classification"
               value={classificationFilter}
               onChange={(e) => setClassificationFilter(e.target.value)}
-              className="h-10 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-3 text-sm text-[#1C1917] focus:border-[#14532D] focus:outline-none"
+              className="h-10 w-full border border-line-strong bg-surface px-3 text-sm text-ink focus:border-brand focus:outline-none rounded-xl"
             >
               <option value="All">All Statutory Classifications</option>
               {LAB_APPROVAL_STATUSES.map((st) => (
@@ -819,7 +819,7 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
               type="button"
               disabled={!hasFilters}
               onClick={resetFilters}
-              className="h-10 w-full cursor-pointer border border-[#D6CEBE] bg-[#FBF9F5] text-xs font-medium text-[#292524] hover:bg-[#EBE6DF] disabled:cursor-not-allowed disabled:opacity-45"
+              className="h-10 w-full cursor-pointer border border-line-strong bg-surface text-xs font-medium text-ink2 hover:bg-soft2 disabled:cursor-not-allowed disabled:opacity-45"
             >
               Reset
             </button>
@@ -828,7 +828,7 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
       </div>
 
       {/* Results Count */}
-      <div className="mt-4 flex items-center justify-between text-xs text-[#57534E]">
+      <div className="mt-4 flex items-center justify-between text-xs text-muted">
         <span className="font-mono tabular-nums">
           Showing {filteredLabs.length} of {labs.length} laboratories
         </span>
@@ -838,13 +838,13 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
       {loadError && (
         <div
           role="alert"
-          className="mt-4 flex items-center justify-between border border-[#9A3412]/30 bg-[#FEF2F2] p-4 text-sm text-[#7F1D1D]"
+          className="mt-4 flex items-center justify-between border border-warn/30 bg-danger-soft p-4 text-sm text-danger rounded-2xl"
         >
           <span>{loadError}</span>
           <button
             type="button"
             onClick={() => void fetchLabs()}
-            className="cursor-pointer border border-[#9A3412]/40 px-3 py-1 text-xs font-medium"
+            className="cursor-pointer border border-warn/40 px-3 py-1 text-xs font-medium rounded-full"
           >
             Retry
           </button>
@@ -853,25 +853,25 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
 
       {/* Laboratory Registry Ledger */}
       {loading ? (
-        <div className="divide-y divide-[#E5DFD3] py-6">
+        <div className="divide-y divide-line py-6">
           {[1, 2, 3, 4].map((n) => (
             <div key={n} className="animate-pulse py-5">
-              <div className="h-3 w-44 bg-[#EBE6DF]" />
-              <div className="mt-2 h-5 w-2/3 bg-[#EBE6DF]" />
+              <div className="h-3 w-44 bg-soft2" />
+              <div className="mt-2 h-5 w-2/3 bg-soft2" />
             </div>
           ))}
         </div>
       ) : filteredLabs.length === 0 ? (
-        <div className="border-b border-[#E5DFD3] py-14 text-center">
-          <p className="font-serif text-xl text-[#1C1917]">
-            No laboratories match the selected filters.
+        <div className="border-b border-line py-14 text-center">
+          <p className="font-serif text-xl text-ink">
+            No labs match these filters. Try a different state or city.
           </p>
-          <p className="mt-2 text-sm text-[#57534E]">
+          <p className="mt-2 text-sm text-muted">
             Reset your filters or run the Live Web Lab Discovery bar above for any Indian state.
           </p>
         </div>
       ) : (
-        <div className="mt-2 divide-y divide-[#E5DFD3] border-b border-[#E5DFD3]">
+        <div className="mt-2 divide-y divide-line border-b border-line">
           {filteredLabs.map((lab) => {
             const isExpanded = expandedIds.has(lab.id);
             const safeUrl = getSafeExternalUrl(lab.sourceUrl);
@@ -880,76 +880,76 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
             return (
               <article
                 key={lab.id}
-                className="py-5 transition-colors duration-150 hover:bg-[#F3EFE7]/40 lg:px-3"
+                className="py-5 transition-colors duration-150 hover:bg-soft/40 lg:px-3"
               >
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-start">
                   {/* Column 1: Registry Code & Location */}
                   <div className="lg:col-span-3">
-                    <div className="font-mono text-xs tabular-nums text-[#57534E]">
+                    <div className="font-mono text-xs tabular-nums text-muted">
                       {lab.registryCode} · {lab.region}
                     </div>
-                    <div className="mt-1 text-sm font-semibold text-[#1C1917]">
+                    <div className="mt-1 text-sm font-semibold text-ink">
                       {lab.city}, {lab.stateOrUT}
                     </div>
-                    <div className="mt-0.5 text-xs text-[#57534E]">{lab.ownership}</div>
+                    <div className="mt-0.5 text-xs text-muted">{lab.ownership}</div>
                   </div>
 
                   {/* Column 2: Name, Statutory Classification & Certifications */}
                   <div className="lg:col-span-6">
                     <div className="flex flex-wrap items-center gap-2 text-xs">
                       {lab.isFssaiApproved ? (
-                        <span className="inline-flex items-center gap-1 font-medium text-[#14532D]">
+                        <span className="inline-flex items-center gap-1 font-medium text-brand">
                           <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           <span>{lab.approvalStatus}</span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 font-medium text-[#9A3412]">
+                        <span className="inline-flex items-center gap-1 font-medium text-warn">
                           <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           <span>{lab.approvalStatus}</span>
                         </span>
                       )}
                     </div>
 
-                    <h3 className="mt-1.5 font-serif text-xl font-semibold leading-snug text-[#1C1917]">
+                    <h3 className="mt-1.5 font-serif text-xl font-semibold leading-snug text-ink">
                       <button
                         type="button"
                         onClick={() => toggleExpand(lab.id)}
-                        className="cursor-pointer text-left transition-colors hover:text-[#14532D]"
+                        className="cursor-pointer text-left transition-colors hover:text-brand"
                       >
                         {lab.name}
                       </button>
                     </h3>
 
-                    <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-[#57534E]">
+                    <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted">
                       <span>
                         Form VII-A:{' '}
-                        <strong className={lab.canIssueFormVIIA ? 'text-[#14532D]' : 'text-[#9A3412]'}>
+                        <strong className={lab.canIssueFormVIIA ? 'text-brand' : 'text-warn'}>
                           {lab.canIssueFormVIIA ? 'Authorized' : 'Not Authorized'}
                         </strong>
                       </span>
                       <span aria-hidden="true">·</span>
                       <span>
                         NABL 17025:{' '}
-                        <strong className="text-[#1C1917]">{lab.nablAccredited ? 'Yes' : 'No'}</strong>
+                        <strong className="text-ink">{lab.nablAccredited ? 'Yes' : 'No'}</strong>
                       </span>
                       <span aria-hidden="true">·</span>
                       <span>
                         INFoLNET:{' '}
-                        <strong className="text-[#1C1917]">
+                        <strong className="text-ink">
                           {lab.infolnetLinked ? 'Linked' : 'Unlinked'}
                         </strong>
                       </span>
                       <span aria-hidden="true">·</span>
                       <span>
                         Citizen Sec. 40:{' '}
-                        <strong className="text-[#1C1917]">
+                        <strong className="text-ink">
                           {lab.acceptsCitizenSection40 ? 'Eligible' : 'No'}
                         </strong>
                       </span>
                     </div>
 
-                    <p className="mt-2 text-xs leading-relaxed text-[#57534E]">
-                      <span className="font-medium text-[#292524]">Certificates Issued: </span>
+                    <p className="mt-2 text-xs leading-relaxed text-muted">
+                      <span className="font-medium text-ink2">Certificates Issued: </span>
                       {lab.certificationsIssued.join(' · ')}
                     </p>
                   </div>
@@ -959,7 +959,7 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
                     <button
                       type="button"
                       onClick={() => onAskAboutLab(lab)}
-                      className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap border border-[#14532D] bg-[#FBF9F5] px-3 py-1.5 text-xs font-medium text-[#14532D] transition-colors hover:bg-[#14532D] hover:text-[#FBF9F5]"
+                      className="inline-flex cursor-pointer items-center gap-1.5 whitespace-nowrap border border-brand bg-surface px-3 py-1.5 text-xs font-medium text-brand transition-colors hover:bg-brand hover:text-on-brand rounded-full"
                     >
                       <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Ask AI</span>
@@ -969,7 +969,7 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
                       type="button"
                       onClick={() => toggleExpand(lab.id)}
                       aria-expanded={isExpanded}
-                      className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap border border-[#D6CEBE] bg-[#FBF9F5] px-3 py-1.5 text-xs font-medium text-[#1C1917] hover:bg-[#EBE6DF]"
+                      className="inline-flex cursor-pointer items-center gap-1 whitespace-nowrap border border-line-strong bg-surface px-3 py-1.5 text-xs font-medium text-ink hover:bg-soft2 rounded-full"
                     >
                       <span>{isExpanded ? 'Hide Details' : 'Details'}</span>
                       {isExpanded ? (
@@ -983,45 +983,45 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
 
                 {/* Expanded Legal & Operational Dossier */}
                 {isExpanded && (
-                  <div className="mt-5 grid grid-cols-1 gap-6 border-t border-[#E5DFD3] pt-5 text-xs lg:grid-cols-12">
+                  <div className="mt-5 grid grid-cols-1 gap-6 border-t border-line pt-5 text-xs lg:grid-cols-12">
                     <div className="space-y-3 lg:col-span-7">
                       <div>
-                        <span className="font-semibold text-[#57534E]">Statutory Legal Basis: </span>
-                        <span className="font-mono text-[#1C1917]">{lab.fssaLegalBasis}</span>
+                        <span className="font-semibold text-muted">Statutory Legal Basis: </span>
+                        <span className="font-mono text-ink">{lab.fssaLegalBasis}</span>
                       </div>
                       <div>
-                        <span className="font-semibold text-[#57534E]">
+                        <span className="font-semibold text-muted">
                           NABL Accreditation Reference:{' '}
                         </span>
-                        <span className="text-[#1C1917]">{lab.nablCertRef}</span>
+                        <span className="text-ink">{lab.nablCertRef}</span>
                       </div>
                       <div>
-                        <span className="font-semibold text-[#57534E]">Address &amp; Contact: </span>
-                        <span className="text-[#292524]">
+                        <span className="font-semibold text-muted">Address &amp; Contact: </span>
+                        <span className="text-ink2">
                           {lab.address} · {lab.contactInfo}
                         </span>
                       </div>
                       <div>
-                        <span className="font-semibold text-[#57534E]">
+                        <span className="font-semibold text-muted">
                           Testing Scopes &amp; Specialties:{' '}
                         </span>
-                        <span className="text-[#292524]">
+                        <span className="text-ink2">
                           {lab.testingScopes.join(', ')} — {lab.specialties.join(', ')}
                         </span>
                       </div>
-                      <p className="leading-relaxed text-[#292524]">
-                        <span className="font-semibold text-[#9A3412]">
+                      <p className="leading-relaxed text-ink2">
+                        <span className="font-semibold text-warn">
                           FSSA Compliance Advisory:{' '}
                         </span>
                         {lab.legalAdvisoryNote}
                       </p>
                     </div>
 
-                    <div className="space-y-3 border-t border-[#E5DFD3] pt-4 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
+                    <div className="space-y-3 border-t border-line pt-4 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-6">
                       <div>
                         <label
                           htmlFor={`status-select-${lab.id}`}
-                          className="block font-medium text-[#57534E]"
+                          className="block font-medium text-muted"
                         >
                           Update FSSAI Notification Status (Gazette Revision)
                         </label>
@@ -1032,7 +1032,7 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
                           onChange={(e) =>
                             void handleStatusChange(lab.id, e.target.value as FssaiApprovalStatus)
                           }
-                          className="mt-1.5 h-9 w-full border border-[#D6CEBE] bg-[#FBF9F5] px-2.5 text-xs text-[#1C1917] focus:border-[#14532D] focus:outline-none disabled:opacity-50"
+                          className="mt-1.5 h-9 w-full border border-line-strong bg-surface px-2.5 text-xs text-ink focus:border-brand focus:outline-none disabled:opacity-50 rounded-xl"
                         >
                           {LAB_APPROVAL_STATUSES.map((st) => (
                             <option key={st} value={st}>
@@ -1048,7 +1048,7 @@ export function FoodLabsDatabase({ onAskAboutLab }: FoodLabsDatabaseProps) {
                             href={safeUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 font-medium text-[#14532D] underline underline-offset-4 hover:text-[#0F3F22]"
+                            className="inline-flex items-center gap-1.5 font-medium text-brand underline underline-offset-4 hover:text-brand-deep"
                           >
                             <span>Verify on {lab.sourcePortal}</span>
                             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />

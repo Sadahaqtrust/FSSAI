@@ -1,21 +1,191 @@
 @import "tailwindcss";
 
-@theme {
-  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
-  --font-sans: "Public Sans", system-ui, -apple-system, sans-serif;
+/* Dark mode is class based: <html class="dark">. The class is set before first paint
+   (see inline script in index.html) from localStorage or prefers-color-scheme. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens. Every text/background pair used in the UI meets WCAG AA (4.5:1) in both modes. */
+:root {
+  color-scheme: light;
+  --c-surface: #fff8f6;
+  --c-field: #ffffff;
+  --c-ink: #2b1730;
+  --c-ink2: #4a2f52;
+  --c-muted: #5e4b67;
+  --c-line: #eedce3;
+  --c-line-strong: #c9a9b9;
+  --c-soft: #fbeef3;
+  --c-soft2: #f1e6fa;
+  --c-brand: #a3185e;
+  --c-brand-deep: #7f1049;
+  --c-on-brand: #ffffff;
+  --c-accent: #6d28d9;
+  --c-accent-soft: #ede4fc;
+  --c-peach: #ffe4d6;
+  --c-mint-soft: #dcf7ea;
+  --c-warn: #b4400f;
+  --c-warn-deep: #8f2f08;
+  --c-danger: #9f1239;
+  --c-danger-soft: #fff1f2;
+  --c-success-soft: #ecfdf5;
+  --c-inverse: #2b1730;
+  --c-inverse-2: #4a2f52;
+  --c-on-inverse: #fff8f6;
+  --c-mint: #6ee7b7;
+}
+
+.dark {
+  color-scheme: dark;
+  --c-surface: #1b1220;
+  --c-field: #281a30;
+  --c-ink: #fbeff5;
+  --c-ink2: #ecd9e5;
+  --c-muted: #cdb7c8;
+  --c-line: #3b2a45;
+  --c-line-strong: #6a5176;
+  --c-soft: #241829;
+  --c-soft2: #32213d;
+  --c-brand: #f9a8d4;
+  --c-brand-deep: #fbcfe8;
+  --c-on-brand: #2a0a1e;
+  --c-accent: #c4b5fd;
+  --c-accent-soft: #34264f;
+  --c-peach: #3d2630;
+  --c-mint-soft: #123226;
+  --c-warn: #fdba74;
+  --c-warn-deep: #fed7aa;
+  --c-danger: #fda4af;
+  --c-danger-soft: #3a1520;
+  --c-success-soft: #12301f;
+  --c-inverse: #3a2447;
+  --c-inverse-2: #4d3160;
+  --c-on-inverse: #fbeff5;
+  --c-mint: #6ee7b7;
+}
+
+@theme inline {
+  --font-serif: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-surface: var(--c-surface);
+  --color-field: var(--c-field);
+  --color-ink: var(--c-ink);
+  --color-ink2: var(--c-ink2);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-line-strong: var(--c-line-strong);
+  --color-soft: var(--c-soft);
+  --color-soft2: var(--c-soft2);
+  --color-brand: var(--c-brand);
+  --color-brand-deep: var(--c-brand-deep);
+  --color-on-brand: var(--c-on-brand);
+  --color-accent: var(--c-accent);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-peach: var(--c-peach);
+  --color-mint-soft: var(--c-mint-soft);
+  --color-warn: var(--c-warn);
+  --color-warn-deep: var(--c-warn-deep);
+  --color-danger: var(--c-danger);
+  --color-danger-soft: var(--c-danger-soft);
+  --color-success-soft: var(--c-success-soft);
+  --color-inverse: var(--c-inverse);
+  --color-inverse-2: var(--c-inverse-2);
+  --color-on-inverse: var(--c-on-inverse);
+  --color-mint: var(--c-mint);
+
+  --shadow-soft: 0 8px 30px -12px rgb(163 24 94 / 0.25);
+  --shadow-lift: 0 18px 40px -16px rgb(109 40 217 / 0.35);
+
+  --animate-sheet-in: sheet-in 0.32s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+  --animate-pop-in: pop-in 0.28s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.2s ease-out both;
+  --animate-rise-in: rise-in 0.45s ease-out both;
+
+  @keyframes sheet-in {
+    from { transform: translateX(32px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes pop-in {
+    from { transform: translateY(16px) scale(0.96); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes rise-in {
+    from { transform: translateY(12px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
     font-family: var(--font-sans);
-    background-color: #FBF9F5;
-    color: #1C1917;
+    background-color: var(--c-surface);
+    color: var(--c-ink);
+  }
+
+  body {
+    overflow-x: hidden;
   }
 
   h1, h2, h3 {
     text-wrap: balance;
+  }
+
+  /* Friendly default shapes. Explicit rounded-* utilities on elements override these. */
+  button, [role="button"] {
+    border-radius: 9999px;
+  }
+  input, select, textarea {
+    border-radius: 0.75rem;
+  }
+  dialog, article {
+    border-radius: 1rem;
+  }
+
+  /* Visible keyboard focus ring everywhere */
+  :focus-visible {
+    outline: 3px solid var(--c-accent);
+    outline-offset: 2px;
+  }
+  input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline-offset: 0;
+  }
+
+  button, [role="button"], a {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:not(:disabled):active {
+    transform: scale(0.97);
+  }
+  button {
+    transition-property: color, background-color, border-color, transform, box-shadow, opacity;
+    transition-duration: 150ms;
+  }
+}
+
+/* Reusable micro-interaction helpers */
+.lift {
+  transition: transform 0.2s cubic-bezier(0.22, 1.2, 0.36, 1), box-shadow 0.2s ease;
+}
+.lift:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+}
+
+/* Minimum 44px touch target on touch devices */
+@layer base {
+  @media (pointer: coarse) {
+    button,
+    select,
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"], [type="hidden"]) {
+      min-height: 44px;
+    }
   }
 }
 
@@ -28,4 +198,15 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+  .lift:hover {
+    transform: none;
+  }
+  button:not(:disabled):active {
+    transform: none;
+  }
+}
+
+/* Story-style share card background (always the same in light and dark mode) */
+.share-gradient {
+  background-image: linear-gradient(135deg, #a3185e 0%, #6d28d9 55%, #2b1730 100%);
 }

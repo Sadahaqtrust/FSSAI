@@ -11,6 +11,8 @@ import {
 import type { FoodSafetyAd, PublishStatus } from '../types/ad.ts';
 import { formatDisplayDate, getSafeExternalUrl } from '../utils/url.ts';
 import { EditorialImage } from './EditorialImage.tsx';
+import { ShareButton } from './ShareButton.tsx';
+import { ShareCard } from './ShareCard.tsx';
 
 interface NoticeDetailDrawerProps {
   ad: FoodSafetyAd | null;
@@ -54,19 +56,19 @@ export function NoticeDetailDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-[#1C1917]/45 backdrop-blur-[1px]"
+      className="animate-fade-in fixed inset-0 z-50 flex justify-end bg-inverse/45 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="drawer-notice-title"
       onClick={onClose}
     >
       <div
-        className="relative flex h-full w-full max-w-2xl flex-col overflow-y-auto border-l border-[#E5DFD3] bg-[#FBF9F5] shadow-2xl"
+        className="animate-sheet-in relative flex h-full w-full max-w-2xl flex-col overflow-y-auto border-l border-line bg-surface shadow-2xl sm:rounded-l-3xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top bar inside drawer */}
-        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-[#E5DFD3] bg-[#FBF9F5]/95 px-6 py-4 backdrop-blur-sm sm:px-8">
-          <div className="flex items-center gap-2 font-mono text-xs tabular-nums text-[#57534E]">
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-line bg-surface/95 px-6 py-4 backdrop-blur-sm sm:px-8">
+          <div className="flex items-center gap-2 font-mono text-xs tabular-nums text-muted">
             <span>{ad.accessionNo}</span>
             <span aria-hidden="true">·</span>
             <span>{ad.stateOrUT}</span>
@@ -75,7 +77,7 @@ export function NoticeDetailDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close notice details"
-            className="flex h-10 w-10 cursor-pointer items-center justify-center border border-[#E5DFD3] text-[#292524] transition-colors duration-150 hover:bg-[#F3EFE7] focus-visible:outline-2 focus-visible:outline-[#14532D]"
+            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-line text-ink2 transition-colors duration-150 hover:bg-soft"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -83,8 +85,8 @@ export function NoticeDetailDrawer({
 
         {/* Body */}
         <div className="flex-1 px-6 py-8 sm:px-8">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-[#57534E]">
-            <span className="font-medium text-[#14532D]">{ad.authorityScope}</span>
+          <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
+            <span className="font-medium text-brand">{ad.authorityScope}</span>
             <span aria-hidden="true">·</span>
             <span>{ad.category}</span>
             <span aria-hidden="true">·</span>
@@ -93,13 +95,13 @@ export function NoticeDetailDrawer({
 
           <h2
             id="drawer-notice-title"
-            className="mt-3 font-serif text-2xl font-semibold leading-snug text-[#1C1917] sm:text-3xl"
+            className="mt-3 font-serif text-2xl font-semibold leading-snug text-ink sm:text-3xl"
           >
             {ad.title}
           </h2>
 
           {ad.campaignTagline && (
-            <p className="mt-2 font-serif text-base italic text-[#57534E]">
+            <p className="mt-2 font-serif text-base italic text-muted">
               “{ad.campaignTagline}”
             </p>
           )}
@@ -116,24 +118,24 @@ export function NoticeDetailDrawer({
           )}
 
           {/* Status & editorial workflow row */}
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-[#E5DFD3] py-4">
-            <div className="flex items-center gap-2 text-sm font-medium text-[#1C1917]">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-line py-4">
+            <div className="flex items-center gap-2 text-sm font-medium text-ink">
               {ad.status === 'Published' && (
                 <>
-                  <CheckCircle2 className="h-4 w-4 text-[#14532D]" aria-hidden="true" />
-                  <span>Published on foodsafety.sadahaq.org</span>
+                  <CheckCircle2 className="h-4 w-4 text-brand" aria-hidden="true" />
+                  <span>Live on foodsafety.sadahaq.org</span>
                 </>
               )}
               {ad.status === 'In Review' && (
                 <>
-                  <Clock className="h-4 w-4 text-[#9A3412]" aria-hidden="true" />
-                  <span>In Editorial Review Queue</span>
+                  <Clock className="h-4 w-4 text-warn" aria-hidden="true" />
+                  <span>Being checked by our team</span>
                 </>
               )}
               {ad.status === 'Archived' && (
                 <>
-                  <Archive className="h-4 w-4 text-[#57534E]" aria-hidden="true" />
-                  <span>Archived Record</span>
+                  <Archive className="h-4 w-4 text-muted" aria-hidden="true" />
+                  <span>Archived</span>
                 </>
               )}
             </div>
@@ -144,7 +146,7 @@ export function NoticeDetailDrawer({
                   type="button"
                   disabled={isUpdating}
                   onClick={() => onUpdateStatus(ad.id, 'Published')}
-                  className="cursor-pointer whitespace-nowrap bg-[#14532D] px-4 py-2 text-xs font-medium text-[#FBF9F5] transition-colors duration-150 hover:bg-[#0F3F22] disabled:opacity-50"
+                  className="cursor-pointer whitespace-nowrap bg-brand px-4 py-2 text-xs font-medium text-on-brand transition-colors duration-150 hover:bg-brand-deep disabled:opacity-50 rounded-full"
                 >
                   {isUpdating ? 'Saving...' : 'Publish Live'}
                 </button>
@@ -154,7 +156,7 @@ export function NoticeDetailDrawer({
                   type="button"
                   disabled={isUpdating}
                   onClick={() => onUpdateStatus(ad.id, 'In Review')}
-                  className="cursor-pointer whitespace-nowrap border border-[#D6CEBE] bg-[#FBF9F5] px-3 py-2 text-xs font-medium text-[#292524] transition-colors duration-150 hover:bg-[#F3EFE7] disabled:opacity-50"
+                  className="cursor-pointer whitespace-nowrap border border-line-strong bg-surface px-3 py-2 text-xs font-medium text-ink2 transition-colors duration-150 hover:bg-soft disabled:opacity-50 rounded-full"
                 >
                   Move to Review
                 </button>
@@ -164,7 +166,7 @@ export function NoticeDetailDrawer({
                   type="button"
                   disabled={isUpdating}
                   onClick={() => onUpdateStatus(ad.id, 'Archived')}
-                  className="cursor-pointer whitespace-nowrap border border-[#D6CEBE] bg-[#FBF9F5] px-3 py-2 text-xs font-medium text-[#57534E] transition-colors duration-150 hover:bg-[#F3EFE7] disabled:opacity-50"
+                  className="cursor-pointer whitespace-nowrap border border-line-strong bg-surface px-3 py-2 text-xs font-medium text-muted transition-colors duration-150 hover:bg-soft disabled:opacity-50 rounded-full"
                 >
                   Archive
                 </button>
@@ -172,51 +174,56 @@ export function NoticeDetailDrawer({
             </div>
           </div>
 
-          {/* Museum Accession Definition List */}
+          <div className="mt-5 flex flex-wrap items-center gap-2">
+            <ShareButton ad={ad} label="Share this notice" />
+          </div>
+          <ShareCard ad={ad} />
+
+          {/* Details list */}
           <section className="mt-7" aria-label="Statutory metadata">
-            <h3 className="text-xs font-semibold tracking-wider text-[#57534E]">
-              Statutory Record &amp; Provenance
+            <h3 className="text-xs font-semibold tracking-wider text-muted">
+              The details
             </h3>
-            <dl className="mt-3 divide-y divide-[#E5DFD3] border-y border-[#E5DFD3] text-sm">
+            <dl className="mt-3 divide-y divide-line border-y border-line text-sm">
               <div className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-3 sm:gap-4">
-                <dt className="text-[#57534E]">Issuing Authority</dt>
-                <dd className="font-medium text-[#1C1917] sm:col-span-2">{ad.authorityName}</dd>
+                <dt className="text-muted">Issuing Authority</dt>
+                <dd className="font-medium text-ink sm:col-span-2">{ad.authorityName}</dd>
               </div>
               <div className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-3 sm:gap-4">
-                <dt className="text-[#57534E]">Jurisdiction</dt>
-                <dd className="text-[#1C1917] sm:col-span-2">{ad.stateOrUT}</dd>
+                <dt className="text-muted">Jurisdiction</dt>
+                <dd className="text-ink sm:col-span-2">{ad.stateOrUT}</dd>
               </div>
               <div className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-3 sm:gap-4">
-                <dt className="text-[#57534E]">FSSA Statutory Basis</dt>
-                <dd className="font-mono text-xs leading-relaxed text-[#292524] sm:col-span-2">
+                <dt className="text-muted">FSSA Statutory Basis</dt>
+                <dd className="font-mono text-xs leading-relaxed text-ink2 sm:col-span-2">
                   {ad.fssaReference}
                 </dd>
               </div>
               <div className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-3 sm:gap-4">
-                <dt className="text-[#57534E]">Published Date</dt>
-                <dd className="font-mono text-xs tabular-nums text-[#1C1917] sm:col-span-2">
+                <dt className="text-muted">Published Date</dt>
+                <dd className="font-mono text-xs tabular-nums text-ink sm:col-span-2">
                   {formatDisplayDate(ad.publishedDate)} · {ad.effectivePeriod}
                 </dd>
               </div>
               <div className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-3 sm:gap-4">
-                <dt className="text-[#57534E]">Target Audience</dt>
-                <dd className="text-[#1C1917] sm:col-span-2">{ad.targetAudience}</dd>
+                <dt className="text-muted">Target Audience</dt>
+                <dd className="text-ink sm:col-span-2">{ad.targetAudience}</dd>
               </div>
               <div className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-3 sm:gap-4">
-                <dt className="text-[#57534E]">Source Portal</dt>
+                <dt className="text-muted">Source Portal</dt>
                 <dd className="sm:col-span-2">
                   {safeUrl ? (
                     <a
                       href={safeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-medium text-[#14532D] underline underline-offset-4 hover:text-[#0F3F22]"
+                      className="inline-flex items-center gap-1.5 font-medium text-brand underline underline-offset-4 hover:text-brand-deep"
                     >
                       <span>{ad.sourcePortal}</span>
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   ) : (
-                    <span className="text-[#57534E]">{ad.sourcePortal}</span>
+                    <span className="text-muted">{ad.sourcePortal}</span>
                   )}
                 </dd>
               </div>
@@ -225,10 +232,10 @@ export function NoticeDetailDrawer({
 
           {/* Editorial prose with drop-cap */}
           <section className="mt-8 max-w-prose">
-            <h3 className="text-xs font-semibold tracking-wider text-[#57534E]">
-              Official Advertisement Summary
+            <h3 className="text-xs font-semibold tracking-wider text-muted">
+              What it says
             </h3>
-            <p className="mt-3 text-[15px] leading-[1.78] text-[#292524] first-letter:float-left first-letter:mr-2.5 first-letter:mt-1 first-letter:font-serif first-letter:text-5xl first-letter:font-semibold first-letter:leading-none first-letter:text-[#1C1917]">
+            <p className="mt-3 text-[15px] leading-[1.78] text-ink2 first-letter:float-left first-letter:mr-2.5 first-letter:mt-1 first-letter:font-serif first-letter:text-5xl first-letter:font-semibold first-letter:leading-none first-letter:text-ink">
               {ad.fullText}
             </p>
           </section>
@@ -236,13 +243,13 @@ export function NoticeDetailDrawer({
           {/* Key Directives */}
           {ad.keyDirectives.length > 0 && (
             <section className="mt-8">
-              <h3 className="text-xs font-semibold tracking-wider text-[#57534E]">
-                Key Consumer &amp; Compliance Directives
+              <h3 className="text-xs font-semibold tracking-wider text-muted">
+                What you should do
               </h3>
-              <ol className="mt-3 space-y-3 border-t border-[#E5DFD3] pt-4">
+              <ol className="mt-3 space-y-3 border-t border-line pt-4">
                 {ad.keyDirectives.map((directive, idx) => (
-                  <li key={idx} className="flex gap-3 text-sm leading-relaxed text-[#292524]">
-                    <span className="font-mono text-xs tabular-nums text-[#9A3412] pt-0.5">
+                  <li key={idx} className="flex gap-3 text-sm leading-relaxed text-ink2">
+                    <span className="font-mono text-xs tabular-nums text-warn pt-0.5">
                       {String(idx + 1).padStart(2, '0')}.
                     </span>
                     <span>{directive}</span>
@@ -254,9 +261,9 @@ export function NoticeDetailDrawer({
 
           {/* Grounding sources if aggregated via live sweep */}
           {ad.groundingSources && ad.groundingSources.length > 0 && (
-            <section className="mt-8 border-t border-[#E5DFD3] pt-6">
-              <h3 className="text-xs font-semibold tracking-wider text-[#57534E]">
-                Verified Web Grounding Citations
+            <section className="mt-8 border-t border-line pt-6">
+              <h3 className="text-xs font-semibold tracking-wider text-muted">
+                Where we found it
               </h3>
               <ul className="mt-3 space-y-2 text-sm">
                 {ad.groundingSources.map((src, i) => {
@@ -268,7 +275,7 @@ export function NoticeDetailDrawer({
                         href={href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-[#14532D] hover:underline underline-offset-4"
+                        className="inline-flex items-center gap-1.5 text-brand hover:underline underline-offset-4"
                       >
                         <span className="truncate max-w-md">{src.title}</span>
                         <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -282,21 +289,21 @@ export function NoticeDetailDrawer({
         </div>
 
         {/* Footer */}
-        <div className="sticky bottom-0 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5DFD3] bg-[#F3EFE7] px-6 py-4 sm:px-8">
+        <div className="sticky bottom-0 flex flex-wrap items-center justify-between gap-3 border-t border-line bg-soft px-6 py-4 sm:px-8">
           <button
             type="button"
             onClick={handleCopyCitation}
-            className="inline-flex cursor-pointer items-center gap-2 border border-[#D6CEBE] bg-[#FBF9F5] px-4 py-2 text-xs font-medium text-[#1C1917] transition-colors duration-150 hover:bg-[#EBE6DF]"
+            className="inline-flex cursor-pointer items-center gap-2 border border-line-strong bg-surface px-4 py-2 text-xs font-medium text-ink transition-colors duration-150 hover:bg-soft2 rounded-full"
           >
             {copiedCitation ? (
               <>
-                <Check className="h-3.5 w-3.5 text-[#14532D]" aria-hidden="true" />
-                <span>Citation Copied</span>
+                <Check className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
+                <span>Copied!</span>
               </>
             ) : (
               <>
                 <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Copy Statutory Citation</span>
+                <span>Copy citation</span>
               </>
             )}
           </button>
@@ -306,9 +313,9 @@ export function NoticeDetailDrawer({
               href={safeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#1C1917] px-4 py-2 text-xs font-medium text-[#FBF9F5] transition-colors duration-150 hover:bg-[#292524]"
+              className="inline-flex items-center gap-2 bg-inverse px-4 py-2 text-xs font-medium text-on-inverse transition-colors duration-150 hover:bg-inverse-2 rounded-full"
             >
-              <span>Open Official Portal</span>
+              <span>Open official source</span>
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           )}
